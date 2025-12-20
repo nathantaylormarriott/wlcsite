@@ -27,7 +27,7 @@ export function Navbar() {
             <img 
               src={logoImage} 
               alt="Saathi House Logo" 
-              className="h-12 w-auto hover:opacity-80 transition-opacity"
+              className="h-16 w-auto hover:opacity-80 transition-opacity"
             />
           </Link>
 

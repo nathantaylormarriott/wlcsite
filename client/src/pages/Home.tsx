@@ -22,10 +22,10 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-slate-50 pt-20">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-50 pt-20">
         {/* Background Pattern */}
         <div 
-          className="absolute inset-0 bg-cover bg-center z-0 opacity-45"
+          className="absolute inset-0 bg-cover bg-center z-0 opacity-[0.37]"
           style={{ backgroundImage: `url(${heroPattern})` }}
         />
         
@@ -35,17 +35,18 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-4xl mx-auto"
+            style={{ textShadow: "0 2px 20px rgba(255,255,255,0.8)" }}
           >
-            <span className="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent-foreground text-sm font-semibold mb-6">
-              Empowering Future Leaders
+            <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-sm font-bold mb-6 tracking-wider shadow-lg">
+              EMPOWERMENT • ADVOCACY • LEADERSHIP
             </span>
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 leading-tight drop-shadow-lg">
               Women Leading <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 Change
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            <p className="text-xl md:text-2xl text-slate-700 mb-10 max-w-2xl mx-auto font-semibold leading-relaxed drop-shadow-md">
               A transformative journey for women ready to step into their power, lead with purpose, and create lasting impact.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -56,8 +57,9 @@ export default function Home() {
                 </Button>
               </Link>
               <Link href="/mission">
-                <Button variant="outline" size="lg" className="rounded-full px-8 h-14 text-lg border-2 hover:bg-secondary/10">
+                <Button size="lg" className="rounded-full px-8 h-14 text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">
                   Our Mission
+                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
             </div>
