@@ -3,7 +3,7 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import logoImage from "@assets/SAATHI_HOUSE_LOGO_1766254392572.webp";
+import logoImage from "@assets/LOGO_BLACK_TEXT_1766267875588.webp";
 
 export function Navbar() {
   const [location] = useLocation();

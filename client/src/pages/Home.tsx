@@ -25,10 +25,9 @@ export default function Home() {
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-slate-50 pt-20">
         {/* Background Pattern */}
         <div 
-          className="absolute inset-0 bg-cover bg-center z-0 opacity-30"
+          className="absolute inset-0 bg-cover bg-center z-0 opacity-45"
           style={{ backgroundImage: `url(${heroPattern})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/50 to-white z-0" />
         
         <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center justify-center">
           <motion.div
@@ -64,17 +63,6 @@ export default function Home() {
             </div>
           </motion.div>
         </div>
-        
-        {/* Scroll Indicator */}
-        <motion.div 
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-slate-400"
-        >
-          <div className="w-6 h-10 border-2 border-slate-300 rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-slate-400 rounded-full" />
-          </div>
-        </motion.div>
       </section>
 
       {/* About Section */}
