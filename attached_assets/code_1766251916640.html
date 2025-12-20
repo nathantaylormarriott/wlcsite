@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portal Login - Women Leading Change</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#457B9D", // Warmer Blue
+                        secondary: "#A8DADC", // Soft Blue
+                        accent: "#E6A697", // Terracotta/Peach
+                        "background-light": "#F8F8F8", // Creamy White
+                        "background-dark": "#1d2a35", // Darker blue-gray for dark mode
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2a3b47",
+                        "text-main": "#1d3557", // Deep Navy for better contrast against soft blues
+                    },
+                    fontFamily: {
+                        display: ["'Jost'", "sans-serif"],
+                        body: ["'Jost'", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem", // 8px
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(69, 123, 157, 0.1)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        .logo-filter-dark {
+            filter: invert(1) brightness(2);
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A8DADC; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #457B9D; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 font-display min-h-screen flex flex-col antialiased transition-colors duration-300">
+<header class="w-full border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-surface-dark sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-24"> 
+<div class="flex-shrink-0 flex items-center">
+<a class="flex items-center gap-3" href="#">
+<img alt="Saathi House Logo" class="h-12 w-auto dark:invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaKHWSAGO5-Hc2k-VfM692hvxmNirmErlph3gDeYAQL8gIa7Jxk1lieWkFqTFwd-qG3HFLQDyBlh1_uHfgrW8VkrEr-qdu44AyyyGY8aZkATfq5eXZcgPGEhyNMT2BqquQQebeh-vqDb9XcNAfKxLQ941kra3bv5atLXd1uRngCtJAUkRe39y1RZHxfKukI6myUiVZQMRsNIayE7CaKZYsQKRY_ZFpnznTY22TI_tHpMbq4XQnUA7Tl-LtrE7QgX0Vfeu6V5H5FvM"/>
+</a>
+</div>
+<nav class="hidden md:flex space-x-10">
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-secondary px-1 py-2 text-sm font-medium transition-colors relative group" href="#">
+                    About
+                    <span class="absolute bottom-0 left-0 w-full h-0.5 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200"></span>
+</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-secondary px-1 py-2 text-sm font-medium transition-colors relative group" href="#">
+                    Mission &amp; Vision
+                    <span class="absolute bottom-0 left-0 w-full h-0.5 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200"></span>
+</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-secondary px-1 py-2 text-sm font-medium transition-colors relative group" href="#">
+                    How to Join
+                    <span class="absolute bottom-0 left-0 w-full h-0.5 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200"></span>
+</a>
+<a class="text-primary dark:text-secondary px-1 py-2 text-sm font-bold border-b-2 border-primary dark:border-secondary" href="#">Portal Login</a>
+</nav>
+<div class="md:hidden flex items-center">
+<button class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-secondary focus:outline-none" type="button">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-5xl w-full space-y-12">
+<div class="text-center space-y-4">
+<h1 class="text-4xl font-bold tracking-tight text-text-main dark:text-white sm:text-6xl mb-2">
+                Portal Login
+            </h1>
+<p class="text-xl text-gray-500 dark:text-gray-300 max-w-2xl mx-auto font-light">
+                Welcome to the Women Leading Change (WLC) portal. <br class="hidden sm:inline"/>Please select your role to continue.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
+<div class="bg-white dark:bg-surface-dark rounded-2xl shadow-soft border-t-4 border-primary dark:border-secondary overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+<div class="p-8 lg:p-10 flex-grow">
+<div class="w-14 h-14 bg-secondary/20 dark:bg-secondary/10 rounded-full flex items-center justify-center mb-6 text-primary dark:text-secondary">
+<span class="material-symbols-outlined text-3xl">person</span>
+</div>
+<h2 class="text-3xl font-semibold text-text-main dark:text-white mb-3">Participant Login</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-8 leading-relaxed">
+                        Access your program materials, schedule, and community resources designed for your growth.
+                    </p>
+<form action="#" class="space-y-5" method="POST">
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-gray-300 mb-1" for="participant-email">Email address</label>
+<input autocomplete="email" class="mt-1 block w-full rounded-lg border-gray-200 dark:border-gray-600 shadow-sm focus:border-primary focus:ring-primary dark:focus:ring-secondary dark:focus:border-secondary bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white sm:text-sm px-4 py-3 transition-colors" id="participant-email" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-gray-300 mb-1" for="participant-password">Password</label>
+<input autocomplete="current-password" class="mt-1 block w-full rounded-lg border-gray-200 dark:border-gray-600 shadow-sm focus:border-primary focus:ring-primary dark:focus:ring-secondary dark:focus:border-secondary bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white sm:text-sm px-4 py-3 transition-colors" id="participant-password" name="password" required="" type="password"/>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-secondary border-gray-300 rounded cursor-pointer" id="participant-remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block text-sm text-gray-500 dark:text-gray-400 cursor-pointer" for="participant-remember-me">Remember me</label>
+</div>
+<div class="text-sm">
+<a class="font-medium text-primary dark:text-secondary hover:text-accent dark:hover:text-white transition-colors" href="#">Forgot password?</a>
+</div>
+</div>
+<button class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-lg shadow-sm text-base font-semibold text-white bg-primary hover:bg-opacity-90 dark:hover:bg-secondary dark:hover:text-text-main focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary transition-all duration-200 mt-4" type="submit">
+                            Sign in as Participant
+                        </button>
+</form>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/30 px-8 py-5 border-t border-gray-100 dark:border-gray-700/50">
+<p class="text-sm text-center text-gray-500 dark:text-gray-400">
+                        New here? <a class="font-bold text-accent hover:text-primary dark:hover:text-white transition-colors" href="#">Apply to join</a>
+</p>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-2xl shadow-soft border-t-4 border-secondary dark:border-gray-600 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+<div class="p-8 lg:p-10 flex-grow">
+<div class="w-14 h-14 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mb-6 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<h2 class="text-3xl font-semibold text-text-main dark:text-white mb-3">Facilitator Login</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-8 leading-relaxed">
+                        Manage sessions, view participant progress, and access facilitator tools.
+                    </p>
+<form action="#" class="space-y-5" method="POST">
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-gray-300 mb-1" for="facilitator-email">Email address</label>
+<input autocomplete="email" class="mt-1 block w-full rounded-lg border-gray-200 dark:border-gray-600 shadow-sm focus:border-secondary focus:ring-secondary dark:focus:ring-gray-400 dark:focus:border-gray-400 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white sm:text-sm px-4 py-3 transition-colors" id="facilitator-email" name="email" placeholder="facilitator@wlc.org" required="" type="email"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-main dark:text-gray-300 mb-1" for="facilitator-password">Password</label>
+<input autocomplete="current-password" class="mt-1 block w-full rounded-lg border-gray-200 dark:border-gray-600 shadow-sm focus:border-secondary focus:ring-secondary dark:focus:ring-gray-400 dark:focus:border-gray-400 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white sm:text-sm px-4 py-3 transition-colors" id="facilitator-password" name="password" required="" type="password"/>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-secondary border-gray-300 rounded cursor-pointer" id="facilitator-remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block text-sm text-gray-500 dark:text-gray-400 cursor-pointer" for="facilitator-remember-me">Remember me</label>
+</div>
+<div class="text-sm">
+<a class="font-medium text-primary dark:text-secondary hover:text-accent dark:hover:text-white transition-colors" href="#">Forgot password?</a>
+</div>
+</div>
+<button class="w-full flex justify-center py-3.5 px-4 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm text-base font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-transparent dark:text-white dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary transition-all duration-200 mt-4" type="submit">
+                            Sign in as Facilitator
+                        </button>
+</form>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/30 px-8 py-5 border-t border-gray-100 dark:border-gray-700/50">
+<p class="text-sm text-center text-gray-500 dark:text-gray-400">
+                        Having trouble accessing? <a class="font-bold text-text-main dark:text-white hover:text-accent dark:hover:text-accent transition-colors" href="#">Contact Support</a>
+</p>
+</div>
+</div>
+</div>
+<div class="text-center pt-8">
+<a class="text-sm font-medium text-gray-400 dark:text-gray-500 hover:text-accent dark:hover:text-gray-300 transition-colors" href="/admin">
+                Admin Login
+            </a>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800">
+<div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1 space-y-4">
+<img alt="Saathi House Logo" class="h-10 w-auto dark:invert opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiHpzxl21S-Bn1oJo5Df_sLh1_AmBnBTcC0ib7ZW75CKTFX7rGk6TBMKOGv6FqsQ2E8NB27lxdBkFoGq2-3JpBVzHbXoi8-rMUaU7NIjbP6QSQxmQRF6XrvELlIXFDPQiIV5nTl6oeWue3cdxT52sPXqSN3fMo-3vxuNqdPcDSVh54BV3aQw05eVA0S5HD8gn3wwhX0SV-WetwHN-o9VTzp13aZU9cWPA7kKgLJfaytTts5QQTPlZXieMZTfzvaGU9_a-X0bJTips"/>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Empowering women to lead change in their communities through leadership, advocacy, and connection.
+                </p>
+</div>
+<div>
+<h3 class="text-xs font-bold text-accent tracking-widest uppercase mb-6">Portal</h3>
+<ul class="space-y-4">
+<li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors" href="#">Participant Login</a></li>
+<li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors" href="#">Facilitator Login</a></li>
+<li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors" href="#">Help &amp; Support</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xs font-bold text-accent tracking-widest uppercase mb-6">Legal &amp; Safety</h3>
+<ul class="space-y-4">
+<li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors" href="#">Terms of Use</a></li>
+<li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors" href="#">Safeguarding</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xs font-bold text-accent tracking-widest uppercase mb-6">Connect</h3>
+<p class="text-sm text-gray-600 dark:text-gray-400 mb-6 hover:text-primary transition-colors cursor-pointer">
+                    info@saathihouse.org
+                </p>
+<div class="flex space-x-5">
+<a class="text-gray-400 hover:text-primary dark:hover:text-secondary transition-colors" href="#">
+<span class="sr-only">Facebook</span>
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="text-gray-400 hover:text-primary dark:hover:text-secondary transition-colors" href="#">
+<span class="sr-only">Instagram</span>
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.468.99c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-12 border-t border-gray-100 dark:border-gray-800 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+<p class="text-xs text-gray-400 dark:text-gray-600">
+                © 2023 Saathi House. All rights reserved. Women Leading Change.
+            </p>
+<p class="text-xs text-gray-300 dark:text-gray-700 mt-2 md:mt-0">
+                Secure Portal
+            </p>
+</div>
+</div>
+</footer>
+
+</body></html>
