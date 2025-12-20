@@ -35,18 +35,17 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-4xl mx-auto"
-            style={{ textShadow: "0 2px 20px rgba(255,255,255,0.8)" }}
           >
-            <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-sm font-bold mb-6 tracking-wider shadow-lg">
+            <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-sm font-bold mb-6 tracking-wider shadow-sm">
               EMPOWERMENT • ADVOCACY • LEADERSHIP
             </span>
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 leading-tight drop-shadow-lg">
+            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 leading-tight" style={{ textShadow: "0 2px 8px rgba(255,255,255,0.6)" }}>
               Women Leading <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 Change
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-slate-700 mb-10 max-w-2xl mx-auto font-semibold leading-relaxed drop-shadow-md">
+            <p className="text-xl md:text-2xl text-slate-700 mb-10 max-w-2xl mx-auto font-semibold leading-relaxed" style={{ textShadow: "0 1px 6px rgba(255,255,255,0.5)" }}>
               A transformative journey for women ready to step into their power, lead with purpose, and create lasting impact.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
