@@ -29,13 +29,16 @@ export function Footer() {
           
           {/* Brand */}
           <div className="col-span-1 md:col-span-1">
-            <h3 className="text-2xl font-display font-bold text-white mb-4">
+            <h3 className="text-2xl font-display font-bold text-white mb-2">
               Women Leading <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#457B9D] to-[#E6A697]">Change</span>
             </h3>
-            <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              Empowering women to step into leadership roles and create lasting impact in their communities and organizations.
+            <p className="text-slate-400 text-sm mb-4">
+              Registered Charity No. 1114219
             </p>
-            <div className="flex flex-wrap gap-2">
+            <p className="text-slate-400 text-sm leading-relaxed mb-6">
+              Empowering women to step into leadership roles and create lasting impact in their communities and organisations.
+            </p>
+            <div className="flex gap-2">
               {socialLinks.map((social) => (
                 <a 
                   key={social.label}
@@ -46,7 +49,7 @@ export function Footer() {
                   className="bg-slate-800 p-2 rounded-full hover:bg-[#457B9D] hover:text-white transition-all"
                   data-testid={`link-social-${social.label.toLowerCase()}`}
                 >
-                  <social.icon size={18} />
+                  <social.icon size={16} />
                 </a>
               ))}
             </div>

@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
-import { ArrowRight, CheckCircle2, Shield, Target, Users } from "lucide-react";
+import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { Card } from "@/components/ui/card";
 
-// Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: { 
@@ -19,11 +19,31 @@ const itemVariants = {
 };
 
 export default function Home() {
+  const objectives = [
+    "Enhance personal confidence and public speaking abilities.",
+    "Understand local government structures and civic participation.",
+    "Develop practical project management and campaigning skills.",
+    "Foster a supportive network of peers and mentors."
+  ];
+
+  const timeline = [
+    { week: "1", title: "Weeks 1-6", desc: "Self-Discovery & Confidence Building" },
+    { week: "2", title: "Weeks 7-12", desc: "Understanding Civic Structures & Power" },
+    { week: "3", title: "Weeks 13-18", desc: "Campaigning & Project Planning" },
+    { week: "25", title: "Graduation", desc: "Presentation of Community Projects" },
+  ];
+
+  const safeSpaceValues = [
+    { icon: Lock, label: "Confidentiality" },
+    { icon: Heart, label: "Kindness" },
+    { icon: Scale, label: "No Judgement" },
+    { icon: Handshake, label: "Respect" },
+  ];
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-50 pt-20">
-        {/* Background Pattern */}
         <div 
           className="absolute inset-0 bg-cover bg-center z-0 opacity-[0.37]"
           style={{ backgroundImage: `url(${heroPattern})` }}
@@ -36,12 +56,12 @@ export default function Home() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-4xl mx-auto"
           >
-            <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-sm font-bold mb-6 tracking-wider shadow-sm">
+            <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-sm font-bold mb-6 tracking-wider" style={{ textShadow: "0 1px 4px rgba(0,0,0,0.15)" }}>
               EMPOWERMENT • ADVOCACY • LEADERSHIP
             </span>
             <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 leading-tight" style={{ textShadow: "0 2px 8px rgba(255,255,255,0.6)" }}>
               Women Leading <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent" style={{ filter: "drop-shadow(0 2px 4px rgba(255,255,255,0.5))" }}>
                 Change
               </span>
             </h1>
@@ -66,155 +86,161 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="py-24 bg-white">
-        <div className="container px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
+      {/* About Women Leading Change Section */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
+              className="space-y-6"
             >
-              <div className="relative">
-                <div className="absolute -top-4 -left-4 w-24 h-24 bg-secondary/30 rounded-full blur-2xl" />
-                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-accent/20 rounded-full blur-2xl" />
-                {/* Placeholder for group image - replacing with decorative div as per no stock policy unless provided */}
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-100 to-slate-200 aspect-[4/3] flex items-center justify-center border border-white/50">
-                   <div className="text-center p-8">
-                      <Users className="w-20 h-20 text-primary/40 mx-auto mb-4" />
-                      <p className="text-slate-500 font-medium">Community of Leaders</p>
-                   </div>
-                   {/* If there was a specific group image URL provided in requirements, use it here instead */}
-                   {/* <img src="URL_FROM_HTML" alt="Women group" className="object-cover w-full h-full" /> */}
-                </div>
-              </div>
+              <h2 className="text-3xl font-bold font-display text-slate-900">About Women Leading Change</h2>
+              <div className="w-20 h-1 bg-accent rounded"></div>
+              <p className="text-lg text-slate-600 leading-relaxed">
+                Women Leading Change (WLC) is more than just a course; it's a movement. We bring together women from diverse backgrounds to build confidence, develop leadership skills, and tackle the issues that matter most to them. Through workshops, mentorship, and practical projects, participants learn to navigate complex systems and advocate effectively for themselves and others.
+              </p>
             </motion.div>
             
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
             >
-              <h2 className="text-4xl font-display font-bold text-slate-900 mb-6">About WLC</h2>
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed">
-                Women Leading Change (WLC) is more than a program; it's a movement dedicated to unearthing the leadership potential within every woman. We believe that leadership isn't just a title—it's an action, a mindset, and a responsibility.
-              </p>
-              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                Our curriculum combines practical skills training, mentorship, and deep personal development work to create holistic leaders ready to tackle the challenges of tomorrow.
-              </p>
-              
-              <div className="grid grid-cols-2 gap-6">
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                  <h3 className="text-3xl font-bold text-primary mb-1">500+</h3>
-                  <p className="text-sm text-slate-500">Alumni Network</p>
-                </div>
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                  <h3 className="text-3xl font-bold text-accent mb-1">12+</h3>
-                  <p className="text-sm text-slate-500">Countries Represented</p>
-                </div>
-              </div>
+              <Card className="p-8 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden">
+                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-secondary rounded-full opacity-20"></div>
+                <h3 className="text-2xl font-bold font-display text-slate-900 mb-4">Aim of the Programme</h3>
+                <p className="text-slate-600 mb-6">
+                  To create a sustainable network of women leaders who are equipped with the knowledge, tools, and support system to drive positive social change within their local communities and beyond.
+                </p>
+                <Link href="/mission" className="flex items-center gap-2 text-primary font-medium group">
+                  <span>Read our full mission</span>
+                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Card>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Objectives Section */}
-      <section className="py-24 bg-slate-50">
-        <div className="container px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">Aim & Objectives</h2>
-            <p className="text-slate-600 text-lg">
-              Our program is designed to provide comprehensive support and structured growth pathways for emerging leaders.
-            </p>
-          </div>
-
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-8"
-          >
-            {[
-              {
-                icon: <Target className="w-10 h-10 text-primary" />,
-                title: "Skill Development",
-                desc: "Mastering the core competencies of modern leadership including strategic thinking, negotiation, and public speaking."
-              },
-              {
-                icon: <Users className="w-10 h-10 text-secondary-foreground" />,
-                title: "Network Building",
-                desc: "Creating a powerful ecosystem of peers, mentors, and industry leaders to support your career trajectory."
-              },
-              {
-                icon: <Shield className="w-10 h-10 text-accent" />,
-                title: "Confidence & Resilience",
-                desc: "Cultivating the inner strength to lead authentically and navigate challenges with grace and determination."
-              }
-            ].map((item, i) => (
-              <motion.div key={i} variants={itemVariants} className="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-1">
-                <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-6">
-                  {item.icon}
+      <section className="py-20 bg-white border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h3 className="text-2xl font-bold font-display text-slate-900 mb-8">Objectives</h3>
+              <ul className="space-y-4">
+                {objectives.map((objective, i) => (
+                  <li key={i} className="flex items-start">
+                    <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-1 mr-3">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span className="text-slate-600">{objective}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="p-3 bg-accent/20 rounded-lg text-accent">
+                    <Users className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-2xl font-bold font-display text-slate-900">Who Is It For?</h3>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{item.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
+                <p className="text-slate-600 mb-4">
+                  This programme is designed for any woman aged 18+ who lives in the local area and has a passion for making a difference.
+                </p>
+                <p className="text-slate-600 mb-4">
+                  You don't need previous experience in politics or activism. We are looking for potential, commitment, and a willingness to learn and grow with others.
+                </p>
+                <p className="font-semibold text-slate-900">
+                  Whether you are a student, a mother, a professional, or retired — your voice matters.
+                </p>
+              </Card>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Safe Space Section */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-secondary/10 -skew-x-12 transform origin-top" />
-        
-        <div className="container relative z-10 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-10 text-center">
-              Safe Space Commitments
-            </h2>
-            
-            <div className="grid md:grid-cols-2 gap-6">
-              {[
-                "Confidentiality is paramount in all sessions",
-                "Non-judgmental listening and support",
-                "Respect for diverse perspectives and backgrounds",
-                "Freedom to express authentic self",
-                "Constructive feedback culture",
-                "Zero tolerance for discrimination"
-              ].map((commitment, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-center p-4 bg-slate-50 rounded-xl border border-slate-100"
-                >
-                  <CheckCircle2 className="w-6 h-6 text-primary mr-4 flex-shrink-0" />
-                  <span className="text-slate-700 font-medium">{commitment}</span>
+      {/* What to Expect Section */}
+      <section className="py-24 bg-slate-50 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl font-bold font-display text-slate-900">What to Expect</h2>
+            <p className="mt-4 text-slate-600">A journey of growth spanning 25 weeks</p>
+          </motion.div>
+          
+          <div className="relative">
+            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -translate-y-1/2 rounded-full"></div>
+            <motion.div 
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10"
+            >
+              {timeline.map((phase, i) => (
+                <motion.div key={i} variants={itemVariants}>
+                  <Card className="p-6 rounded-xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-shadow group bg-white">
+                    <div className="w-12 h-12 mx-auto bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                      {phase.week}
+                    </div>
+                    <h4 className="font-bold text-lg mb-2 text-slate-900">{phase.title}</h4>
+                    <p className="text-sm text-slate-600">{phase.desc}</p>
+                  </Card>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-primary text-white text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
-        <div className="container relative z-10 px-4">
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">Ready to Lead?</h2>
-          <p className="text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-10">
-            Join the next cohort of Women Leading Change and start your transformation today.
-          </p>
-          <Link href="/join">
-            <Button size="lg" className="bg-accent text-slate-900 hover:bg-accent/90 border-0 rounded-full px-10 h-14 text-lg font-semibold shadow-xl">
-              Apply Now
-            </Button>
-          </Link>
+      {/* Safe Space Commitments Section */}
+      <section className="py-20 bg-secondary/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <Card className="rounded-2xl p-10 shadow-xl border-t-4 border-accent bg-white">
+              <div className="mb-6">
+                <Heart className="h-12 w-12 text-accent mx-auto" />
+              </div>
+              <h2 className="text-3xl font-bold font-display text-slate-900 mb-6">Safe Space Commitments</h2>
+              <p className="text-lg text-slate-600 mb-8">
+                We are committed to creating an environment where every woman feels safe to speak, share, and grow.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                {safeSpaceValues.map((value, i) => (
+                  <span key={i} className="px-4 py-2 bg-slate-50 rounded-full text-slate-900 font-medium flex items-center gap-2 border border-slate-100">
+                    <value.icon className="h-4 w-4 text-accent" />
+                    {value.label}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          </motion.div>
         </div>
       </section>
     </div>
