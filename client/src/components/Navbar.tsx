@@ -3,8 +3,7 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-
-const LOGO_URL = "https://lh3.googleusercontent.com/aida-public/AB6AXuD7eEyzg71pYgwa9C42ebNKi6EqJb52R_Wygt4MSkht2lpNc7mdZOOllfLsLD5wxXZz7_D4IESrdQ5Ad2HeicO0y9Iw8MDPw55xLmCuwW_EQT-r6oB3_1dz995RXsy11UItbtR5IEZcqc5m-RSzQvYObey-fn-hD3yxWdWsvn0t9qS3V03wDwjIFm4SeUDsKiUqn3g4mdgJ0_tFEH7D2Q3w5FrkL5SPVbs4oUsUhGqSzBbQak0E1sqtug2pDXoJM0cJLpu_PxBrB_s";
+import logoImage from "@assets/SAATHI_HOUSE_LOGO_1766254392572.webp";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -25,17 +24,11 @@ export function Navbar() {
           
           {/* Logo */}
           <Link href="/" className="flex-shrink-0 flex items-center cursor-pointer group">
-            <div className="relative w-12 h-12 overflow-hidden rounded-full mr-3 border-2 border-primary/20 group-hover:border-primary transition-colors">
-              <img 
-                src={LOGO_URL} 
-                alt="Women Leading Change Logo" 
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-lg leading-tight text-primary">Women Leading</span>
-              <span className="font-display font-bold text-lg leading-tight text-accent">Change</span>
-            </div>
+            <img 
+              src={logoImage} 
+              alt="Saathi House Logo" 
+              className="h-12 w-auto hover:opacity-80 transition-opacity"
+            />
           </Link>
 
           {/* Desktop Nav */}

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import heroPattern from "@assets/hero_1766251934066.webp";
+import heroPattern from "@assets/heroimage_1766254383074.webp";
 import { ArrowRight, CheckCircle2, Shield, Target, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -25,12 +25,12 @@ export default function Home() {
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-slate-50 pt-20">
         {/* Background Pattern */}
         <div 
-          className="absolute inset-0 bg-cover bg-center z-0 opacity-30 mix-blend-overlay"
+          className="absolute inset-0 bg-cover bg-center z-0 opacity-30"
           style={{ backgroundImage: `url(${heroPattern})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/50 to-white z-0" />
         
-        <div className="container relative z-10 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center justify-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
