@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { Check, Zap, Users, Mic, Heart, Scale, Sparkles, Brain, MapPin, Calendar } from "lucide-react";
+import { Zap, Users, Mic, Heart, Scale, Sparkles, MapPin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import heroQuoteBg from "@assets/hero_1766277002019.webp";
+import visionBg from "@assets/FLORA-Image_Upscaling-0a5b7832_1766279691886.webp";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -19,13 +20,6 @@ const itemVariants = {
 };
 
 export default function Mission() {
-  const missionPoints = [
-    "Equipping women with practical leadership frameworks.",
-    "Building networks of support that transcend backgrounds.",
-    "Advocating for policy changes that benefit women and families.",
-    "Creating safe spaces for dialogue, learning, and growth."
-  ];
-
   const visionValues = [
     { 
       icon: Zap, 
@@ -151,65 +145,15 @@ export default function Mission() {
         </div>
       </section>
 
-      {/* Our Mission Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:w-1/2"
-            >
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-accent rounded-full"></span>
-                Our Mission
-              </h2>
-              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                We are committed to creating a platform where women are not just participants but leaders. Our mission extends beyond education; it is about transformative action in the real world.
-              </p>
-              <ul className="space-y-4">
-                {missionPoints.map((point, i) => (
-                  <motion.li 
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-start"
-                  >
-                    <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-1 mr-3">
-                      <Check className="h-3 w-3" />
-                    </span>
-                    <span className="text-slate-700">{point}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:w-1/2"
-            >
-              <Card className="p-8 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="text-center">
-                  <div className="w-20 h-20 mx-auto bg-accent/20 rounded-2xl flex items-center justify-center mb-6">
-                    <Mic className="h-10 w-10 text-accent" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Voice & Action</h3>
-                  <p className="text-slate-600">Turning potential into power.</p>
-                </div>
-              </Card>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Vision Section */}
-      <section className="py-20 bg-slate-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+      {/* Our Vision Section with Background Image */}
+      <section className="py-20 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center z-0"
+          style={{ backgroundImage: `url(${visionBg})`, opacity: 0.3 }}
+        />
+        <div className="absolute inset-0 bg-white/70 z-0"></div>
+        
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -219,13 +163,13 @@ export default function Mission() {
             <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-8">
               Our Vision
             </h2>
-            <p className="text-xl text-slate-600 font-light italic leading-normal">
+            <p className="text-xl text-slate-700 font-light italic leading-normal bg-white/60 backdrop-blur-sm rounded-xl py-4 px-6 inline-block">
               "A world where women's voices shape every level of community and public life, creating fair, safe, empowered, and inclusive societies."
             </p>
           </motion.div>
         </div>
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visionValues.map((value, i) => (
               <motion.div
@@ -244,29 +188,6 @@ export default function Mission() {
                 </Card>
               </motion.div>
             ))}
-            
-            {/* Courage & Authenticity - Wider card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6 }}
-              className="md:col-span-2 lg:col-span-3"
-            >
-              <Card className="p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-transparent hover:border-accent/30 bg-white">
-                <div className="flex flex-col md:flex-row md:items-center gap-6">
-                  <div className="w-12 h-12 bg-slate-50 rounded-xl flex-shrink-0 flex items-center justify-center shadow-sm">
-                    <Brain className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-2">Courage & Authenticity</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      Leading with bravery, staying true to our values, and daring to challenge the status quo even when it is difficult.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
           </div>
         </div>
       </section>
@@ -336,13 +257,13 @@ export default function Mission() {
         </div>
       </section>
 
-      {/* Quote Section with Background Image - Reduced blue overlay */}
+      {/* Quote Section with Background Image */}
       <section className="py-24 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center z-0"
           style={{ backgroundImage: `url(${heroQuoteBg})` }}
         />
-        <div className="absolute inset-0 bg-primary/60 z-0"></div>
+        <div className="absolute inset-0 bg-primary/50 z-0"></div>
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-white opacity-10 rounded-full blur-3xl"></div>
         <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-black opacity-10 rounded-full blur-2xl"></div>
         

@@ -64,7 +64,7 @@ export default function Home() {
             </span>
             <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 leading-tight" style={{ textShadow: "0 2px 8px rgba(255,255,255,0.6)" }}>
               Women Leading <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent" style={{ filter: "drop-shadow(0 2px 4px rgba(255,255,255,0.5))" }}>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent" style={{ textShadow: "none", WebkitTextStroke: "0" }}>
                 Change
               </span>
             </h1>
@@ -115,7 +115,7 @@ export default function Home() {
             >
               <Card className="p-8 rounded-2xl shadow-sm border border-slate-100">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-secondary/30 rounded-lg text-primary">
+                  <div className="p-3 bg-primary/15 rounded-lg text-primary">
                     <Target className="h-8 w-8" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>
@@ -172,7 +172,7 @@ export default function Home() {
             >
               <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-secondary/30 rounded-lg text-primary">
+                  <div className="p-3 bg-primary/15 rounded-lg text-primary">
                     <Check className="h-8 w-8" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">What You Will Gain</h3>
@@ -180,7 +180,7 @@ export default function Home() {
                 <ul className="space-y-4">
                   {whatYouWillGain.map((item, i) => (
                     <li key={i} className="flex items-start">
-                      <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-0.5 mr-3">
+                      <span className="flex-shrink-0 h-6 w-6 rounded-full bg-primary/15 flex items-center justify-center text-primary mt-0.5 mr-3">
                         <Check className="h-3 w-3" />
                       </span>
                       <span className="text-slate-600">{item}</span>
@@ -194,7 +194,7 @@ export default function Home() {
       </section>
 
       {/* What to Expect Section - Simplified month headers only */}
-      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#f8f3f0' }}>
+      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#faf5f3' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}

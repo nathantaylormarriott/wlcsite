@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Check, GraduationCap, BookOpen, Users, Award, UserPlus, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown } from "lucide-react";
+import quoteBackground from "@assets/qoute_background_1766279935089.webp";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -227,6 +228,25 @@ export default function Join() {
             </Card>
           </motion.div>
         </div>
+
+        {/* Quote Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="relative rounded-3xl overflow-hidden mb-20"
+        >
+          <div 
+            className="absolute inset-0 bg-cover bg-center z-0"
+            style={{ backgroundImage: `url(${quoteBackground})` }}
+          />
+          <div className="absolute inset-0 bg-primary/60 z-0"></div>
+          <div className="relative z-10 py-20 px-8 text-center">
+            <h3 className="text-2xl md:text-4xl font-bold text-white max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
+              "Strength is not about being unbreakable; it's about becoming unshakeable in who you are."
+            </h3>
+          </div>
+        </motion.div>
 
         {/* CTA Section */}
         <motion.div
