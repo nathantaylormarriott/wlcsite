@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, GraduationCap, BookOpen, Users, Award, UserPlus, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown } from "lucide-react";
+import { Check, GraduationCap, BookOpen, Users, Award, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown, ArrowRight, Sparkles } from "lucide-react";
 import quoteBackground from "@assets/qoute_background_1766279935089.webp";
 
 const containerVariants = {
@@ -95,11 +95,12 @@ export default function Join() {
   const currentBenefits = activeTab === "participants" ? benefits : facilitatorBenefits;
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 pt-20">
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-b from-slate-50 to-secondary/10">
-        <div className="absolute inset-0 z-0 opacity-5">
-          <div className="absolute inset-0" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23457B9D' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }}></div>
+    <div className="flex flex-col min-h-screen pt-20">
+      {/* Hero Section with Gradient */}
+      <section className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-br from-slate-50 via-secondary/20 to-accent/10">
+        <div className="absolute inset-0 z-0 opacity-10">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-accent rounded-full blur-3xl"></div>
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
           <motion.div
@@ -118,12 +119,12 @@ export default function Join() {
             </p>
             
             {/* Tab Switcher */}
-            <div className="inline-flex p-1.5 bg-white border border-slate-200 rounded-full shadow-sm">
+            <div className="inline-flex p-1.5 bg-white border border-slate-200 rounded-full shadow-lg">
               <button
                 onClick={() => setActiveTab("participants")}
                 className={`px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 ${
                   activeTab === "participants"
-                    ? "bg-primary text-white shadow-md"
+                    ? "bg-gradient-to-r from-primary to-primary/80 text-white shadow-md"
                     : "text-slate-500 hover:text-primary"
                 }`}
                 data-testid="tab-participants"
@@ -134,7 +135,7 @@ export default function Join() {
                 onClick={() => setActiveTab("facilitators")}
                 className={`px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 ${
                   activeTab === "facilitators"
-                    ? "bg-primary text-white shadow-md"
+                    ? "bg-gradient-to-r from-primary to-primary/80 text-white shadow-md"
                     : "text-slate-500 hover:text-primary"
                 }`}
                 data-testid="tab-facilitators"
@@ -147,151 +148,166 @@ export default function Join() {
       </section>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        {/* Process Steps */}
-        <motion.div
-          key={activeTab}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 mt-12"
-        >
-          {currentSteps.map((step, i) => (
-            <motion.div key={i} variants={itemVariants}>
-              <Card className="p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 group bg-white h-full">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-xl font-bold transition-colors ${
-                  activeTab === "participants" 
-                    ? "bg-accent/15 text-accent group-hover:bg-accent group-hover:text-white"
-                    : "bg-secondary/20 text-primary group-hover:bg-primary group-hover:text-white"
-                }`}>
-                  {step.step}
-                </div>
-                <h3 className="font-display text-lg font-bold mb-3 text-slate-900">{step.title}</h3>
-                <p className="text-sm text-slate-500">{step.desc}</p>
+      <main className="flex-1 bg-gradient-to-b from-white to-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+          {/* Process Steps */}
+          <motion.div
+            key={activeTab}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 mt-12"
+          >
+            {currentSteps.map((step, i) => (
+              <motion.div key={i} variants={itemVariants}>
+                <Card className="p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 group bg-white h-full relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/20 to-transparent rounded-bl-full"></div>
+                  <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 text-xl font-bold transition-all duration-300 ${
+                    activeTab === "participants" 
+                      ? "bg-gradient-to-br from-accent/20 to-accent/5 text-accent group-hover:from-accent group-hover:to-accent/80 group-hover:text-white group-hover:shadow-lg"
+                      : "bg-gradient-to-br from-secondary/30 to-secondary/10 text-primary group-hover:from-primary group-hover:to-primary/80 group-hover:text-white group-hover:shadow-lg"
+                  }`}>
+                    {step.step}
+                  </div>
+                  <h3 className="font-display text-lg font-bold mb-3 text-slate-900">{step.title}</h3>
+                  <p className="text-sm text-slate-500">{step.desc}</p>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Two Column Section */}
+          <div className="grid md:grid-cols-2 gap-8 items-stretch mb-20">
+            {/* Who Can Join / Eligibility */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <Card className="p-10 rounded-3xl shadow-lg border border-slate-200 relative overflow-hidden bg-white h-full">
+                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-accent/15 to-transparent rounded-bl-full"></div>
+                <h2 className="font-display text-2xl font-bold mb-8 text-slate-900">
+                  {activeTab === "participants" ? "Who Can Join?" : "Who Can Facilitate?"}
+                </h2>
+                <ul className="space-y-6 relative z-10">
+                  {currentEligibility.map((item, i) => (
+                    <li key={i} className="flex items-start gap-4">
+                      <div className="mt-1 bg-gradient-to-br from-accent/30 to-accent/10 p-1.5 rounded-full flex-shrink-0">
+                        <Check className="h-4 w-4 text-accent" />
+                      </div>
+                      <div>
+                        <strong className="block text-slate-900 text-base mb-1">{item.title}</strong>
+                        <span className="text-slate-600 text-sm">{item.desc}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </Card>
             </motion.div>
-          ))}
-        </motion.div>
 
-        {/* Two Column Section */}
-        <div className="grid md:grid-cols-2 gap-12 items-start mb-24">
-          {/* Who Can Join / Eligibility */}
+            {/* Programme Benefits */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <Card className="p-10 rounded-3xl shadow-lg border border-secondary/30 relative overflow-hidden bg-gradient-to-br from-secondary/15 to-secondary/5 h-full">
+                <div className="absolute bottom-0 left-0 w-40 h-40 bg-gradient-to-tr from-white/50 to-transparent rounded-tr-full"></div>
+                <h2 className="font-display text-2xl font-bold mb-8 text-slate-900">
+                  {activeTab === "participants" ? "Programme Benefits" : "Facilitator Benefits"}
+                </h2>
+                <div className="grid grid-cols-2 gap-4 relative z-10">
+                  {currentBenefits.map((benefit, i) => (
+                    <div key={i} className="p-5 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                      <benefit.icon className="h-7 w-7 text-primary mb-3" />
+                      <h4 className="font-bold text-sm text-slate-900">{benefit.title}</h4>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </motion.div>
+          </div>
+
+          {/* Quote Section */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="relative rounded-3xl overflow-hidden mb-20"
           >
-            <Card className="p-10 md:p-12 rounded-3xl shadow-lg border border-slate-200 relative overflow-hidden bg-white">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-accent/10 rounded-full -mr-10 -mt-10 blur-3xl"></div>
-              <h2 className="font-display text-3xl font-bold mb-8 text-slate-900">
-                {activeTab === "participants" ? "Who Can Join?" : "Who Can Facilitate?"}
-              </h2>
-              <ul className="space-y-6 relative z-10">
-                {currentEligibility.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <div className="mt-1 bg-accent/20 p-1 rounded-full flex-shrink-0">
-                      <Check className="h-4 w-4 text-accent" />
-                    </div>
-                    <div>
-                      <strong className="block text-slate-900 text-lg mb-1">{item.title}</strong>
-                      <span className="text-slate-600">{item.desc}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+            <div 
+              className="absolute inset-0 bg-cover bg-center z-0"
+              style={{ backgroundImage: `url(${quoteBackground})` }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/70 to-primary/50 z-0"></div>
+            <div className="relative z-10 py-16 px-8 text-center">
+              <Sparkles className="h-8 w-8 text-white/80 mx-auto mb-4" />
+              <h3 className="text-2xl md:text-3xl font-bold text-white max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
+                "Strength is not about being unbreakable; it's about becoming unshakeable in who you are."
+              </h3>
+            </div>
           </motion.div>
 
-          {/* Programme Benefits */}
+          {/* CTA Section - Improved Design */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="relative rounded-3xl overflow-hidden mb-20"
           >
-            <Card className="p-10 md:p-12 rounded-3xl shadow-inner border border-secondary/30 relative overflow-hidden bg-secondary/10">
-              <div className="absolute bottom-0 left-0 w-40 h-40 bg-white/40 rounded-full -ml-10 -mb-10 blur-3xl"></div>
-              <h2 className="font-display text-3xl font-bold mb-8 text-slate-900">
-                {activeTab === "participants" ? "Programme Benefits" : "Facilitator Benefits"}
-              </h2>
-              <div className="grid grid-cols-2 gap-5 relative z-10">
-                {currentBenefits.map((benefit, i) => (
-                  <div key={i} className="p-5 rounded-2xl bg-white shadow-sm border border-slate-100">
-                    <benefit.icon className="h-8 w-8 text-primary mb-3" />
-                    <h4 className="font-bold text-base text-slate-900">{benefit.title}</h4>
-                  </div>
-                ))}
-                <div className="col-span-2 p-5 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center gap-4">
-                  <UserPlus className="h-8 w-8 text-primary" />
-                  <h4 className="font-bold text-base text-slate-900">Alumni Community Access</h4>
-                </div>
-              </div>
-            </Card>
+            <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-primary/90 z-0"></div>
+            <div className="absolute inset-0 z-0">
+              <div className="absolute top-0 right-0 w-96 h-96 bg-accent/20 rounded-full blur-3xl -mr-48 -mt-48"></div>
+              <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/20 rounded-full blur-3xl -ml-40 -mb-40"></div>
+            </div>
+            <div className="relative z-10 py-20 px-8 text-center">
+              <motion.div
+                initial={{ scale: 0.9 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <span className="inline-block py-1.5 px-4 rounded-full bg-white/10 text-white/80 text-xs font-bold tracking-wide mb-6 border border-white/20 uppercase backdrop-blur-sm">
+                  {activeTab === "participants" ? "Autumn Cohort Open" : "Facilitators Wanted"}
+                </span>
+                <h3 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+                  Ready to start your journey?
+                </h3>
+                <p className="text-white/70 mb-10 text-lg max-w-xl mx-auto">
+                  {activeTab === "participants" 
+                    ? "Take the first step towards becoming the leader you were meant to be."
+                    : "Share your expertise and help shape the next generation of women leaders."
+                  }
+                </p>
+                <Button 
+                  size="lg" 
+                  className="bg-white text-slate-900 hover:bg-accent hover:text-white font-bold rounded-full px-12 h-14 shadow-2xl text-lg transition-all group"
+                  data-testid="button-apply"
+                >
+                  {activeTab === "participants" ? "Apply Now" : "Express Interest"}
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* FAQ Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-3xl font-display font-bold text-center mb-10 text-slate-900">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-4">
+              {faqs.map((faq, i) => (
+                <FAQItem key={i} question={faq.q} answer={faq.a} />
+              ))}
+            </div>
           </motion.div>
         </div>
-
-        {/* Quote Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative rounded-3xl overflow-hidden mb-20"
-        >
-          <div 
-            className="absolute inset-0 bg-cover bg-center z-0"
-            style={{ backgroundImage: `url(${quoteBackground})` }}
-          />
-          <div className="absolute inset-0 bg-primary/60 z-0"></div>
-          <div className="relative z-10 py-20 px-8 text-center">
-            <h3 className="text-2xl md:text-4xl font-bold text-white max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
-              "Strength is not about being unbreakable; it's about becoming unshakeable in who you are."
-            </h3>
-          </div>
-        </motion.div>
-
-        {/* CTA Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center py-16 bg-slate-900 rounded-3xl relative overflow-hidden mb-20"
-        >
-          <div className="absolute top-0 right-0 p-12 opacity-5 transform rotate-12 scale-150">
-            <Users className="h-32 w-32 text-white" />
-          </div>
-          <div className="relative z-10 px-6">
-            <h3 className="text-3xl font-display font-bold text-white mb-4">Ready to start your journey?</h3>
-            <p className="text-slate-300 mb-8 text-lg">
-              {activeTab === "participants" 
-                ? "Applications for the Autumn Cohort are now open."
-                : "We're looking for passionate facilitators to join our team."
-              }
-            </p>
-            <Button 
-              size="lg" 
-              className="bg-white text-slate-900 hover:bg-accent hover:text-white font-bold rounded-full px-10 h-14 shadow-lg text-lg transition-all"
-              data-testid="button-apply"
-            >
-              {activeTab === "participants" ? "Apply Now" : "Express Interest"}
-            </Button>
-          </div>
-        </motion.div>
-
-        {/* FAQ Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-3xl mx-auto"
-        >
-          <h2 className="text-3xl font-display font-bold text-center mb-10 text-slate-900">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, i) => (
-              <FAQItem key={i} question={faq.q} answer={faq.a} />
-            ))}
-          </div>
-        </motion.div>
       </main>
     </div>
   );

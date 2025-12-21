@@ -149,9 +149,9 @@ export default function Mission() {
       <section className="py-20 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url(${visionBg})`, opacity: 0.3 }}
+          style={{ backgroundImage: `url(${visionBg})`, opacity: 0.45 }}
         />
-        <div className="absolute inset-0 bg-white/70 z-0"></div>
+        <div className="absolute inset-0 bg-white/60 z-0"></div>
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 relative z-10">
           <motion.div
@@ -163,7 +163,7 @@ export default function Mission() {
             <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-8">
               Our Vision
             </h2>
-            <p className="text-xl text-slate-700 font-light italic leading-normal bg-white/60 backdrop-blur-sm rounded-xl py-4 px-6 inline-block">
+            <p className="text-xl text-slate-700 font-light italic leading-normal bg-white/70 backdrop-blur-sm rounded-xl py-4 px-6 inline-block shadow-sm">
               "A world where women's voices shape every level of community and public life, creating fair, safe, empowered, and inclusive societies."
             </p>
           </motion.div>
@@ -274,7 +274,7 @@ export default function Mission() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6 text-white" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
-              "Ride with intention, not urgency, your growth is not a race, it is a reclamation"
+              "Rise with intention, not urgency, your growth is not a race, it is a reclamation"
             </h2>
             <div className="mt-10">
               <Link href="/join">
