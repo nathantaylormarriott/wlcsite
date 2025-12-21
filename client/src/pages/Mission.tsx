@@ -121,12 +121,13 @@ export default function Mission() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen pt-20">
-      {/* Hero Section with Inverse Gradient */}
-      <section className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-bl from-slate-50 via-secondary/20 to-accent/10">
-        <div className="absolute inset-0 z-0 opacity-10">
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
-          <div className="absolute top-0 left-1/4 w-80 h-80 bg-accent rounded-full blur-3xl"></div>
+    <div className="flex flex-col min-h-screen bg-slate-50 pt-20">
+      {/* Hero Section */}
+      <section className="relative py-20 lg:py-28 overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+          <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+            <path className="text-secondary" d="M0 100 C 20 0 50 0 100 100 Z" fill="currentColor"></path>
+          </svg>
         </div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <motion.div
@@ -134,10 +135,10 @@ export default function Mission() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-6xl font-display font-bold text-slate-900 mb-8 tracking-tight">
+            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-8 tracking-tight">
               Mission & Vision
             </h1>
-            <p className="text-lg md:text-xl leading-relaxed text-slate-600 max-w-3xl mx-auto">
+            <p className="text-xl md:text-2xl leading-relaxed text-slate-600 font-light max-w-4xl mx-auto">
               "To empower women with the confidence, skills, and knowledge to influence their communities, participate in democracy, and lead positive change."
             </p>
           </motion.div>
@@ -148,9 +149,9 @@ export default function Mission() {
       <section className="py-20 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url(${visionBg})`, opacity: 0.5 }}
+          style={{ backgroundImage: `url(${visionBg})`, opacity: 0.45 }}
         />
-        <div className="absolute inset-0 bg-white/50 z-0"></div>
+        <div className="absolute inset-0 bg-white/60 z-0"></div>
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 relative z-10">
           <motion.div
@@ -158,15 +159,13 @@ export default function Mission() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="inline-block bg-white/80 backdrop-blur-sm rounded-2xl py-8 px-10 shadow-lg border border-white/50">
-              <span className="text-accent font-bold tracking-widest uppercase text-sm mb-3 block">The Future We See</span>
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-6">
-                Our Vision
-              </h2>
-              <p className="text-lg text-slate-700 font-light italic leading-relaxed max-w-2xl mx-auto">
-                "A world where women's voices shape every level of community and public life, creating fair, safe, empowered, and inclusive societies."
-              </p>
-            </div>
+            <span className="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">The Future We See</span>
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-8">
+              Our Vision
+            </h2>
+            <p className="text-xl text-slate-700 font-light italic leading-normal bg-white/70 backdrop-blur-sm rounded-xl py-4 px-6 inline-block shadow-sm">
+              "A world where women's voices shape every level of community and public life, creating fair, safe, empowered, and inclusive societies."
+            </p>
           </motion.div>
         </div>
         
@@ -181,7 +180,7 @@ export default function Mission() {
                 transition={{ delay: i * 0.1 }}
               >
                 <Card className="p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-transparent hover:border-accent/30 bg-white h-full">
-                  <div className="w-12 h-12 bg-gradient-to-br from-secondary/30 to-secondary/10 rounded-xl flex items-center justify-center mb-6 shadow-sm">
+                  <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-6 shadow-sm">
                     <value.icon className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 mb-3">{value.title}</h3>
@@ -194,7 +193,7 @@ export default function Mission() {
       </section>
 
       {/* Programme Details Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-slate-50">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -220,10 +219,9 @@ export default function Mission() {
           >
             {programmeMonths.map((month, i) => (
               <motion.div key={i} variants={itemVariants}>
-                <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-white h-full relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
+                <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-slate-50 h-full">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary/80 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+                    <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
                       {month.month}
                     </div>
                     <h4 className="font-bold text-lg text-slate-900">Month {month.month}</h4>
