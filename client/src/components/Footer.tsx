@@ -68,7 +68,7 @@ export function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="lg:ml-10">
             <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Quick Links</h4>
             <ul className="space-y-2 md:space-y-3 text-sm">
               <li><Link href="/" className="text-slate-200 hover:text-[#A8DADC] transition-colors">About Us</Link></li>
@@ -134,7 +134,7 @@ export function Footer() {
               <img 
                 src={auroraMediaLogo} 
                 alt="Aurora Media" 
-                className="h-8 md:h-10 w-auto object-contain -mt-[5px]"
+                className="h-8 md:h-10 w-auto object-contain -mt-[4px]"
               />
             </div>
           </div>
