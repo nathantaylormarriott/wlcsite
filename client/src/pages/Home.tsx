@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import safeSpaceBg from "@assets/safe_space_commitments_background_1766276060781.webp";
-import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target } from "lucide-react";
+import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target, Calendar, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -27,11 +27,71 @@ export default function Home() {
     "Foster a supportive network of peers and mentors."
   ];
 
-  const timeline = [
-    { week: "1", title: "Weeks 1-6", desc: "Self-Discovery & Confidence Building" },
-    { week: "2", title: "Weeks 7-12", desc: "Understanding Civic Structures & Power" },
-    { week: "3", title: "Weeks 13-18", desc: "Campaigning & Project Planning" },
-    { week: "25", title: "Graduation", desc: "Presentation of Community Projects" },
+  const programmeMonths = [
+    {
+      month: 1,
+      title: "Building Confidence & Voice",
+      weeks: [
+        { week: "01", content: "Welcome & orientation - goal setting, campaign intro, leadership reflections" },
+        { week: "02", content: "Storytelling for impact - crafting your narrative" },
+        { week: "03", content: "Overcoming imposter syndrome and fear of public speaking" },
+        { week: "04", content: "Voice projection, body language, and stage presence", note: "Guest: local drama coach or public speaker" },
+      ]
+    },
+    {
+      month: 2,
+      title: "Leadership in Action",
+      weeks: [
+        { week: "05", content: "Leadership styles - discovering your approach" },
+        { week: "06", content: "Conflict resolution and decision-making" },
+        { week: "07", content: "Emotional intelligence and active listening" },
+        { week: "08", content: "Women in leadership panel", note: "Local councillors, business leaders" },
+      ]
+    },
+    {
+      month: 3,
+      title: "Political Literacy & Local Democracy",
+      weeks: [
+        { week: "", content: "Trip to Birmingham Council House", isTrip: true, date: "03/03/26" },
+        { week: "09", content: "How local councils operate - structures and elections" },
+        { week: "10", content: "Role of councillors, MPs, and community boards" },
+        { week: "11", content: "Understanding Elections - How to vote, How to register, Lead others to vote" },
+        { week: "12", content: "Mock council session - debating a local issue" },
+      ]
+    },
+    {
+      month: 4,
+      title: "Understanding Rights & Responsibilities",
+      weeks: [
+        { week: "13", content: "Introduction to the Equality Act - rights, protected characteristics" },
+        { week: "14", content: "Recognising and challenging discrimination" },
+        { week: "", content: "Trip to House of Commons", isTrip: true, date: "09/04/26" },
+        { week: "15", content: "Safeguarding principles and responsibilities" },
+        { week: "16", content: "Case study workshop - ethical dilemmas" },
+      ]
+    },
+    {
+      month: 5,
+      title: "Advocacy & Community Action",
+      weeks: [
+        { week: "17", content: "Introduction to advocacy - identifying local issues" },
+        { week: "18", content: "Campaign planning and messaging" },
+        { week: "", content: "Media Trip", isTrip: true, date: "12/05/26" },
+        { week: "19", content: "Partnership building - working with community groups and media" },
+        { week: "20", content: "Guest speaker - grassroots organisation or local campaign leader" },
+        { week: "21", content: "WFH week to work on project with support from tutors" },
+      ]
+    },
+    {
+      month: 6,
+      title: "Impact, Networking & Legacy",
+      weeks: [
+        { week: "22", content: "Presenting advocacy projects - public speaking showcase" },
+        { week: "23", content: "Personal development planning - next steps in leadership" },
+        { week: "24", content: "Networking event with local councillors, MPs, and organisations" },
+        { week: "25", content: "Celebration & certificates - reflection circle, alumni network launch" },
+      ]
+    },
   ];
 
   const safeSpaceValues = [
@@ -131,11 +191,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What You Will Gain Section - Swapped layout */}
+      {/* What You Will Gain Section */}
       <section className="py-20 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Who Is It For? - Now on the left */}
+            {/* Who Is It For? */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -161,7 +221,7 @@ export default function Home() {
               </Card>
             </motion.div>
             
-            {/* What You Will Gain - Now on the right */}
+            {/* What You Will Gain */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -184,41 +244,63 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What to Expect Section - Reduced background intensity */}
-      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#f0e4de' }}>
+      {/* What to Expect Section - Detailed 6-month programme */}
+      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#f5ebe6' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-12"
           >
             <h2 className="text-3xl font-bold font-display text-slate-900">What to Expect</h2>
-            <p className="mt-4 text-slate-700">A journey of growth spanning 25 weeks</p>
+            <p className="mt-4 text-slate-700">A transformative 25-week journey across 6 months</p>
           </motion.div>
           
-          <div className="relative">
-            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-white/60 -translate-y-1/2 rounded-full"></div>
-            <motion.div 
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10"
-            >
-              {timeline.map((phase, i) => (
-                <motion.div key={i} variants={itemVariants} className="h-full">
-                  <Card className="p-6 rounded-xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-shadow group bg-white h-full flex flex-col min-h-[200px]">
-                    <div className="w-12 h-12 mx-auto bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                      {phase.week}
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {programmeMonths.map((month, i) => (
+              <motion.div key={i} variants={itemVariants}>
+                <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-white h-full">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+                      {month.month}
                     </div>
-                    <h4 className="font-bold text-lg mb-2 text-slate-900">{phase.title}</h4>
-                    <p className="text-sm text-slate-600 flex-grow">{phase.desc}</p>
-                  </Card>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
+                    <h4 className="font-bold text-lg text-slate-900">Month {month.month}</h4>
+                  </div>
+                  <h5 className="text-primary font-semibold mb-4 text-sm uppercase tracking-wide">{month.title}</h5>
+                  <ul className="space-y-3">
+                    {month.weeks.map((week, j) => (
+                      <li key={j} className={`text-sm ${week.isTrip ? 'bg-accent/10 p-2 rounded-lg border border-accent/20' : ''}`}>
+                        {week.isTrip ? (
+                          <div className="flex items-start gap-2">
+                            <MapPin className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                            <div>
+                              <span className="font-medium text-slate-900">{week.content}</span>
+                              {week.date && <span className="text-accent text-xs ml-2">({week.date})</span>}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="flex items-start gap-2">
+                            <span className="text-primary font-semibold min-w-[3rem]">Week {week.week}:</span>
+                            <div>
+                              <span className="text-slate-600">{week.content}</span>
+                              {week.note && <span className="text-slate-400 text-xs block mt-1">({week.note})</span>}
+                            </div>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
