@@ -246,8 +246,11 @@ export default function Mission() {
                             </div>
                           </div>
                         ) : (
-                          <div className="flex items-start gap-2">
-                            <span className="text-primary font-semibold min-w-[3rem]">Week {week.week}:</span>
+                          <div className="flex items-start gap-3">
+                            <div className="text-primary font-semibold min-w-[2.5rem] text-center flex-shrink-0">
+                              <span className="block text-xs">Week</span>
+                              <span className="block text-sm">{week.week}</span>
+                            </div>
                             <div>
                               <span className="text-slate-600">{week.content}</span>
                               {week.note && <span className="text-slate-400 text-xs block mt-1">({week.note})</span>}
