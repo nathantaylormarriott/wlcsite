@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How to Join - Women Leading Change | Saathi House</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: "#457B9D", // Warmer blue
+                            light: "#A8DADC", // Soft blue
+                            dark: "#1D3557", // Deep blue for text contrast
+                        },
+                        secondary: "#E6A697", // Terracotta/Peach accent
+                        "background-light": "#F8F8F8", // Creamy white
+                        "background-dark": "#1D3557",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#457B9D",
+                        "text-light": "#2d3748",
+                        "text-dark": "#F1FAEE",
+                        "border-light": "#E2E8F0",
+                        "border-dark": "#A8DADC",
+                    },
+                    fontFamily: {
+                        display: ['"DM Sans"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        xl: "1rem",
+                        "2xl": "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>html { scroll-behavior: smooth; }.tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-body antialiased transition-colors duration-300">
+<section class="relative py-16 md:py-24 overflow-hidden bg-gradient-to-b from-background-light to-blue-50/50 dark:from-background-dark dark:to-primary-dark">
+<div class="absolute inset-0 z-0 opacity-10 dark:opacity-5 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+<div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+<span class="inline-block py-1.5 px-4 rounded-full bg-secondary/15 text-secondary text-xs font-bold tracking-wide mb-6 border border-secondary/30 uppercase">Women Leading Change</span>
+<h1 class="font-display text-4xl md:text-6xl font-bold mb-6 text-primary-dark dark:text-white leading-tight">Join Our Movement</h1>
+<p class="text-lg md:text-xl text-gray-600 dark:text-blue-100 max-w-2xl mx-auto mb-12">
+                Whether you're looking to develop your leadership skills or mentor the next generation, there is a place for you at Saathi House.
+            </p>
+<div class="inline-flex p-1.5 bg-white dark:bg-primary-dark border border-gray-100 dark:border-primary rounded-full shadow-sm relative z-20">
+<button class="px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 shadow-md bg-primary text-white" id="tab-participants" onclick="switchTab('participants')">
+                    Become a Participant
+                </button>
+<button class="px-8 py-3 rounded-full text-sm font-medium text-gray-500 dark:text-blue-200 hover:text-primary dark:hover:text-white transition-all duration-300" id="tab-facilitators" onclick="switchTab('facilitators')">
+                    Become a Facilitator
+                </button>
+</div>
+</div>
+</section>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+<div class="tab-content active" id="content-participants">
+<div class="grid md:grid-cols-4 gap-6 mb-20 mt-12">
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-secondary group-hover:text-white transition-colors">1</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Online Application</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">Complete a simple form sharing your interest and background.</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-secondary group-hover:text-white transition-colors">2</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Intro Call</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">A friendly 15-minute chat to discuss your goals and answer questions.</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-secondary group-hover:text-white transition-colors">3</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Enrolment</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">Confirm your spot and complete necessary registration paperwork.</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-secondary group-hover:text-white transition-colors">4</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Welcome Pack</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">Receive your course materials and access to the online portal.</p>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-12 items-start mb-24">
+<div class="bg-white dark:bg-primary-dark rounded-3xl p-10 md:p-12 shadow-lg border border-border-light dark:border-primary relative overflow-hidden">
+<div class="absolute top-0 right-0 w-40 h-40 bg-secondary/10 rounded-full -mr-10 -mt-10 blur-3xl"></div>
+<h2 class="font-display text-3xl font-bold mb-8 text-primary-dark dark:text-white">Who Can Join?</h2>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<div class="mt-1 bg-secondary/20 p-1 rounded-full">
+<span class="material-icons-outlined text-secondary text-sm block">check</span>
+</div>
+<div>
+<strong class="block text-primary-dark dark:text-white text-lg mb-1">Women aged 18+</strong>
+<span class="text-gray-600 dark:text-blue-100">Open to all women residing in the local area.</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 bg-secondary/20 p-1 rounded-full">
+<span class="material-icons-outlined text-secondary text-sm block">check</span>
+</div>
+<div>
+<strong class="block text-primary-dark dark:text-white text-lg mb-1">No Prior Experience Needed</strong>
+<span class="text-gray-600 dark:text-blue-100">We welcome beginners and seasoned leaders alike.</span>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 bg-secondary/20 p-1 rounded-full">
+<span class="material-icons-outlined text-secondary text-sm block">check</span>
+</div>
+<div>
+<strong class="block text-primary-dark dark:text-white text-lg mb-1">Commitment to Growth</strong>
+<span class="text-gray-600 dark:text-blue-100">Must be able to attend 80% of workshop sessions.</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-primary-light/20 dark:bg-surface-dark rounded-3xl p-10 md:p-12 shadow-inner border border-primary-light/30 dark:border-primary-light/10 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-40 h-40 bg-white/40 dark:bg-primary-light/10 rounded-full -ml-10 -mb-10 blur-3xl"></div>
+<h2 class="font-display text-3xl font-bold mb-8 text-primary-dark dark:text-white">Program Benefits</h2>
+<div class="grid grid-cols-2 gap-5">
+<div class="p-5 rounded-2xl bg-white dark:bg-primary-dark/50 shadow-sm border border-transparent dark:border-primary-light/10">
+<span class="material-icons-outlined text-primary dark:text-secondary mb-3 text-3xl">school</span>
+<h4 class="font-bold text-base text-primary-dark dark:text-white">Weekly Workshops</h4>
+</div>
+<div class="p-5 rounded-2xl bg-white dark:bg-primary-dark/50 shadow-sm border border-transparent dark:border-primary-light/10">
+<span class="material-icons-outlined text-primary dark:text-secondary mb-3 text-3xl">menu_book</span>
+<h4 class="font-bold text-base text-primary-dark dark:text-white">Course Workbook</h4>
+</div>
+<div class="p-5 rounded-2xl bg-white dark:bg-primary-dark/50 shadow-sm border border-transparent dark:border-primary-light/10">
+<span class="material-icons-outlined text-primary dark:text-secondary mb-3 text-3xl">groups</span>
+<h4 class="font-bold text-base text-primary-dark dark:text-white">Networking</h4>
+</div>
+<div class="p-5 rounded-2xl bg-white dark:bg-primary-dark/50 shadow-sm border border-transparent dark:border-primary-light/10">
+<span class="material-icons-outlined text-primary dark:text-secondary mb-3 text-3xl">emoji_events</span>
+<h4 class="font-bold text-base text-primary-dark dark:text-white">Graduation</h4>
+</div>
+<div class="col-span-2 p-5 rounded-2xl bg-white dark:bg-primary-dark/50 shadow-sm border border-transparent dark:border-primary-light/10 flex items-center gap-4">
+<span class="material-icons-outlined text-primary dark:text-secondary text-3xl">workspace_premium</span>
+<h4 class="font-bold text-base text-primary-dark dark:text-white">Alumni Community Access</h4>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center py-16 bg-primary-dark rounded-3xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-12 opacity-5 transform rotate-12 scale-150">
+<span class="material-icons-outlined text-9xl text-white">campaign</span>
+</div>
+<div class="relative z-10 px-6">
+<h3 class="text-3xl font-display font-bold text-white mb-4">Ready to start your journey?</h3>
+<p class="text-blue-100 mb-8 text-lg">Applications for the Autumn Cohort are now open.</p>
+<button class="bg-white text-primary-dark px-10 py-4 rounded-full font-bold hover:bg-secondary hover:text-white transition shadow-lg text-lg">Apply Now</button>
+</div>
+</div>
+</div>
+<div class="tab-content hidden" id="content-facilitators">
+<div class="grid md:grid-cols-4 gap-6 mb-20 mt-12">
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-primary-light/20 text-primary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-primary group-hover:text-white transition-colors">1</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Interest Form</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">Submit an inquiry detailing your expertise.</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-primary-light/20 text-primary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-primary group-hover:text-white transition-colors">2</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Interview</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">Meet with program directors to align values.</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-primary-light/20 text-primary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-primary group-hover:text-white transition-colors">3</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Safeguarding</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">Complete necessary background checks and training.</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-8 rounded-2xl border border-border-light dark:border-primary-light/20 shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-primary-light/20 text-primary flex items-center justify-center mb-6 text-xl font-bold group-hover:bg-primary group-hover:text-white transition-colors">4</div>
+<h3 class="font-display text-lg font-bold mb-3 text-primary-dark dark:text-white">Onboarding</h3>
+<p class="text-sm text-gray-500 dark:text-blue-50">Get access to the facilitator portal and curriculum.</p>
+</div>
+</div>
+<div class="bg-white dark:bg-primary-dark rounded-3xl p-10 md:p-14 shadow-lg border border-border-light dark:border-primary mb-12">
+<div class="md:flex gap-16 items-center">
+<div class="md:w-1/2">
+<h2 class="font-display text-3xl font-bold mb-6 text-primary-dark dark:text-white">Facilitator Requirements</h2>
+<p class="text-gray-600 dark:text-blue-100 mb-8 text-lg leading-relaxed">We look for inspiring individuals who can hold space for others and guide them through their leadership journey with empathy and expertise.</p>
+<div class="flex flex-wrap gap-3 mb-4">
+<span class="px-5 py-2.5 rounded-lg bg-primary-light/10 dark:bg-primary-light/20 text-primary-dark dark:text-primary-light text-sm font-bold tracking-wide">Leadership Experience</span>
+<span class="px-5 py-2.5 rounded-lg bg-primary-light/10 dark:bg-primary-light/20 text-primary-dark dark:text-primary-light text-sm font-bold tracking-wide">Empathy</span>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="px-5 py-2.5 rounded-lg bg-primary-light/10 dark:bg-primary-light/20 text-primary-dark dark:text-primary-light text-sm font-bold tracking-wide">Aligned Values</span>
+<span class="px-5 py-2.5 rounded-lg bg-primary-light/10 dark:bg-primary-light/20 text-primary-dark dark:text-primary-light text-sm font-bold tracking-wide">Confidence</span>
+</div>
+</div>
+<div class="md:w-1/2 mt-10 md:mt-0 relative">
+<div class="aspect-video bg-gradient-to-tr from-primary-light to-secondary/30 dark:from-primary dark:to-secondary/20 rounded-2xl flex items-center justify-center border-4 border-white dark:border-primary-dark shadow-2xl">
+<span class="text-white dark:text-white flex flex-col items-center">
+<span class="material-icons-outlined text-6xl mb-3 drop-shadow-md">play_circle_filled</span>
+<span class="font-bold tracking-wide drop-shadow-sm">Facilitator Introduction</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center py-16 bg-white dark:bg-surface-dark border-2 border-dashed border-primary-light/50 dark:border-primary-light/20 rounded-3xl">
+<h3 class="text-2xl font-display font-bold text-primary-dark dark:text-white mb-4">Have skills to share?</h3>
+<p class="text-gray-600 dark:text-blue-50 mb-10 text-lg">We are constantly growing our pool of talented facilitators.</p>
+<button class="bg-primary text-white px-10 py-3.5 rounded-full font-bold hover:bg-primary-dark transition shadow-lg">Submit Interest</button>
+</div>
+</div>
+<section class="mt-28 max-w-3xl mx-auto">
+<h2 class="text-center font-display text-3xl font-bold mb-12 text-primary-dark dark:text-white">Frequently Asked Questions</h2>
+<div class="space-y-5">
+<details class="group bg-white dark:bg-surface-dark p-6 rounded-xl border border-border-light dark:border-primary-light/20 cursor-pointer open:ring-2 open:ring-primary-light/50 transition-all shadow-sm">
+<summary class="flex justify-between items-center font-medium list-none text-lg text-primary-dark dark:text-white">
+<span>What is the time commitment required?</span>
+<span class="transition group-open:rotate-180 text-primary dark:text-primary-light">
+<span class="material-icons-outlined">expand_more</span>
+</span>
+</summary>
+<div class="text-gray-600 dark:text-blue-50 mt-4 leading-relaxed text-sm">
+                        Participants should expect to commit approximately 4-6 hours per week, including workshop attendance and personal reflection time. The program runs for 12 weeks.
+                    </div>
+</details>
+<details class="group bg-white dark:bg-surface-dark p-6 rounded-xl border border-border-light dark:border-primary-light/20 cursor-pointer open:ring-2 open:ring-primary-light/50 transition-all shadow-sm">
+<summary class="flex justify-between items-center font-medium list-none text-lg text-primary-dark dark:text-white">
+<span>Is there a cost to join the program?</span>
+<span class="transition group-open:rotate-180 text-primary dark:text-primary-light">
+<span class="material-icons-outlined">expand_more</span>
+</span>
+</summary>
+<div class="text-gray-600 dark:text-blue-50 mt-4 leading-relaxed text-sm">
+                        The Women Leading Change program is fully funded for eligible participants. However, a small refundable deposit may be required to secure your place.
+                    </div>
+</details>
+<details class="group bg-white dark:bg-surface-dark p-6 rounded-xl border border-border-light dark:border-primary-light/20 cursor-pointer open:ring-2 open:ring-primary-light/50 transition-all shadow-sm">
+<summary class="flex justify-between items-center font-medium list-none text-lg text-primary-dark dark:text-white">
+<span>Where are the workshops held?</span>
+<span class="transition group-open:rotate-180 text-primary dark:text-primary-light">
+<span class="material-icons-outlined">expand_more</span>
+</span>
+</summary>
+<div class="text-gray-600 dark:text-blue-50 mt-4 leading-relaxed text-sm">
+                        Workshops are held at Saathi House in Birmingham. Some elective modules may be delivered online via our secure portal.
+                    </div>
+</details>
+<details class="group bg-white dark:bg-surface-dark p-6 rounded-xl border border-border-light dark:border-primary-light/20 cursor-pointer open:ring-2 open:ring-primary-light/50 transition-all shadow-sm">
+<summary class="flex justify-between items-center font-medium list-none text-lg text-primary-dark dark:text-white">
+<span>Is the venue accessible?</span>
+<span class="transition group-open:rotate-180 text-primary dark:text-primary-light">
+<span class="material-icons-outlined">expand_more</span>
+</span>
+</summary>
+<div class="text-gray-600 dark:text-blue-50 mt-4 leading-relaxed text-sm">
+                        Yes, Saathi House is fully wheelchair accessible. Please let us know of any specific accessibility requirements during your intro call.
+                    </div>
+</details>
+</div>
+</section>
+</main>
+<script>
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+                content.classList.add('hidden');
+            });
+            // Show selected content
+            const activeContent = document.getElementById(`content-${tabName}`);
+            activeContent.classList.remove('hidden');
+            // Small timeout to allow display:block to render before opacity transition
+            setTimeout(() => activeContent.classList.add('active'), 10);
+            // Update button styles
+            const btns = ['participants', 'facilitators'];
+            btns.forEach(btn => {
+                const button = document.getElementById(`tab-${btn}`);
+                if (btn === tabName) {
+                    button.className = "px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 shadow-md bg-primary text-white";
+                } else {
+                    button.className = "px-8 py-3 rounded-full text-sm font-medium text-gray-500 dark:text-blue-200 hover:text-primary dark:hover:text-white transition-all duration-300";
+                }
+            });
+        }
+    </script>
+</body></html>

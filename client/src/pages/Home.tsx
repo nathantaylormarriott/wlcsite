@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import safeSpaceBg from "@assets/safe_space_commitments_background_1766276060781.webp";
-import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target, Calendar, MapPin } from "lucide-react";
+import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -28,70 +28,12 @@ export default function Home() {
   ];
 
   const programmeMonths = [
-    {
-      month: 1,
-      title: "Building Confidence & Voice",
-      weeks: [
-        { week: "01", content: "Welcome & orientation - goal setting, campaign intro, leadership reflections" },
-        { week: "02", content: "Storytelling for impact - crafting your narrative" },
-        { week: "03", content: "Overcoming imposter syndrome and fear of public speaking" },
-        { week: "04", content: "Voice projection, body language, and stage presence", note: "Guest: local drama coach or public speaker" },
-      ]
-    },
-    {
-      month: 2,
-      title: "Leadership in Action",
-      weeks: [
-        { week: "05", content: "Leadership styles - discovering your approach" },
-        { week: "06", content: "Conflict resolution and decision-making" },
-        { week: "07", content: "Emotional intelligence and active listening" },
-        { week: "08", content: "Women in leadership panel", note: "Local councillors, business leaders" },
-      ]
-    },
-    {
-      month: 3,
-      title: "Political Literacy & Local Democracy",
-      weeks: [
-        { week: "", content: "Trip to Birmingham Council House", isTrip: true, date: "03/03/26" },
-        { week: "09", content: "How local councils operate - structures and elections" },
-        { week: "10", content: "Role of councillors, MPs, and community boards" },
-        { week: "11", content: "Understanding Elections - How to vote, How to register, Lead others to vote" },
-        { week: "12", content: "Mock council session - debating a local issue" },
-      ]
-    },
-    {
-      month: 4,
-      title: "Understanding Rights & Responsibilities",
-      weeks: [
-        { week: "13", content: "Introduction to the Equality Act - rights, protected characteristics" },
-        { week: "14", content: "Recognising and challenging discrimination" },
-        { week: "", content: "Trip to House of Commons", isTrip: true, date: "09/04/26" },
-        { week: "15", content: "Safeguarding principles and responsibilities" },
-        { week: "16", content: "Case study workshop - ethical dilemmas" },
-      ]
-    },
-    {
-      month: 5,
-      title: "Advocacy & Community Action",
-      weeks: [
-        { week: "17", content: "Introduction to advocacy - identifying local issues" },
-        { week: "18", content: "Campaign planning and messaging" },
-        { week: "", content: "Media Trip", isTrip: true, date: "12/05/26" },
-        { week: "19", content: "Partnership building - working with community groups and media" },
-        { week: "20", content: "Guest speaker - grassroots organisation or local campaign leader" },
-        { week: "21", content: "WFH week to work on project with support from tutors" },
-      ]
-    },
-    {
-      month: 6,
-      title: "Impact, Networking & Legacy",
-      weeks: [
-        { week: "22", content: "Presenting advocacy projects - public speaking showcase" },
-        { week: "23", content: "Personal development planning - next steps in leadership" },
-        { week: "24", content: "Networking event with local councillors, MPs, and organisations" },
-        { week: "25", content: "Celebration & certificates - reflection circle, alumni network launch" },
-      ]
-    },
+    { month: 1, title: "Building Confidence & Voice" },
+    { month: 2, title: "Leadership in Action" },
+    { month: 3, title: "Political Literacy & Local Democracy" },
+    { month: 4, title: "Understanding Rights & Responsibilities" },
+    { month: 5, title: "Advocacy & Community Action" },
+    { month: 6, title: "Impact, Networking & Legacy" },
   ];
 
   const safeSpaceValues = [
@@ -191,7 +133,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What You Will Gain Section */}
+      {/* What You Will Gain Section - Headers aligned */}
       <section className="py-20 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -221,31 +163,38 @@ export default function Home() {
               </Card>
             </motion.div>
             
-            {/* What You Will Gain */}
+            {/* What You Will Gain - Now aligned with header */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h3 className="text-2xl font-bold font-display text-slate-900 mb-8">What You Will Gain</h3>
-              <ul className="space-y-4">
-                {whatYouWillGain.map((item, i) => (
-                  <li key={i} className="flex items-start">
-                    <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-1 mr-3">
-                      <Check className="h-3 w-3" />
-                    </span>
-                    <span className="text-slate-600">{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="p-3 bg-secondary/30 rounded-lg text-primary">
+                    <Check className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-2xl font-bold font-display text-slate-900">What You Will Gain</h3>
+                </div>
+                <ul className="space-y-4">
+                  {whatYouWillGain.map((item, i) => (
+                    <li key={i} className="flex items-start">
+                      <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-0.5 mr-3">
+                        <Check className="h-3 w-3" />
+                      </span>
+                      <span className="text-slate-600">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* What to Expect Section - Detailed 6-month programme */}
-      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#f5ebe6' }}>
+      {/* What to Expect Section - Simplified month headers only */}
+      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#f8f3f0' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -262,44 +211,37 @@ export default function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {programmeMonths.map((month, i) => (
               <motion.div key={i} variants={itemVariants}>
                 <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-white h-full">
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg shadow-md flex-shrink-0">
                       {month.month}
                     </div>
-                    <h4 className="font-bold text-lg text-slate-900">Month {month.month}</h4>
+                    <div>
+                      <span className="text-sm text-slate-500">Month {month.month}</span>
+                      <h4 className="font-bold text-lg text-slate-900">{month.title}</h4>
+                    </div>
                   </div>
-                  <h5 className="text-primary font-semibold mb-4 text-sm uppercase tracking-wide">{month.title}</h5>
-                  <ul className="space-y-3">
-                    {month.weeks.map((week, j) => (
-                      <li key={j} className={`text-sm ${week.isTrip ? 'bg-accent/10 p-2 rounded-lg border border-accent/20' : ''}`}>
-                        {week.isTrip ? (
-                          <div className="flex items-start gap-2">
-                            <MapPin className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
-                            <div>
-                              <span className="font-medium text-slate-900">{week.content}</span>
-                              {week.date && <span className="text-accent text-xs ml-2">({week.date})</span>}
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="flex items-start gap-2">
-                            <span className="text-primary font-semibold min-w-[3rem]">Week {week.week}:</span>
-                            <div>
-                              <span className="text-slate-600">{week.content}</span>
-                              {week.note && <span className="text-slate-400 text-xs block mt-1">({week.note})</span>}
-                            </div>
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
                 </Card>
               </motion.div>
             ))}
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mt-10"
+          >
+            <Link href="/mission">
+              <Button variant="outline" className="rounded-full px-6">
+                View Full Programme Details
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>
