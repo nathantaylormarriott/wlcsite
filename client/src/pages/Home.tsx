@@ -20,7 +20,7 @@ const itemVariants = {
 };
 
 export default function Home() {
-  const keyTakeaways = [
+  const whatYouWillGain = [
     "Enhance personal confidence and public speaking abilities.",
     "Understand local government structures and civic participation.",
     "Develop practical project management and campaigning skills.",
@@ -131,36 +131,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Key Takeaways Section */}
+      {/* What You Will Gain Section - Swapped layout */}
       <section className="py-20 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Who Is It For? - Now on the left */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h3 className="text-2xl font-bold font-display text-slate-900 mb-8">Key Takeaways</h3>
-              <ul className="space-y-4">
-                {keyTakeaways.map((takeaway, i) => (
-                  <li key={i} className="flex items-start">
-                    <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-1 mr-3">
-                      <Check className="h-3 w-3" />
-                    </span>
-                    <span className="text-slate-600">{takeaway}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50">
+              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="p-3 bg-accent/20 rounded-lg text-accent">
                     <Users className="h-8 w-8" />
@@ -178,12 +160,32 @@ export default function Home() {
                 </p>
               </Card>
             </motion.div>
+            
+            {/* What You Will Gain - Now on the right */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <h3 className="text-2xl font-bold font-display text-slate-900 mb-8">What You Will Gain</h3>
+              <ul className="space-y-4">
+                {whatYouWillGain.map((item, i) => (
+                  <li key={i} className="flex items-start">
+                    <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-1 mr-3">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span className="text-slate-600">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* What to Expect Section */}
-      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#e7d1c7' }}>
+      {/* What to Expect Section - Reduced background intensity */}
+      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#f0e4de' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -196,7 +198,7 @@ export default function Home() {
           </motion.div>
           
           <div className="relative">
-            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-white/50 -translate-y-1/2 rounded-full"></div>
+            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-white/60 -translate-y-1/2 rounded-full"></div>
             <motion.div 
               variants={containerVariants}
               initial="hidden"
@@ -206,7 +208,7 @@ export default function Home() {
             >
               {timeline.map((phase, i) => (
                 <motion.div key={i} variants={itemVariants} className="h-full">
-                  <Card className="p-6 rounded-xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-shadow group bg-white h-full flex flex-col">
+                  <Card className="p-6 rounded-xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-shadow group bg-white h-full flex flex-col min-h-[200px]">
                     <div className="w-12 h-12 mx-auto bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-lg group-hover:scale-110 transition-transform">
                       {phase.week}
                     </div>

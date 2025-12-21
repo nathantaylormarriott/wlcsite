@@ -111,7 +111,7 @@ export function Footer() {
               <img 
                 src={comicReliefLogo} 
                 alt="Comic Relief" 
-                className="h-12 w-auto rounded"
+                className="h-16 w-auto rounded"
               />
             </div>
           </div>
