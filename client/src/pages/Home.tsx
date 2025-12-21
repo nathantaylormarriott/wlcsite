@@ -11,13 +11,18 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: { 
     opacity: 1,
-    transition: { staggerChildren: 0.1 }
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 }
   }
 };
 
 const itemVariants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } }
+};
+
+const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
 };
 
 export default function Home() {
@@ -55,74 +60,89 @@ export default function Home() {
         
         <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center justify-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+            }}
             className="max-w-4xl mx-auto"
           >
-            <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-sm font-bold mb-6 tracking-wider" style={{ textShadow: "0 1px 4px rgba(0,0,0,0.15)" }}>
+            <motion.span 
+              variants={fadeInUp}
+              className="inline-block py-2 px-5 rounded-full bg-accent text-white text-xs sm:text-sm font-bold mb-4 sm:mb-6 tracking-wider" 
+              style={{ textShadow: "0 1px 4px rgba(0,0,0,0.15)" }}
+            >
               EMPOWERMENT • ADVOCACY • LEADERSHIP
-            </span>
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 leading-tight" style={{ textShadow: "0 2px 8px rgba(255,255,255,0.6)" }}>
+            </motion.span>
+            <motion.h1 
+              variants={fadeInUp}
+              className="text-4xl sm:text-5xl md:text-7xl font-display font-bold text-slate-900 mb-4 sm:mb-6 leading-tight" 
+              style={{ textShadow: "0 2px 8px rgba(255,255,255,0.6)" }}
+            >
               Women Leading <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent" style={{ textShadow: "none", WebkitTextStroke: "0" }}>
                 Change
               </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-slate-700 mb-10 max-w-2xl mx-auto font-semibold leading-relaxed" style={{ textShadow: "0 1px 6px rgba(255,255,255,0.5)" }}>
+            </motion.h1>
+            <motion.p 
+              variants={fadeInUp}
+              className="text-lg sm:text-xl md:text-2xl text-slate-700 mb-8 sm:mb-10 max-w-2xl mx-auto font-semibold leading-relaxed px-2" 
+              style={{ textShadow: "0 1px 6px rgba(255,255,255,0.5)" }}
+            >
               A transformative journey for women ready to step into their power, lead with purpose, and create lasting impact.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            </motion.p>
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
               <Link href="/join">
-                <Button size="lg" className="rounded-full px-8 h-14 text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">
+                <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">
                   Join the Movement
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
                 </Button>
               </Link>
               <Link href="/mission">
-                <Button size="lg" className="rounded-full px-8 h-14 text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">
+                <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">
                   Our Mission
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
                 </Button>
               </Link>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* About Women Leading Change Section */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-12 sm:py-16 md:py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-start">
             <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="space-y-4 sm:space-y-6"
             >
-              <h2 className="text-3xl font-bold font-display text-slate-900">About Women Leading Change</h2>
-              <div className="w-20 h-1 bg-accent rounded"></div>
-              <p className="text-lg text-slate-600 leading-relaxed">
+              <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900">About Women Leading Change</h2>
+              <div className="w-16 sm:w-20 h-1 bg-accent rounded"></div>
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
                 Women Leading Change (WLC) is more than just a course; it's a movement. We bring together women from diverse backgrounds to build confidence, develop leadership skills, and tackle the issues that matter most to them. Through workshops, mentorship, and practical projects, participants learn to navigate complex systems and advocate effectively for themselves and others.
               </p>
             </motion.div>
             
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
             >
-              <Card className="p-8 rounded-2xl shadow-lg border border-slate-100 relative overflow-hidden bg-white">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full"></div>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-4 bg-gradient-to-br from-primary to-primary/80 rounded-xl text-white shadow-lg shadow-primary/25">
-                    <Crosshair className="h-7 w-7" />
+              <Card className="p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-100 relative overflow-hidden bg-white">
+                <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full"></div>
+                <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                  <div className="p-3 sm:p-4 bg-gradient-to-br from-primary to-primary/80 rounded-xl text-white shadow-lg shadow-primary/25">
+                    <Crosshair className="h-5 sm:h-7 w-5 sm:w-7" />
                   </div>
-                  <h3 className="text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>
                 </div>
-                <p className="text-slate-600 mb-6">
+                <p className="text-sm sm:text-base text-slate-600 mb-4 sm:mb-6">
                   To create a sustainable network of women leaders who are equipped with the knowledge, tools, and support system to drive positive social change within their local communities and beyond.
                 </p>
                 <Link href="/mission" className="flex items-center gap-2 text-primary font-medium group">
@@ -136,31 +156,31 @@ export default function Home() {
       </section>
 
       {/* What You Will Gain Section - Headers aligned */}
-      <section className="py-20 bg-white border-y border-slate-100">
+      <section className="py-12 sm:py-16 md:py-20 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12">
             {/* Who Is It For? */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-accent/15 to-transparent rounded-bl-full"></div>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
-                    <Users className="h-7 w-7" />
+              <Card className="p-6 sm:p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-accent/15 to-transparent rounded-bl-full"></div>
+                <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                  <div className="p-3 sm:p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
+                    <Users className="h-5 sm:h-7 w-5 sm:w-7" />
                   </div>
-                  <h3 className="text-2xl font-bold font-display text-slate-900">Who Is It For?</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">Who Is It For?</h3>
                 </div>
-                <p className="text-slate-600 mb-4">
+                <p className="text-sm sm:text-base text-slate-600 mb-3 sm:mb-4">
                   This programme is designed for any woman aged 18+ who lives in the local area and has a passion for making a difference.
                 </p>
-                <p className="text-slate-600 mb-4">
+                <p className="text-sm sm:text-base text-slate-600 mb-3 sm:mb-4">
                   You don't need previous experience in politics or activism. We are looking for potential, commitment, and a willingness to learn and grow with others.
                 </p>
-                <p className="font-semibold text-slate-900">
+                <p className="text-sm sm:text-base font-semibold text-slate-900">
                   Whether you are a student, a mother, a professional, or retired — your voice matters.
                 </p>
               </Card>
@@ -168,26 +188,26 @@ export default function Home() {
             
             {/* What You Will Gain - Now aligned with header */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
             >
-              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-secondary/30 to-transparent rounded-bl-full"></div>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-4 bg-gradient-to-br from-secondary to-primary/70 rounded-xl text-white shadow-lg shadow-secondary/25">
-                    <Check className="h-7 w-7" />
+              <Card className="p-6 sm:p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-secondary/30 to-transparent rounded-bl-full"></div>
+                <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                  <div className="p-3 sm:p-4 bg-gradient-to-br from-secondary to-primary/70 rounded-xl text-white shadow-lg shadow-secondary/25">
+                    <Check className="h-5 sm:h-7 w-5 sm:w-7" />
                   </div>
-                  <h3 className="text-2xl font-bold font-display text-slate-900">What You Will Gain</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">What You Will Gain</h3>
                 </div>
-                <ul className="space-y-4">
+                <ul className="space-y-3 sm:space-y-4">
                   {whatYouWillGain.map((item, i) => (
                     <li key={i} className="flex items-start">
-                      <span className="flex-shrink-0 h-8 w-8 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-primary mt-0.5 mr-3 shadow-sm">
-                        <item.icon className="h-4 w-4" />
+                      <span className="flex-shrink-0 h-7 sm:h-8 w-7 sm:w-8 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-primary mt-0.5 mr-2 sm:mr-3 shadow-sm">
+                        <item.icon className="h-3.5 sm:h-4 w-3.5 sm:w-4" />
                       </span>
-                      <span className="text-slate-600">{item.text}</span>
+                      <span className="text-sm sm:text-base text-slate-600">{item.text}</span>
                     </li>
                   ))}
                 </ul>
@@ -198,16 +218,17 @@ export default function Home() {
       </section>
 
       {/* What to Expect Section - Simplified month headers only */}
-      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#faf5f3' }}>
+      <section className="py-16 sm:py-20 md:py-24 overflow-hidden" style={{ backgroundColor: '#faf5f3' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="text-center mb-8 sm:mb-12"
           >
-            <h2 className="text-3xl font-bold font-display text-slate-900">What to Expect</h2>
-            <p className="mt-4 text-slate-700">A transformative 25-week journey across 6 months</p>
+            <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900">What to Expect</h2>
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-700">A transformative 25-week journey across 6 months</p>
           </motion.div>
           
           <motion.div 
@@ -252,7 +273,7 @@ export default function Home() {
       </section>
 
       {/* Safe Space Commitments Section */}
-      <section className="py-20 relative">
+      <section className="py-12 sm:py-16 md:py-20 relative">
         {/* Desktop background */}
         <div 
           className="absolute inset-0 bg-cover bg-center z-0 hidden md:block"
@@ -266,24 +287,25 @@ export default function Home() {
         <div className="absolute inset-0 bg-white/80 z-0"></div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <Card className="rounded-2xl p-10 shadow-xl border-t-4 border-accent bg-white/95 backdrop-blur-sm">
-              <div className="mb-6">
-                <div className="inline-flex p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
-                  <Heart className="h-8 w-8" />
+            <Card className="rounded-2xl p-6 sm:p-8 md:p-10 shadow-xl border-t-4 border-accent bg-white/95 backdrop-blur-sm">
+              <div className="mb-4 sm:mb-6">
+                <div className="inline-flex p-3 sm:p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
+                  <Heart className="h-6 sm:h-8 w-6 sm:w-8" />
                 </div>
               </div>
-              <h2 className="text-3xl font-bold font-display text-slate-900 mb-6">Safe Space Commitments</h2>
-              <p className="text-lg text-slate-600 mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 mb-4 sm:mb-6">Safe Space Commitments</h2>
+              <p className="text-base sm:text-lg text-slate-600 mb-6 sm:mb-8">
                 We are committed to creating an environment where every woman feels safe to speak, share, and grow.
               </p>
-              <div className="flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
                 {safeSpaceValues.map((value, i) => (
-                  <span key={i} className="px-4 py-2 bg-slate-50 rounded-full text-slate-900 font-medium flex items-center gap-2 border border-slate-100">
-                    <value.icon className="h-4 w-4 text-accent" />
+                  <span key={i} className="px-3 sm:px-4 py-1.5 sm:py-2 bg-slate-50 rounded-full text-sm sm:text-base text-slate-900 font-medium flex items-center gap-1.5 sm:gap-2 border border-slate-100">
+                    <value.icon className="h-3.5 sm:h-4 w-3.5 sm:w-4 text-accent" />
                     {value.label}
                   </span>
                 ))}

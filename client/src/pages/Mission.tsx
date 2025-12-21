@@ -10,13 +10,13 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: { 
     opacity: 1,
-    transition: { staggerChildren: 0.1 }
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 }
   }
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } }
 };
 
 export default function Mission() {
@@ -129,21 +129,21 @@ export default function Mission() {
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 pt-20">
       {/* Hero Section with Gradient */}
-      <section className="relative py-20 lg:py-28 overflow-hidden bg-gradient-to-br from-primary/5 via-secondary/15 to-accent/10">
+      <section className="relative py-12 sm:py-16 md:py-20 lg:py-28 overflow-hidden bg-gradient-to-br from-primary/5 via-secondary/15 to-accent/10">
         <div className="absolute inset-0 z-0 opacity-10">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-primary rounded-full blur-3xl"></div>
+          <div className="absolute top-0 right-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-secondary rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-1/3 w-56 sm:w-80 h-56 sm:h-80 bg-primary rounded-full blur-3xl"></div>
         </div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-8 tracking-tight">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-display font-bold text-slate-900 mb-6 sm:mb-8 tracking-tight">
               Mission & Vision
             </h1>
-            <p className="text-xl md:text-2xl leading-relaxed text-slate-600 font-light max-w-4xl mx-auto">
+            <p className="text-base sm:text-xl md:text-2xl leading-relaxed text-slate-600 font-light max-w-4xl mx-auto px-2">
               "To empower women with the confidence, skills, and knowledge to influence their communities, participate in democracy, and lead positive change."
             </p>
           </motion.div>
@@ -151,66 +151,68 @@ export default function Mission() {
       </section>
 
       {/* Our Vision Section with Background Image */}
-      <section className="py-20 relative overflow-hidden">
+      <section className="py-12 sm:py-16 md:py-20 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center z-0"
           style={{ backgroundImage: `url(${visionBg})`, opacity: 0.45 }}
         />
         <div className="absolute inset-0 bg-white/60 z-0"></div>
         
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 relative z-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10 sm:mb-16 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-8">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-slate-900 mb-6 sm:mb-8">
               The Future We See
             </h2>
-            <p className="text-xl text-slate-700 font-light italic leading-normal bg-white/70 backdrop-blur-sm rounded-xl py-4 px-6 inline-block shadow-sm">
+            <p className="text-base sm:text-xl text-slate-700 font-light italic leading-normal bg-white/70 backdrop-blur-sm rounded-xl py-3 sm:py-4 px-4 sm:px-6 inline-block shadow-sm">
               "A world where women's voices shape every level of community and public life, creating fair, safe, empowered, and inclusive societies."
             </p>
           </motion.div>
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
+          >
             {visionValues.map((value, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Card className="p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-transparent hover:border-accent/30 bg-white h-full relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
-                  <div className={`w-14 h-14 bg-gradient-to-br ${value.gradient} rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform`}>
-                    <value.icon className="h-7 w-7 text-white" />
+              <motion.div key={i} variants={itemVariants}>
+                <Card className="p-6 sm:p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-transparent hover:border-accent/30 bg-white h-full relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-20 sm:w-24 h-20 sm:h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
+                  <div className={`w-12 sm:w-14 h-12 sm:h-14 bg-gradient-to-br ${value.gradient} rounded-xl flex items-center justify-center mb-4 sm:mb-6 shadow-lg group-hover:scale-105 transition-transform`}>
+                    <value.icon className="h-5 sm:h-7 w-5 sm:w-7 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-3">{value.title}</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">{value.desc}</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">{value.title}</h3>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{value.desc}</p>
                 </Card>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Programme Details Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="text-center mb-8 sm:mb-12"
           >
-            <span className="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">25-Week Journey</span>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">
+            <span className="text-accent font-bold tracking-widest uppercase text-xs sm:text-sm mb-2 block">25-Week Journey</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-slate-900 mb-3 sm:mb-4">
               Programme Details
             </h2>
-            <p className="text-slate-600 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto px-2">
               A comprehensive curriculum designed to build your confidence, leadership skills, and community impact.
             </p>
           </motion.div>
@@ -264,27 +266,28 @@ export default function Mission() {
       </section>
 
       {/* Quote Section with Background Image */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-16 sm:py-20 md:py-24 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center z-0"
           style={{ backgroundImage: `url(${heroQuoteBg})` }}
         />
         <div className="absolute inset-0 bg-primary/50 z-0"></div>
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-white opacity-10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-black opacity-10 rounded-full blur-2xl"></div>
+        <div className="absolute -top-24 -right-24 w-64 sm:w-96 h-64 sm:h-96 bg-white opacity-10 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-24 -left-24 w-48 sm:w-72 h-48 sm:h-72 bg-black opacity-10 rounded-full blur-2xl"></div>
         
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6 text-white" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
+            <h2 className="text-xl sm:text-3xl md:text-5xl font-bold leading-tight mb-4 sm:mb-6 text-white px-2" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
               "Rise with intention, not urgency, your growth is not a race, it is a reclamation"
             </h2>
-            <div className="mt-10">
+            <div className="mt-6 sm:mt-10">
               <Link href="/join">
-                <Button size="lg" className="bg-white text-primary hover:bg-slate-100 font-bold rounded-full px-10 h-14 shadow-lg hover:shadow-xl transition-all">
+                <Button size="lg" className="bg-white text-primary hover:bg-slate-100 font-bold rounded-full px-8 sm:px-10 h-12 sm:h-14 shadow-lg hover:shadow-xl transition-all">
                   Join the Movement
                 </Button>
               </Link>

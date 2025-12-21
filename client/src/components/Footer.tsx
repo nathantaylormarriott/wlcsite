@@ -25,22 +25,22 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-slate-900 text-slate-200 py-16 mt-auto">
+    <footer className="bg-slate-900 text-slate-200 py-12 md:py-16 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           
           {/* Brand */}
-          <div className="col-span-1 md:col-span-1">
-            <h3 className="text-2xl font-display font-bold text-white mb-2">
+          <div className="col-span-1 sm:col-span-2 lg:col-span-1">
+            <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2">
               Women Leading <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#457B9D] to-[#E6A697]">Change</span>
             </h3>
-            <p className="text-slate-300 text-sm mb-4">
+            <p className="text-slate-300 text-sm mb-3">
               Registered Charity No. 1114219
             </p>
-            <p className="text-slate-300 text-sm leading-relaxed mb-6">
+            <p className="text-slate-300 text-sm leading-relaxed mb-5">
               Empowering women to step into leadership roles and create lasting impact in their communities and organisations.
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2 mb-6">
               {socialLinks.map((social) => (
                 <a 
                   key={social.label}
@@ -55,30 +55,40 @@ export function Footer() {
                 </a>
               ))}
             </div>
+            
+            {/* Supported By - Now under social icons */}
+            <div className="mt-4">
+              <p className="text-slate-400 text-sm mb-2">Supported by:</p>
+              <img 
+                src={comicReliefLogo} 
+                alt="Comic Relief" 
+                className="h-12 md:h-14 w-auto rounded"
+              />
+            </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-6">Quick Links</h4>
-            <ul className="space-y-3 text-sm">
-              <li><Link href="/" className="hover:text-[#A8DADC] transition-colors">About Us</Link></li>
-              <li><Link href="/mission" className="hover:text-[#A8DADC] transition-colors">Mission & Vision</Link></li>
-              <li><Link href="/join" className="hover:text-[#A8DADC] transition-colors">How to Join</Link></li>
-              <li><Link href="/login" className="hover:text-[#A8DADC] transition-colors">Portal Login</Link></li>
+            <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Quick Links</h4>
+            <ul className="space-y-2 md:space-y-3 text-sm">
+              <li><Link href="/" className="text-slate-200 hover:text-[#A8DADC] transition-colors">About Us</Link></li>
+              <li><Link href="/mission" className="text-slate-200 hover:text-[#A8DADC] transition-colors">Mission & Vision</Link></li>
+              <li><Link href="/join" className="text-slate-200 hover:text-[#A8DADC] transition-colors">How to Join</Link></li>
+              <li><Link href="/login" className="text-slate-200 hover:text-[#A8DADC] transition-colors">Portal Login</Link></li>
             </ul>
           </div>
 
           {/* Resources */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-6">Resources</h4>
-            <ul className="space-y-3 text-sm">
+            <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Resources</h4>
+            <ul className="space-y-2 md:space-y-3 text-sm">
               {resourceLinks.map((link) => (
                 <li key={link.label}>
                   <a 
                     href={link.href} 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#A8DADC] transition-colors"
+                    className="text-slate-200 hover:text-[#A8DADC] transition-colors"
                     data-testid={`link-resource-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {link.label}
@@ -90,17 +100,17 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-6">Contact Us</h4>
-            <ul className="space-y-4 text-sm">
+            <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Contact Us</h4>
+            <ul className="space-y-3 md:space-y-4 text-sm">
               <li className="flex items-start">
                 <MapPin className="mr-3 h-5 w-5 text-[#E6A697] shrink-0" />
-                <span>Saathi House, 49 Bevington Road,<br />Aston, Birmingham B6 6HR</span>
+                <span className="text-slate-200">Saathi House, 49 Bevington Road,<br />Aston, Birmingham B6 6HR</span>
               </li>
               <li className="flex items-center">
                 <Phone className="mr-3 h-5 w-5 text-[#E6A697] shrink-0" />
                 <a 
                   href="tel:01213280013" 
-                  className="hover:text-[#A8DADC] transition-colors"
+                  className="text-slate-200 hover:text-[#A8DADC] transition-colors"
                   data-testid="link-phone"
                 >
                   0121 328 0013
@@ -110,7 +120,7 @@ export function Footer() {
                 <Mail className="mr-3 h-5 w-5 text-[#E6A697] shrink-0" />
                 <a 
                   href="mailto:info@saathihouse.org" 
-                  className="hover:text-[#A8DADC] transition-colors"
+                  className="text-slate-200 hover:text-[#A8DADC] transition-colors"
                   data-testid="link-email"
                 >
                   info@saathihouse.org
@@ -118,29 +128,19 @@ export function Footer() {
               </li>
             </ul>
             
-            {/* Supported By */}
-            <div className="mt-8">
-              <p className="text-slate-400 text-sm mb-3">Supported by:</p>
-              <img 
-                src={comicReliefLogo} 
-                alt="Comic Relief" 
-                className="h-16 w-auto rounded"
-              />
-            </div>
-            
             {/* Web Design By */}
-            <div className="mt-4">
+            <div className="mt-6 md:mt-8">
               <p className="text-slate-400 text-sm mb-2">Web Design by:</p>
               <img 
                 src={auroraMediaLogo} 
                 alt="Aurora Media" 
-                className="h-10 w-auto"
+                className="h-8 md:h-10 w-auto object-contain"
               />
             </div>
           </div>
         </div>
 
-        <div className="border-t border-slate-800 mt-12 pt-6 text-center text-sm text-slate-300">
+        <div className="border-t border-slate-800 mt-10 md:mt-12 pt-6 text-center text-sm text-slate-300">
           <p>&copy; {new Date().getFullYear()} Women Leading Change. All rights reserved.</p>
         </div>
       </div>
