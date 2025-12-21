@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import safeSpaceBg from "@assets/safe_space_commitments_background_1766276060781.webp";
 import safeSpaceMobileBg from "@assets/FLORA-Image_Upscaling_Request-23b09a85_1766282891646.webp";
-import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target } from "lucide-react";
+import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Crosshair, Star, Building2, Briefcase, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -22,10 +22,10 @@ const itemVariants = {
 
 export default function Home() {
   const whatYouWillGain = [
-    "Enhance personal confidence and public speaking abilities.",
-    "Understand local government structures and civic participation.",
-    "Develop practical project management and campaigning skills.",
-    "Foster a supportive network of peers and mentors."
+    { text: "Enhance personal confidence and public speaking abilities.", icon: Star },
+    { text: "Understand local government structures and civic participation.", icon: Building2 },
+    { text: "Develop practical project management and campaigning skills.", icon: Briefcase },
+    { text: "Foster a supportive network of peers and mentors.", icon: UsersRound },
   ];
 
   const programmeMonths = [
@@ -114,10 +114,11 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="p-8 rounded-2xl shadow-sm border border-slate-100">
+              <Card className="p-8 rounded-2xl shadow-lg border border-slate-100 relative overflow-hidden bg-white">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-primary/15 rounded-lg text-primary">
-                    <Target className="h-8 w-8" />
+                  <div className="p-4 bg-gradient-to-br from-primary to-primary/80 rounded-xl text-white shadow-lg shadow-primary/25">
+                    <Crosshair className="h-7 w-7" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>
                 </div>
@@ -145,10 +146,11 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full">
+              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-accent/15 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-accent/20 rounded-lg text-accent">
-                    <Users className="h-8 w-8" />
+                  <div className="p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
+                    <Users className="h-7 w-7" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">Who Is It For?</h3>
                 </div>
@@ -171,20 +173,21 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full">
+              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-secondary/30 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-primary/15 rounded-lg text-primary">
-                    <Check className="h-8 w-8" />
+                  <div className="p-4 bg-gradient-to-br from-secondary to-primary/70 rounded-xl text-white shadow-lg shadow-secondary/25">
+                    <Check className="h-7 w-7" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">What You Will Gain</h3>
                 </div>
                 <ul className="space-y-4">
                   {whatYouWillGain.map((item, i) => (
                     <li key={i} className="flex items-start">
-                      <span className="flex-shrink-0 h-6 w-6 rounded-full bg-primary/15 flex items-center justify-center text-primary mt-0.5 mr-3">
-                        <Check className="h-3 w-3" />
+                      <span className="flex-shrink-0 h-8 w-8 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-primary mt-0.5 mr-3 shadow-sm">
+                        <item.icon className="h-4 w-4" />
                       </span>
-                      <span className="text-slate-600">{item}</span>
+                      <span className="text-slate-600">{item.text}</span>
                     </li>
                   ))}
                 </ul>
@@ -216,9 +219,10 @@ export default function Home() {
           >
             {programmeMonths.map((month, i) => (
               <motion.div key={i} variants={itemVariants}>
-                <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-white h-full">
+                <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 bg-white h-full relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg shadow-md flex-shrink-0">
+                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary/80 text-white rounded-full flex items-center justify-center font-bold text-lg shadow-lg shadow-primary/20 flex-shrink-0 group-hover:scale-105 transition-transform">
                       {month.month}
                     </div>
                     <div>
@@ -268,7 +272,9 @@ export default function Home() {
           >
             <Card className="rounded-2xl p-10 shadow-xl border-t-4 border-accent bg-white/95 backdrop-blur-sm">
               <div className="mb-6">
-                <Heart className="h-12 w-12 text-accent mx-auto" />
+                <div className="inline-flex p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
+                  <Heart className="h-8 w-8" />
+                </div>
               </div>
               <h2 className="text-3xl font-bold font-display text-slate-900 mb-6">Safe Space Commitments</h2>
               <p className="text-lg text-slate-600 mb-8">

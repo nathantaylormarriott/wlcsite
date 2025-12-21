@@ -24,32 +24,38 @@ export default function Mission() {
     { 
       icon: Zap, 
       title: "Empowerment", 
-      desc: "Encouraging women to realise their full potential and take ownership of their journeys." 
+      desc: "Encouraging women to realise their full potential and take ownership of their journeys.",
+      gradient: "from-amber-500 to-orange-500"
     },
     { 
       icon: Users, 
       title: "Sisterhood & Solidarity", 
-      desc: "Standing together, supporting one another, and finding strength in our shared experiences." 
+      desc: "Standing together, supporting one another, and finding strength in our shared experiences.",
+      gradient: "from-pink-500 to-rose-500"
     },
     { 
       icon: Mic, 
       title: "Voice & Visibility", 
-      desc: "Ensuring women are heard in decision-making spaces and seen as key leaders." 
+      desc: "Ensuring women are heard in decision-making spaces and seen as key leaders.",
+      gradient: "from-primary to-primary/80"
     },
     { 
       icon: Heart, 
       title: "Community & Purpose", 
-      desc: "Working collaboratively towards a common goal of improving the lives around us." 
+      desc: "Working collaboratively towards a common goal of improving the lives around us.",
+      gradient: "from-accent to-accent/80"
     },
     { 
       icon: Scale, 
       title: "Inclusion & Equity", 
-      desc: "Championing fairness and creating environments where everyone feels they belong." 
+      desc: "Championing fairness and creating environments where everyone feels they belong.",
+      gradient: "from-emerald-500 to-teal-500"
     },
     { 
       icon: Sparkles, 
       title: "Growth & Reflection", 
-      desc: "Committing to continuous learning and understanding ourselves to better lead others." 
+      desc: "Committing to continuous learning and understanding ourselves to better lead others.",
+      gradient: "from-secondary to-primary/70"
     },
   ];
 
@@ -177,9 +183,10 @@ export default function Mission() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
               >
-                <Card className="p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-transparent hover:border-accent/30 bg-white h-full">
-                  <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-6 shadow-sm">
-                    <value.icon className="h-6 w-6 text-primary" />
+                <Card className="p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-transparent hover:border-accent/30 bg-white h-full relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
+                  <div className={`w-14 h-14 bg-gradient-to-br ${value.gradient} rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform`}>
+                    <value.icon className="h-7 w-7 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 mb-3">{value.title}</h3>
                   <p className="text-slate-600 text-sm leading-relaxed">{value.desc}</p>
@@ -217,9 +224,10 @@ export default function Mission() {
           >
             {programmeMonths.map((month, i) => (
               <motion.div key={i} variants={itemVariants}>
-                <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-slate-50 h-full">
+                <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 bg-slate-50 h-full relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary/80 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
                       {month.month}
                     </div>
                     <h4 className="font-bold text-lg text-slate-900">Month {month.month}</h4>
