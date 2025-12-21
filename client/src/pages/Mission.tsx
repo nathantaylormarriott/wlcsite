@@ -285,7 +285,7 @@ export default function Mission() {
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <h2 className="text-xl sm:text-3xl md:text-5xl font-bold leading-tight mb-4 sm:mb-6 text-white px-2" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
-              "Rise with intention, not urgency, your growth is not a race, it is a reclamation"
+              "Rise with intention, not urgency, your growth is not a race, it is a&nbsp;reclamation"
             </h2>
             <div className="mt-6 sm:mt-10">
               <Link href="/join">
