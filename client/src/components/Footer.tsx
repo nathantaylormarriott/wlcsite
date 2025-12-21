@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SiFacebook, SiInstagram, SiLinkedin, SiTiktok, SiYoutube, SiThreads } from "react-icons/si";
 import { FaXTwitter } from "react-icons/fa6";
 import comicReliefLogo from "@assets/Comic_Relief_logo_1766275867536.webp";
+import auroraMediaLogo from "@assets/auroramedia_footer_1766284604710.png";
 
 export function Footer() {
   const socialLinks = [
@@ -33,10 +34,10 @@ export function Footer() {
             <h3 className="text-2xl font-display font-bold text-white mb-2">
               Women Leading <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#457B9D] to-[#E6A697]">Change</span>
             </h3>
-            <p className="text-slate-400 text-sm mb-4">
+            <p className="text-slate-300 text-sm mb-4">
               Registered Charity No. 1114219
             </p>
-            <p className="text-slate-400 text-sm leading-relaxed mb-6">
+            <p className="text-slate-300 text-sm leading-relaxed mb-6">
               Empowering women to step into leadership roles and create lasting impact in their communities and organisations.
             </p>
             <div className="flex gap-2">
@@ -97,11 +98,23 @@ export function Footer() {
               </li>
               <li className="flex items-center">
                 <Phone className="mr-3 h-5 w-5 text-[#E6A697] shrink-0" />
-                <span>0121 328 0013</span>
+                <a 
+                  href="tel:01213280013" 
+                  className="hover:text-[#A8DADC] transition-colors"
+                  data-testid="link-phone"
+                >
+                  0121 328 0013
+                </a>
               </li>
               <li className="flex items-center">
                 <Mail className="mr-3 h-5 w-5 text-[#E6A697] shrink-0" />
-                <span>info@saathihouse.org</span>
+                <a 
+                  href="mailto:info@saathihouse.org" 
+                  className="hover:text-[#A8DADC] transition-colors"
+                  data-testid="link-email"
+                >
+                  info@saathihouse.org
+                </a>
               </li>
             </ul>
             
@@ -114,10 +127,20 @@ export function Footer() {
                 className="h-16 w-auto rounded"
               />
             </div>
+            
+            {/* Web Design By */}
+            <div className="mt-4">
+              <p className="text-slate-400 text-sm mb-2">Web Design by:</p>
+              <img 
+                src={auroraMediaLogo} 
+                alt="Aurora Media" 
+                className="h-10 w-auto"
+              />
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-slate-800 mt-16 pt-8 text-center text-xs text-slate-500">
+        <div className="border-t border-slate-800 mt-12 pt-6 text-center text-sm text-slate-300">
           <p>&copy; {new Date().getFullYear()} Women Leading Change. All rights reserved.</p>
         </div>
       </div>

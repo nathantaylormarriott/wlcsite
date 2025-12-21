@@ -50,8 +50,12 @@ export function Navbar() {
             
             <Link href="/login">
               <Button 
-                variant={isActive("/login") ? "secondary" : "default"}
-                className="rounded-full px-6 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all"
+                className={cn(
+                  "rounded-full px-6 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all",
+                  isActive("/login") 
+                    ? "bg-accent text-white hover:bg-accent/90" 
+                    : "bg-primary text-white hover:bg-primary/90"
+                )}
               >
                 Portal Login
                 <ArrowRight className="ml-2 h-4 w-4" />

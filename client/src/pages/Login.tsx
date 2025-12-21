@@ -45,7 +45,7 @@ export default function Login() {
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center z-0"
-        style={{ backgroundImage: `url(${loginBg})`, opacity: 0.45 }}
+        style={{ backgroundImage: `url(${loginBg})`, opacity: 0.35 }}
       />
       <div className="absolute inset-0 bg-white/50 z-0"></div>
 
@@ -57,7 +57,7 @@ export default function Login() {
           className="text-center mb-8"
         >
           <h1 className="text-3xl font-display font-bold text-slate-900">Welcome Back</h1>
-          <p className="text-slate-600 mt-2">Access your WLC portal dashboard</p>
+          <p className="text-slate-600 mt-2 font-medium">Access your WLC portal dashboard</p>
         </motion.div>
 
         <motion.div
@@ -185,7 +185,7 @@ export default function Login() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-center mt-8 text-sm text-slate-600"
+          className="text-center mt-8 text-sm text-slate-600 font-medium"
         >
           Don't have an account?{" "}
           <a href="/join" className="text-primary font-bold hover:underline">Apply to Join</a>
