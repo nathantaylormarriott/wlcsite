@@ -260,7 +260,7 @@ export default function Join() {
               className="absolute inset-0 bg-cover bg-center z-0"
               style={{ backgroundImage: `url(${cloudsBg})` }}
             />
-            <div className="absolute inset-0 bg-slate-900/70 z-0"></div>
+            <div className="absolute inset-0 bg-slate-800/50 z-0"></div>
             <div className="relative z-10 py-10 sm:py-16 px-4 sm:px-8 text-center">
               <motion.div
                 initial={{ scale: 0.95 }}

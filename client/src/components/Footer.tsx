@@ -32,7 +32,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-1 sm:col-span-2 lg:col-span-1">
             <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2">
-              Women Leading <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#457B9D] to-[#E6A697]">Change</span>
+              Women Leading Change
             </h3>
             <p className="text-slate-300 text-sm mb-3">
               Registered Charity No. 1114219
@@ -68,7 +68,7 @@ export function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:pl-4">
+          <div>
             <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Quick Links</h4>
             <ul className="space-y-2 md:space-y-3 text-sm">
               <li><Link href="/" className="text-slate-200 hover:text-[#A8DADC] transition-colors">About Us</Link></li>
@@ -79,7 +79,7 @@ export function Footer() {
           </div>
 
           {/* Resources */}
-          <div className="lg:pl-4">
+          <div>
             <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Resources</h4>
             <ul className="space-y-2 md:space-y-3 text-sm">
               {resourceLinks.map((link) => (
@@ -130,7 +130,7 @@ export function Footer() {
             
             {/* Web Design By */}
             <div className="mt-6 md:mt-8">
-              <p className="text-slate-400 text-sm mb-2">Web Design by:</p>
+              <p className="text-slate-400 text-sm mb-1">Web Design by:</p>
               <img 
                 src={auroraMediaLogo} 
                 alt="Aurora Media" 

@@ -31,13 +31,13 @@ export default function Mission() {
       icon: Users, 
       title: "Sisterhood & Solidarity", 
       desc: "Standing together, supporting one another, and finding strength in our shared experiences.",
-      gradient: "from-[#F5B5B5] to-[#E8A0A0]"
+      gradient: "from-[#0F7B8A] to-[#0A5A66]"
     },
     { 
       icon: Mic, 
       title: "Voice & Visibility", 
       desc: "Ensuring women are heard in decision-making spaces and seen as key leaders.",
-      gradient: "from-[#0F7B8A] to-[#0A5A66]"
+      gradient: "from-[#F5B5B5] to-[#E8A0A0]"
     },
     { 
       icon: Heart, 
@@ -232,9 +232,8 @@ export default function Mission() {
                     <div className="w-12 h-12 bg-gradient-to-br from-[#0F7B8A] to-[#5ECEC6] text-white rounded-full flex items-center justify-center font-bold text-sm shadow-lg shadow-[#0F7B8A]/25 group-hover:scale-105 transition-transform">
                       {month.month}
                     </div>
-                    <h4 className="font-bold text-lg text-slate-900">Month {month.month}</h4>
+                    <h4 className="font-bold text-sm text-[#0F7B8A] uppercase tracking-wide">{month.title}</h4>
                   </div>
-                  <h5 className="text-primary font-semibold mb-4 text-sm uppercase tracking-wide">{month.title}</h5>
                   <ul className="space-y-3">
                     {month.weeks.map((week, j) => (
                       <li key={j} className={`text-sm ${week.isTrip ? 'bg-accent/10 p-2 rounded-lg border border-accent/20' : ''}`}>
