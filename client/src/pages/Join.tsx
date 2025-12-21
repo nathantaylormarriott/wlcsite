@@ -274,7 +274,7 @@ export default function Join() {
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white mb-3 sm:mb-4">
                   Ready to start your journey?
                 </h3>
-                <p className="text-white/80 mb-6 sm:mb-10 text-sm sm:text-lg max-w-xl mx-auto px-2">
+                <p className="text-white/80 mb-6 sm:mb-10 text-sm sm:text-lg max-w-xl mx-auto px-2 font-medium">
                   {activeTab === "participants" 
                     ? "Take the first step towards becoming the leader you were meant to be."
                     : "Share your expertise and help shape the next generation of women leaders."

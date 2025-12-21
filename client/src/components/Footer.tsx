@@ -68,7 +68,7 @@ export function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:ml-[85px]">
+          <div className="lg:ml-[95px]">
             <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Quick Links</h4>
             <ul className="space-y-2 md:space-y-3 text-sm">
               <li><Link href="/" className="text-slate-200 hover:text-[#A8DADC] transition-colors">About Us</Link></li>
@@ -79,7 +79,7 @@ export function Footer() {
           </div>
 
           {/* Resources */}
-          <div className="lg:ml-[25px]">
+          <div className="lg:ml-[35px]">
             <h4 className="text-lg font-semibold text-white mb-4 md:mb-6">Resources</h4>
             <ul className="space-y-2 md:space-y-3 text-sm">
               {resourceLinks.map((link) => (
