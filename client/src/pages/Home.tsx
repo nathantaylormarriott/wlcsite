@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
-import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users } from "lucide-react";
+import safeSpaceBg from "@assets/safe_space_commitments_background_1766276060781.webp";
+import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -19,7 +20,7 @@ const itemVariants = {
 };
 
 export default function Home() {
-  const objectives = [
+  const keyTakeaways = [
     "Enhance personal confidence and public speaking abilities.",
     "Understand local government structures and civic participation.",
     "Develop practical project management and campaigning skills.",
@@ -110,9 +111,13 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="p-8 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden">
-                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-secondary rounded-full opacity-20"></div>
-                <h3 className="text-2xl font-bold font-display text-slate-900 mb-4">Aim of the Programme</h3>
+              <Card className="p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="p-3 bg-secondary/30 rounded-lg text-primary">
+                    <Target className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>
+                </div>
                 <p className="text-slate-600 mb-6">
                   To create a sustainable network of women leaders who are equipped with the knowledge, tools, and support system to drive positive social change within their local communities and beyond.
                 </p>
@@ -126,7 +131,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Objectives Section */}
+      {/* Key Takeaways Section */}
       <section className="py-20 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -136,14 +141,14 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h3 className="text-2xl font-bold font-display text-slate-900 mb-8">Objectives</h3>
+              <h3 className="text-2xl font-bold font-display text-slate-900 mb-8">Key Takeaways</h3>
               <ul className="space-y-4">
-                {objectives.map((objective, i) => (
+                {keyTakeaways.map((takeaway, i) => (
                   <li key={i} className="flex items-start">
                     <span className="flex-shrink-0 h-6 w-6 rounded-full bg-secondary/30 flex items-center justify-center text-primary mt-1 mr-3">
                       <Check className="h-3 w-3" />
                     </span>
-                    <span className="text-slate-600">{objective}</span>
+                    <span className="text-slate-600">{takeaway}</span>
                   </li>
                 ))}
               </ul>
@@ -178,7 +183,7 @@ export default function Home() {
       </section>
 
       {/* What to Expect Section */}
-      <section className="py-24 bg-slate-50 overflow-hidden">
+      <section className="py-24 overflow-hidden" style={{ backgroundColor: '#e7d1c7' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -187,11 +192,11 @@ export default function Home() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl font-bold font-display text-slate-900">What to Expect</h2>
-            <p className="mt-4 text-slate-600">A journey of growth spanning 25 weeks</p>
+            <p className="mt-4 text-slate-700">A journey of growth spanning 25 weeks</p>
           </motion.div>
           
           <div className="relative">
-            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -translate-y-1/2 rounded-full"></div>
+            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-white/50 -translate-y-1/2 rounded-full"></div>
             <motion.div 
               variants={containerVariants}
               initial="hidden"
@@ -200,13 +205,13 @@ export default function Home() {
               className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10"
             >
               {timeline.map((phase, i) => (
-                <motion.div key={i} variants={itemVariants}>
-                  <Card className="p-6 rounded-xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-shadow group bg-white">
+                <motion.div key={i} variants={itemVariants} className="h-full">
+                  <Card className="p-6 rounded-xl border border-slate-200 text-center shadow-sm hover:shadow-md transition-shadow group bg-white h-full flex flex-col">
                     <div className="w-12 h-12 mx-auto bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-lg group-hover:scale-110 transition-transform">
                       {phase.week}
                     </div>
                     <h4 className="font-bold text-lg mb-2 text-slate-900">{phase.title}</h4>
-                    <p className="text-sm text-slate-600">{phase.desc}</p>
+                    <p className="text-sm text-slate-600 flex-grow">{phase.desc}</p>
                   </Card>
                 </motion.div>
               ))}
@@ -216,14 +221,19 @@ export default function Home() {
       </section>
 
       {/* Safe Space Commitments Section */}
-      <section className="py-20 bg-secondary/10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-20 relative">
+        <div 
+          className="absolute inset-0 bg-cover bg-center z-0"
+          style={{ backgroundImage: `url(${safeSpaceBg})` }}
+        />
+        <div className="absolute inset-0 bg-white/80 z-0"></div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Card className="rounded-2xl p-10 shadow-xl border-t-4 border-accent bg-white">
+            <Card className="rounded-2xl p-10 shadow-xl border-t-4 border-accent bg-white/95 backdrop-blur-sm">
               <div className="mb-6">
                 <Heart className="h-12 w-12 text-accent mx-auto" />
               </div>

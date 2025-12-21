@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SiFacebook, SiInstagram, SiLinkedin, SiTiktok, SiYoutube, SiThreads } from "react-icons/si";
 import { FaXTwitter } from "react-icons/fa6";
+import comicReliefLogo from "@assets/Comic_Relief_logo_1766275867536.webp";
 
 export function Footer() {
   const socialLinks = [
@@ -103,6 +104,16 @@ export function Footer() {
                 <span>info@saathihouse.org</span>
               </li>
             </ul>
+            
+            {/* Supported By */}
+            <div className="mt-8">
+              <p className="text-slate-400 text-sm mb-3">Supported by:</p>
+              <img 
+                src={comicReliefLogo} 
+                alt="Comic Relief" 
+                className="h-12 w-auto rounded"
+              />
+            </div>
           </div>
         </div>
 
