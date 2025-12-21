@@ -31,7 +31,7 @@ export default function Mission() {
       icon: Users, 
       title: "Sisterhood & Solidarity", 
       desc: "Standing together, supporting one another, and finding strength in our shared experiences.",
-      gradient: "from-[#E8927C] to-[#F5B5B5]"
+      gradient: "from-[#F5B5B5] to-[#E8927C]"
     },
     { 
       icon: Mic, 
@@ -55,7 +55,7 @@ export default function Mission() {
       icon: Sparkles, 
       title: "Growth & Reflection", 
       desc: "Committing to continuous learning and understanding ourselves to better lead others.",
-      gradient: "from-[#5ECEC6] to-[#0F7B8A]"
+      gradient: "from-[#457B9D] to-[#5ECEC6]"
     },
   ];
 
