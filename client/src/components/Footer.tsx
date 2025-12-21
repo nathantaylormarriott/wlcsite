@@ -27,10 +27,10 @@ export function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-200 py-12 md:py-16 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 md:gap-x-16 lg:gap-x-12">
           
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div>
             <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2">
               Women Leading Change
             </h3>
@@ -134,7 +134,7 @@ export function Footer() {
               <img 
                 src={auroraMediaLogo} 
                 alt="Aurora Media" 
-                className="h-8 md:h-10 w-auto object-contain -mt-[4px]"
+                className="h-8 md:h-10 w-auto object-contain -mt-[5px]"
               />
             </div>
           </div>

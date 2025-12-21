@@ -243,7 +243,7 @@ export default function Home() {
                 <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 bg-white h-full relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-[#3A6B8C] to-[#5B9FC9] text-white rounded-full flex items-center justify-center font-bold text-lg shadow-lg shadow-[#3A6B8C]/30 flex-shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#457B9D] to-[#5A9AB8] text-white rounded-full flex items-center justify-center font-bold text-lg shadow-lg shadow-[#457B9D]/25 flex-shrink-0 group-hover:scale-105 transition-transform">
                       {month.month}
                     </div>
                     <div>
