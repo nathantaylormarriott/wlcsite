@@ -229,10 +229,10 @@ export default function Mission() {
                 <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 bg-slate-50 h-full relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-12 h-12 bg-gradient-to-br from-[#0F7B8A] to-[#5ECEC6] text-white rounded-full flex items-center justify-center font-bold text-sm shadow-lg shadow-[#0F7B8A]/25 group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#457B9D] to-[#5A9AB8] text-white rounded-full flex items-center justify-center font-bold text-sm shadow-lg shadow-[#457B9D]/25 group-hover:scale-105 transition-transform">
                       {month.month}
                     </div>
-                    <h4 className="font-bold text-sm text-[#0F7B8A] uppercase tracking-wide">{month.title}</h4>
+                    <h4 className="font-bold text-sm text-[#457B9D] uppercase tracking-wide">{month.title}</h4>
                   </div>
                   <ul className="space-y-3">
                     {month.weeks.map((week, j) => (
