@@ -40,7 +40,7 @@ export function Footer() {
             <p className="text-slate-300 text-sm leading-relaxed mb-5">
               Empowering women to step into leadership roles and create lasting impact in their communities and organisations.
             </p>
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex gap-1.5 mb-6">
               {socialLinks.map((social) => (
                 <a 
                   key={social.label}
@@ -51,18 +51,18 @@ export function Footer() {
                   className="bg-slate-800 p-2 rounded-full hover:bg-[#457B9D] hover:text-white transition-all"
                   data-testid={`link-social-${social.label.toLowerCase()}`}
                 >
-                  <social.icon size={16} />
+                  <social.icon size={15} />
                 </a>
               ))}
             </div>
             
             {/* Supported By - Now under social icons */}
             <div className="mt-4">
-              <p className="text-slate-400 text-sm mb-3">Supported by:</p>
+              <p className="text-slate-400 text-sm mb-2">Supported by:</p>
               <img 
                 src={comicReliefLogo} 
                 alt="Comic Relief" 
-                className="h-14 md:h-16 w-auto rounded"
+                className="h-16 md:h-20 w-auto rounded"
               />
             </div>
           </div>
@@ -130,7 +130,7 @@ export function Footer() {
             
             {/* Web Design By */}
             <div className="mt-6 md:mt-8">
-              <p className="text-slate-400 text-sm mb-3">Web Design by:</p>
+              <p className="text-slate-400 text-sm mb-2">Web Design by:</p>
               <img 
                 src={auroraMediaLogo} 
                 alt="Aurora Media" 
