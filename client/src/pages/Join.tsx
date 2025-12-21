@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, GraduationCap, BookOpen, Users, Award, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown, ArrowRight, Sparkles } from "lucide-react";
+import { Check, GraduationCap, BookOpen, Users, Award, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown, ArrowRight } from "lucide-react";
 import quoteBackground from "@assets/qoute_background_1766279935089.webp";
 
 const containerVariants = {
@@ -108,9 +108,6 @@ export default function Join() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block py-1.5 px-4 rounded-full bg-accent/15 text-accent text-xs font-bold tracking-wide mb-6 border border-accent/30 uppercase">
-              Women Leading Change
-            </span>
             <h1 className="font-display text-4xl md:text-6xl font-bold mb-6 text-slate-900 leading-tight">
               Join Our Movement
             </h1>
@@ -156,7 +153,7 @@ export default function Join() {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 mt-12"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12"
           >
             {currentSteps.map((step, i) => (
               <motion.div key={i} variants={itemVariants}>
@@ -174,6 +171,25 @@ export default function Join() {
                 </Card>
               </motion.div>
             ))}
+          </motion.div>
+
+          {/* Quote Section - Moved between steps and two-column section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative rounded-3xl overflow-hidden my-16"
+          >
+            <div 
+              className="absolute inset-0 bg-cover bg-center z-0"
+              style={{ backgroundImage: `url(${quoteBackground})` }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/70 to-primary/50 z-0"></div>
+            <div className="relative z-10 py-14 px-8 text-center">
+              <h3 className="text-xl md:text-3xl font-bold text-white max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
+                "Strength is not about being unbreakable; it's about becoming unshakeable in who you are."
+              </h3>
+            </div>
           </motion.div>
 
           {/* Two Column Section */}
@@ -228,52 +244,32 @@ export default function Join() {
             </motion.div>
           </div>
 
-          {/* Quote Section */}
+          {/* CTA Section - Redesigned with warm gradient */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="relative rounded-3xl overflow-hidden mb-20"
           >
-            <div 
-              className="absolute inset-0 bg-cover bg-center z-0"
-              style={{ backgroundImage: `url(${quoteBackground})` }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/70 to-primary/50 z-0"></div>
-            <div className="relative z-10 py-16 px-8 text-center">
-              <Sparkles className="h-8 w-8 text-white/80 mx-auto mb-4" />
-              <h3 className="text-2xl md:text-3xl font-bold text-white max-w-3xl mx-auto leading-relaxed" style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif', fontStyle: 'italic' }}>
-                "Strength is not about being unbreakable; it's about becoming unshakeable in who you are."
-              </h3>
-            </div>
-          </motion.div>
-
-          {/* CTA Section - Improved Design */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative rounded-3xl overflow-hidden mb-20"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-primary/90 z-0"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/90 to-secondary z-0"></div>
             <div className="absolute inset-0 z-0">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-accent/20 rounded-full blur-3xl -mr-48 -mt-48"></div>
-              <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/20 rounded-full blur-3xl -ml-40 -mb-40"></div>
+              <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -mr-48 -mt-48"></div>
+              <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/20 rounded-full blur-3xl -ml-40 -mb-40"></div>
             </div>
-            <div className="relative z-10 py-20 px-8 text-center">
+            <div className="relative z-10 py-16 px-8 text-center">
               <motion.div
                 initial={{ scale: 0.9 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="inline-block py-1.5 px-4 rounded-full bg-white/10 text-white/80 text-xs font-bold tracking-wide mb-6 border border-white/20 uppercase backdrop-blur-sm">
+                <span className="inline-block py-1.5 px-4 rounded-full bg-white/15 text-white/90 text-xs font-bold tracking-wide mb-6 border border-white/25 uppercase backdrop-blur-sm">
                   {activeTab === "participants" ? "Autumn Cohort Open" : "Facilitators Wanted"}
                 </span>
                 <h3 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
                   Ready to start your journey?
                 </h3>
-                <p className="text-white/70 mb-10 text-lg max-w-xl mx-auto">
+                <p className="text-white/80 mb-10 text-lg max-w-xl mx-auto">
                   {activeTab === "participants" 
                     ? "Take the first step towards becoming the leader you were meant to be."
                     : "Share your expertise and help shape the next generation of women leaders."
@@ -281,7 +277,7 @@ export default function Join() {
                 </p>
                 <Button 
                   size="lg" 
-                  className="bg-white text-slate-900 hover:bg-accent hover:text-white font-bold rounded-full px-12 h-14 shadow-2xl text-lg transition-all group"
+                  className="bg-white text-primary hover:bg-accent hover:text-white font-bold rounded-full px-12 h-14 shadow-xl text-lg transition-all group"
                   data-testid="button-apply"
                 >
                   {activeTab === "participants" ? "Apply Now" : "Express Interest"}

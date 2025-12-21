@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import safeSpaceBg from "@assets/safe_space_commitments_background_1766276060781.webp";
+import safeSpaceMobileBg from "@assets/FLORA-Image_Upscaling_Request-23b09a85_1766282891646.webp";
 import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -248,9 +249,15 @@ export default function Home() {
 
       {/* Safe Space Commitments Section */}
       <section className="py-20 relative">
+        {/* Desktop background */}
         <div 
-          className="absolute inset-0 bg-cover bg-center z-0"
+          className="absolute inset-0 bg-cover bg-center z-0 hidden md:block"
           style={{ backgroundImage: `url(${safeSpaceBg})` }}
+        />
+        {/* Mobile background */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center z-0 md:hidden"
+          style={{ backgroundImage: `url(${safeSpaceMobileBg})`, opacity: 0.35 }}
         />
         <div className="absolute inset-0 bg-white/80 z-0"></div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">

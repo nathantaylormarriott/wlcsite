@@ -122,12 +122,11 @@ export default function Mission() {
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 pt-20">
-      {/* Hero Section */}
-      <section className="relative py-20 lg:py-28 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-          <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
-            <path className="text-secondary" d="M0 100 C 20 0 50 0 100 100 Z" fill="currentColor"></path>
-          </svg>
+      {/* Hero Section with Gradient */}
+      <section className="relative py-20 lg:py-28 overflow-hidden bg-gradient-to-br from-primary/5 via-secondary/15 to-accent/10">
+        <div className="absolute inset-0 z-0 opacity-10">
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-primary rounded-full blur-3xl"></div>
         </div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <motion.div
@@ -159,9 +158,8 @@ export default function Mission() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">The Future We See</span>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-8">
-              Our Vision
+              The Future We See
             </h2>
             <p className="text-xl text-slate-700 font-light italic leading-normal bg-white/70 backdrop-blur-sm rounded-xl py-4 px-6 inline-block shadow-sm">
               "A world where women's voices shape every level of community and public life, creating fair, safe, empowered, and inclusive societies."
