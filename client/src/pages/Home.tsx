@@ -90,7 +90,7 @@ export default function Home() {
       </section>
 
       {/* About Women Leading Change Section */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <motion.div 
@@ -101,7 +101,7 @@ export default function Home() {
               className="space-y-6"
             >
               <h2 className="text-3xl font-bold font-display text-slate-900">About Women Leading Change</h2>
-              <div className="w-20 h-1 bg-accent rounded"></div>
+              <div className="w-20 h-1 bg-gradient-to-r from-accent to-accent/50 rounded"></div>
               <p className="text-lg text-slate-600 leading-relaxed">
                 Women Leading Change (WLC) is more than just a course; it's a movement. We bring together women from diverse backgrounds to build confidence, develop leadership skills, and tackle the issues that matter most to them. Through workshops, mentorship, and practical projects, participants learn to navigate complex systems and advocate effectively for themselves and others.
               </p>
@@ -113,9 +113,10 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="p-8 rounded-2xl shadow-sm border border-slate-100">
+              <Card className="p-8 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-secondary/20 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-primary/15 rounded-lg text-primary">
+                  <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg text-primary">
                     <Target className="h-8 w-8" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>
@@ -134,7 +135,7 @@ export default function Home() {
       </section>
 
       {/* What You Will Gain Section - Headers aligned */}
-      <section className="py-20 bg-white border-y border-slate-100">
+      <section className="py-20 bg-gradient-to-b from-white to-secondary/10 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Who Is It For? */}
@@ -144,9 +145,10 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full">
+              <Card className="p-8 rounded-2xl border border-slate-200 bg-white h-full relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-accent/15 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-accent/20 rounded-lg text-accent">
+                  <div className="p-3 bg-gradient-to-br from-accent/25 to-accent/5 rounded-lg text-accent">
                     <Users className="h-8 w-8" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">Who Is It For?</h3>
@@ -170,9 +172,10 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <Card className="p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full">
+              <Card className="p-8 rounded-2xl border border-slate-200 bg-white h-full relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/15 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-primary/15 rounded-lg text-primary">
+                  <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg text-primary">
                     <Check className="h-8 w-8" />
                   </div>
                   <h3 className="text-2xl font-bold font-display text-slate-900">What You Will Gain</h3>
@@ -180,7 +183,7 @@ export default function Home() {
                 <ul className="space-y-4">
                   {whatYouWillGain.map((item, i) => (
                     <li key={i} className="flex items-start">
-                      <span className="flex-shrink-0 h-6 w-6 rounded-full bg-primary/15 flex items-center justify-center text-primary mt-0.5 mr-3">
+                      <span className="flex-shrink-0 h-6 w-6 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center text-primary mt-0.5 mr-3">
                         <Check className="h-3 w-3" />
                       </span>
                       <span className="text-slate-600">{item}</span>
@@ -217,7 +220,7 @@ export default function Home() {
               <motion.div key={i} variants={itemVariants}>
                 <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-white h-full">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg shadow-md flex-shrink-0">
+                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary/80 text-white rounded-full flex items-center justify-center font-bold text-lg shadow-md flex-shrink-0">
                       {month.month}
                     </div>
                     <div>
