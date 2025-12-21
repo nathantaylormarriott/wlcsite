@@ -137,7 +137,7 @@ export default function Home() {
               <Card className="p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-100 relative overflow-hidden bg-white">
                 <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-                  <div className="p-3 sm:p-4 bg-gradient-to-br from-[#E07C50] to-[#E8927C] rounded-xl text-white shadow-lg shadow-[#E07C50]/30">
+                  <div className="p-3 sm:p-4 bg-gradient-to-br from-[#457B9D] to-[#365F7A] rounded-xl text-white shadow-lg shadow-[#457B9D]/30">
                     <Crosshair className="h-5 sm:h-7 w-5 sm:w-7" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>

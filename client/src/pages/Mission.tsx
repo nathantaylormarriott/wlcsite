@@ -25,37 +25,37 @@ export default function Mission() {
       icon: Zap, 
       title: "Empowerment", 
       desc: "Encouraging women to realise their full potential and take ownership of their journeys.",
-      gradient: "from-[#E07C50] to-[#E8927C]"
+      gradient: "from-[#E07C50] to-[#D4694A]"
     },
     { 
       icon: Users, 
       title: "Sisterhood & Solidarity", 
       desc: "Standing together, supporting one another, and finding strength in our shared experiences.",
-      gradient: "from-[#F5B5B5] to-[#E8927C]"
+      gradient: "from-[#F5B5B5] to-[#E8A0A0]"
     },
     { 
       icon: Mic, 
       title: "Voice & Visibility", 
       desc: "Ensuring women are heard in decision-making spaces and seen as key leaders.",
-      gradient: "from-[#0F7B8A] to-[#5ECEC6]"
+      gradient: "from-[#0F7B8A] to-[#0A5A66]"
     },
     { 
       icon: Heart, 
       title: "Community & Purpose", 
       desc: "Working collaboratively towards a common goal of improving the lives around us.",
-      gradient: "from-[#E8927C] to-[#E07C50]"
+      gradient: "from-[#E8927C] to-[#D67E68]"
     },
     { 
       icon: Scale, 
       title: "Inclusion & Equity", 
       desc: "Championing fairness and creating environments where everyone feels they belong.",
-      gradient: "from-[#5ECEC6] to-[#0F7B8A]"
+      gradient: "from-[#8B5A3C] to-[#6B4530]"
     },
     { 
       icon: Sparkles, 
       title: "Growth & Reflection", 
       desc: "Committing to continuous learning and understanding ourselves to better lead others.",
-      gradient: "from-[#457B9D] to-[#5ECEC6]"
+      gradient: "from-[#457B9D] to-[#365F7A]"
     },
   ];
 

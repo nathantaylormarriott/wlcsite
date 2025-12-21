@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Check, GraduationCap, BookOpen, Users, Award, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown, ArrowRight } from "lucide-react";
 import quoteBackground from "@assets/qoute_background_1766279935089.webp";
+import cloudsBg from "@assets/clouds_1766286665128.webp";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -247,7 +248,7 @@ export default function Join() {
             </motion.div>
           </div>
 
-          {/* CTA Section - Redesigned with warm gradient */}
+          {/* CTA Section - Cloud background with dark overlay */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -255,11 +256,11 @@ export default function Join() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="relative rounded-2xl sm:rounded-3xl overflow-hidden mb-12 sm:mb-20"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/90 to-secondary z-0"></div>
-            <div className="absolute inset-0 z-0">
-              <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-white/10 rounded-full blur-3xl -mr-32 sm:-mr-48 -mt-32 sm:-mt-48"></div>
-              <div className="absolute bottom-0 left-0 w-56 sm:w-80 h-56 sm:h-80 bg-accent/20 rounded-full blur-3xl -ml-28 sm:-ml-40 -mb-28 sm:-mb-40"></div>
-            </div>
+            <div 
+              className="absolute inset-0 bg-cover bg-center z-0"
+              style={{ backgroundImage: `url(${cloudsBg})` }}
+            />
+            <div className="absolute inset-0 bg-slate-900/70 z-0"></div>
             <div className="relative z-10 py-10 sm:py-16 px-4 sm:px-8 text-center">
               <motion.div
                 initial={{ scale: 0.95 }}
@@ -268,7 +269,7 @@ export default function Join() {
                 transition={{ duration: 0.4 }}
               >
                 <span className="inline-block py-1 sm:py-1.5 px-3 sm:px-4 rounded-full bg-white/15 text-white/90 text-[10px] sm:text-xs font-bold tracking-wide mb-4 sm:mb-6 border border-white/25 uppercase backdrop-blur-sm">
-                  {activeTab === "participants" ? "Autumn Cohort Open" : "Facilitators Wanted"}
+                  {activeTab === "participants" ? "New Year Cohort Open" : "Facilitators Wanted"}
                 </span>
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white mb-3 sm:mb-4">
                   Ready to start your journey?
