@@ -137,7 +137,7 @@ export default function Home() {
               <Card className="p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-100 relative overflow-hidden bg-white">
                 <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-                  <div className="p-3 sm:p-4 bg-gradient-to-br from-primary to-primary/80 rounded-xl text-white shadow-lg shadow-primary/25">
+                  <div className="p-3 sm:p-4 bg-gradient-to-br from-[#0F7B8A] to-[#5ECEC6] rounded-xl text-white shadow-lg shadow-[#0F7B8A]/30">
                     <Crosshair className="h-5 sm:h-7 w-5 sm:w-7" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">Aim of the Programme</h3>
@@ -169,7 +169,7 @@ export default function Home() {
               <Card className="p-6 sm:p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
                 <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-accent/15 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-                  <div className="p-3 sm:p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
+                <div className="p-3 sm:p-4 bg-gradient-to-br from-[#E8927C] to-[#F5B5B5] rounded-xl text-white shadow-lg shadow-[#E8927C]/30">
                     <Users className="h-5 sm:h-7 w-5 sm:w-7" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">Who Is It For?</h3>
@@ -196,7 +196,7 @@ export default function Home() {
               <Card className="p-6 sm:p-8 rounded-2xl border border-slate-200 bg-slate-50 h-full relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
                 <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-secondary/30 to-transparent rounded-bl-full"></div>
                 <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-                  <div className="p-3 sm:p-4 bg-gradient-to-br from-secondary to-primary/70 rounded-xl text-white shadow-lg shadow-secondary/25">
+                <div className="p-3 sm:p-4 bg-gradient-to-br from-[#5ECEC6] to-[#0F7B8A] rounded-xl text-white shadow-lg shadow-[#5ECEC6]/30">
                     <Check className="h-5 sm:h-7 w-5 sm:w-7" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">What You Will Gain</h3>
@@ -204,7 +204,7 @@ export default function Home() {
                 <ul className="space-y-3 sm:space-y-4">
                   {whatYouWillGain.map((item, i) => (
                     <li key={i} className="flex items-start">
-                      <span className="flex-shrink-0 h-7 sm:h-8 w-7 sm:w-8 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-primary mt-0.5 mr-2 sm:mr-3 shadow-sm">
+                      <span className="flex-shrink-0 h-7 sm:h-8 w-7 sm:w-8 rounded-lg bg-gradient-to-br from-[#5ECEC6]/30 to-[#0F7B8A]/20 flex items-center justify-center text-[#0F7B8A] mt-0.5 mr-2 sm:mr-3 shadow-sm">
                         <item.icon className="h-3.5 sm:h-4 w-3.5 sm:w-4" />
                       </span>
                       <span className="text-sm sm:text-base text-slate-600">{item.text}</span>
@@ -243,7 +243,7 @@ export default function Home() {
                 <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 bg-white h-full relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary/80 text-white rounded-full flex items-center justify-center font-bold text-lg shadow-lg shadow-primary/20 flex-shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#0F7B8A] to-[#5ECEC6] text-white rounded-full flex items-center justify-center font-bold text-lg shadow-lg shadow-[#0F7B8A]/25 flex-shrink-0 group-hover:scale-105 transition-transform">
                       {month.month}
                     </div>
                     <div>
@@ -294,7 +294,7 @@ export default function Home() {
           >
             <Card className="rounded-2xl p-6 sm:p-8 md:p-10 shadow-xl border-t-4 border-accent bg-white/95 backdrop-blur-sm">
               <div className="mb-4 sm:mb-6">
-                <div className="inline-flex p-3 sm:p-4 bg-gradient-to-br from-accent to-accent/80 rounded-xl text-white shadow-lg shadow-accent/25">
+                <div className="inline-flex p-3 sm:p-4 bg-gradient-to-br from-[#E8927C] to-[#F5B5B5] rounded-xl text-white shadow-lg shadow-[#E8927C]/30">
                   <Heart className="h-6 sm:h-8 w-6 sm:w-8" />
                 </div>
               </div>

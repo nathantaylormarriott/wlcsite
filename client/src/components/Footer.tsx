@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SiFacebook, SiInstagram, SiLinkedin, SiTiktok, SiYoutube, SiThreads } from "react-icons/si";
 import { FaXTwitter } from "react-icons/fa6";
 import comicReliefLogo from "@assets/Comic_Relief_logo_1766275867536.webp";
-import auroraMediaLogo from "@assets/auroramedia_footer_1766284604710.png";
+import auroraMediaLogo from "@assets/AURORA_MEDIA_footer_1766285279467.png";
 
 export function Footer() {
   const socialLinks = [

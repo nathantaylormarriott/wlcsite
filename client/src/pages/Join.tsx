@@ -161,8 +161,8 @@ export default function Join() {
                   <div className="absolute top-0 right-0 w-20 sm:w-24 h-20 sm:h-24 bg-gradient-to-br from-secondary/20 to-transparent rounded-bl-full"></div>
                   <div className={`w-12 sm:w-14 h-12 sm:h-14 rounded-xl flex items-center justify-center mb-4 sm:mb-6 text-lg sm:text-xl font-bold transition-all duration-300 ${
                     activeTab === "participants" 
-                      ? "bg-gradient-to-br from-accent/20 to-accent/5 text-accent group-hover:from-accent group-hover:to-accent/80 group-hover:text-white group-hover:shadow-lg"
-                      : "bg-gradient-to-br from-secondary/30 to-secondary/10 text-primary group-hover:from-primary group-hover:to-primary/80 group-hover:text-white group-hover:shadow-lg"
+                      ? "bg-gradient-to-br from-[#E8927C]/25 to-[#F5B5B5]/15 text-[#E07C50] group-hover:from-[#E8927C] group-hover:to-[#E07C50] group-hover:text-white group-hover:shadow-lg"
+                      : "bg-gradient-to-br from-[#5ECEC6]/30 to-[#0F7B8A]/15 text-[#0F7B8A] group-hover:from-[#0F7B8A] group-hover:to-[#5ECEC6] group-hover:text-white group-hover:shadow-lg"
                   }`}>
                     {step.step}
                   </div>
@@ -210,8 +210,8 @@ export default function Join() {
                 <ul className="space-y-4 sm:space-y-6 relative z-10">
                   {currentEligibility.map((item, i) => (
                     <li key={i} className="flex items-start gap-3 sm:gap-4">
-                      <div className="mt-1 bg-gradient-to-br from-accent/30 to-accent/10 p-1 sm:p-1.5 rounded-full flex-shrink-0">
-                        <Check className="h-3.5 sm:h-4 w-3.5 sm:w-4 text-accent" />
+                      <div className="mt-1 bg-gradient-to-br from-[#E8927C]/35 to-[#F5B5B5]/20 p-1 sm:p-1.5 rounded-full flex-shrink-0">
+                        <Check className="h-3.5 sm:h-4 w-3.5 sm:w-4 text-[#E07C50]" />
                       </div>
                       <div>
                         <strong className="block text-slate-900 text-sm sm:text-base mb-0.5 sm:mb-1">{item.title}</strong>
@@ -238,7 +238,7 @@ export default function Join() {
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 relative z-10">
                   {currentBenefits.map((benefit, i) => (
                     <div key={i} className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-                      <benefit.icon className="h-5 sm:h-7 w-5 sm:w-7 text-primary mb-2 sm:mb-3" />
+                      <benefit.icon className="h-5 sm:h-7 w-5 sm:w-7 text-[#0F7B8A] mb-2 sm:mb-3" />
                       <h4 className="font-bold text-xs sm:text-sm text-slate-900">{benefit.title}</h4>
                     </div>
                   ))}

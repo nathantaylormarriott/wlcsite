@@ -25,37 +25,37 @@ export default function Mission() {
       icon: Zap, 
       title: "Empowerment", 
       desc: "Encouraging women to realise their full potential and take ownership of their journeys.",
-      gradient: "from-amber-500 to-orange-500"
+      gradient: "from-[#E07C50] to-[#E8927C]"
     },
     { 
       icon: Users, 
       title: "Sisterhood & Solidarity", 
       desc: "Standing together, supporting one another, and finding strength in our shared experiences.",
-      gradient: "from-pink-500 to-rose-500"
+      gradient: "from-[#E8927C] to-[#F5B5B5]"
     },
     { 
       icon: Mic, 
       title: "Voice & Visibility", 
       desc: "Ensuring women are heard in decision-making spaces and seen as key leaders.",
-      gradient: "from-primary to-primary/80"
+      gradient: "from-[#0F7B8A] to-[#5ECEC6]"
     },
     { 
       icon: Heart, 
       title: "Community & Purpose", 
       desc: "Working collaboratively towards a common goal of improving the lives around us.",
-      gradient: "from-accent to-accent/80"
+      gradient: "from-[#E8927C] to-[#E07C50]"
     },
     { 
       icon: Scale, 
       title: "Inclusion & Equity", 
       desc: "Championing fairness and creating environments where everyone feels they belong.",
-      gradient: "from-emerald-500 to-teal-500"
+      gradient: "from-[#5ECEC6] to-[#0F7B8A]"
     },
     { 
       icon: Sparkles, 
       title: "Growth & Reflection", 
       desc: "Committing to continuous learning and understanding ourselves to better lead others.",
-      gradient: "from-secondary to-primary/70"
+      gradient: "from-[#5ECEC6] to-[#0F7B8A]"
     },
   ];
 
@@ -229,7 +229,7 @@ export default function Mission() {
                 <Card className="p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 bg-slate-50 h-full relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full"></div>
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary/80 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#0F7B8A] to-[#5ECEC6] text-white rounded-full flex items-center justify-center font-bold text-sm shadow-lg shadow-[#0F7B8A]/25 group-hover:scale-105 transition-transform">
                       {month.month}
                     </div>
                     <h4 className="font-bold text-lg text-slate-900">Month {month.month}</h4>
