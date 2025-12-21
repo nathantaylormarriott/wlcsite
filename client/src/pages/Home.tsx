@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import safeSpaceBg from "@assets/safe_space_commitments_background_1766276060781.webp";
+import safeSpaceBgMobile from "@assets/FLORA-Image_Upscaling_Request-23b09a85_1766282654117.webp";
 import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -250,10 +251,16 @@ export default function Home() {
       </section>
 
       {/* Safe Space Commitments Section */}
-      <section className="py-20 relative">
+      <section className="py-24 relative">
+        {/* Desktop background */}
         <div 
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url(${safeSpaceBg})` }}
+          className="absolute inset-0 bg-cover bg-center z-0 hidden md:block"
+          style={{ backgroundImage: `url(${safeSpaceBg})`, opacity: 0.8 }}
+        />
+        {/* Mobile background */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center z-0 md:hidden"
+          style={{ backgroundImage: `url(${safeSpaceBgMobile})`, opacity: 0.8 }}
         />
         <div className="absolute inset-0 bg-white/80 z-0"></div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -262,17 +269,17 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Card className="rounded-2xl p-10 shadow-xl border-t-4 border-accent bg-white/95 backdrop-blur-sm">
-              <div className="mb-6">
-                <Heart className="h-12 w-12 text-accent mx-auto" />
+            <Card className="rounded-2xl p-12 shadow-xl border-t-4 border-accent bg-white/95 backdrop-blur-sm">
+              <div className="mb-8">
+                <Heart className="h-14 w-14 text-accent mx-auto" />
               </div>
-              <h2 className="text-3xl font-bold font-display text-slate-900 mb-6">Safe Space Commitments</h2>
-              <p className="text-lg text-slate-600 mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold font-display text-slate-900 mb-6">Safe Space Commitments</h2>
+              <p className="text-lg text-slate-600 mb-10 max-w-2xl mx-auto">
                 We are committed to creating an environment where every woman feels safe to speak, share, and grow.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 {safeSpaceValues.map((value, i) => (
-                  <span key={i} className="px-4 py-2 bg-slate-50 rounded-full text-slate-900 font-medium flex items-center gap-2 border border-slate-100">
+                  <span key={i} className="px-5 py-3 bg-slate-50 rounded-full text-slate-900 font-medium flex items-center gap-2 border border-slate-100">
                     <value.icon className="h-4 w-4 text-accent" />
                     {value.label}
                   </span>
