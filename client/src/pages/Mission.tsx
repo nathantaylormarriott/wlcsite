@@ -253,7 +253,7 @@ export default function Mission() {
                             </div>
                             <div>
                               <span className="text-slate-600">{week.content}</span>
-                              {week.note && <span className="text-slate-400 text-xs block mt-1">({week.note})</span>}
+                              {('note' in week) && (week as { note?: string }).note && <span className="text-slate-400 text-xs block mt-1">({(week as { note?: string }).note})</span>}
                             </div>
                           </div>
                         )}
