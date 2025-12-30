@@ -289,7 +289,7 @@ export default function Mission() {
             </h2>
             <div className="mt-6 sm:mt-10">
               <Link href="/join">
-                <Button size="lg" className="bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] hover:from-[#8f4583] hover:to-[#9e5090] text-white border border-white/30 font-bold rounded-full px-8 sm:px-10 h-12 sm:h-14 shadow-lg hover:shadow-xl transition-all">
+                <Button size="lg" className="bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white font-bold rounded-full px-8 sm:px-10 h-12 sm:h-14 shadow-lg hover:shadow-xl transition-all">
                   Join the Movement
                 </Button>
               </Link>

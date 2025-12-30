@@ -51,7 +51,7 @@ export function Navbar() {
             <Link href="/login">
               <Button 
                 className={cn(
-                  "rounded-full px-6 shadow-lg shadow-[#9f4f93]/20 hover:shadow-xl hover:shadow-[#9f4f93]/30 transition-all bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] hover:from-[#8f4583] hover:to-[#9e5090] text-white border border-white/30"
+                  "rounded-full px-6 shadow-lg shadow-[#d98bb8]/20 hover:shadow-xl hover:shadow-[#d98bb8]/30 transition-all bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white"
                 )}
               >
                 Portal Login
@@ -93,7 +93,7 @@ export function Navbar() {
             ))}
             <div className="pt-4 mt-4 border-t border-border">
               <Link href="/login" onClick={() => setIsOpen(false)}>
-                 <Button className="w-full justify-center rounded-xl py-6 text-base bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] hover:from-[#8f4583] hover:to-[#9e5090] text-white border border-white/30">
+                 <Button className="w-full justify-center rounded-xl py-6 text-base bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white">
                   Portal Login
                 </Button>
               </Link>
