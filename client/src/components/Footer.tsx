@@ -32,7 +32,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2">
-              Women Leading Change
+              Saathi House
             </h3>
             <p className="text-slate-300 text-sm mb-3">
               Registered Charity No. 1114219
@@ -134,14 +134,14 @@ export function Footer() {
               <img 
                 src={auroraMediaLogo} 
                 alt="Aurora Media" 
-                className="h-8 md:h-10 w-auto object-contain -mt-[4px]"
+                className="h-8 md:h-10 w-auto max-w-[120px] sm:max-w-none object-contain -mt-[4px]"
               />
             </div>
           </div>
         </div>
 
         <div className="border-t border-slate-800 mt-10 md:mt-12 pt-6 text-center text-sm text-slate-300">
-          <p>&copy; {new Date().getFullYear()} Women Leading Change. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Saathi House. All rights reserved.</p>
         </div>
       </div>
     </footer>

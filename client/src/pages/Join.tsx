@@ -122,8 +122,8 @@ export default function Join() {
                 onClick={() => setActiveTab("participants")}
                 className={`px-4 sm:px-8 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${
                   activeTab === "participants"
-                    ? "bg-gradient-to-r from-primary to-primary/80 text-white shadow-md"
-                    : "text-slate-500 hover:text-primary"
+                    ? "bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] text-white shadow-md border border-white/30"
+                    : "text-slate-500 hover:text-[#9f4f93]"
                 }`}
                 data-testid="tab-participants"
               >
@@ -133,8 +133,8 @@ export default function Join() {
                 onClick={() => setActiveTab("facilitators")}
                 className={`px-4 sm:px-8 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${
                   activeTab === "facilitators"
-                    ? "bg-gradient-to-r from-primary to-primary/80 text-white shadow-md"
-                    : "text-slate-500 hover:text-primary"
+                    ? "bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] text-white shadow-md border border-white/30"
+                    : "text-slate-500 hover:text-[#9f4f93]"
                 }`}
                 data-testid="tab-facilitators"
               >

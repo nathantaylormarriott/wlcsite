@@ -67,7 +67,7 @@ export default function Mission() {
         { week: "01", content: "Welcome & orientation - goal setting, campaign intro, leadership reflections" },
         { week: "02", content: "Storytelling for impact - crafting your narrative" },
         { week: "03", content: "Overcoming imposter syndrome and fear of public speaking" },
-        { week: "04", content: "Voice projection, body language, and stage presence", note: "Guest: local drama coach or public speaker" },
+        { week: "04", content: "Voice projection, body language, and stage presence" },
       ]
     },
     {
@@ -77,7 +77,7 @@ export default function Mission() {
         { week: "05", content: "Leadership styles - discovering your approach" },
         { week: "06", content: "Conflict resolution and decision-making" },
         { week: "07", content: "Emotional intelligence and active listening" },
-        { week: "08", content: "Women in leadership panel", note: "Local councillors, business leaders" },
+        { week: "08", content: "Women in leadership panel" },
       ]
     },
     {
@@ -273,11 +273,11 @@ export default function Mission() {
           className="absolute inset-0 bg-cover bg-center z-0"
           style={{ backgroundImage: `url(${heroQuoteBg})` }}
         />
-        <div className="absolute inset-0 bg-primary/50 z-0"></div>
-        <div className="absolute -top-24 -right-24 w-64 sm:w-96 h-64 sm:h-96 bg-white opacity-10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-24 -left-24 w-48 sm:w-72 h-48 sm:h-72 bg-black opacity-10 rounded-full blur-2xl"></div>
+        <div className="absolute inset-0 bg-primary/50 z-[1]"></div>
+        <div className="absolute -top-24 -right-24 w-64 sm:w-96 h-64 sm:h-96 bg-white opacity-10 rounded-full blur-3xl z-[1]"></div>
+        <div className="absolute -bottom-24 -left-24 w-48 sm:w-72 h-48 sm:h-72 bg-black opacity-10 rounded-full blur-2xl z-[1]"></div>
         
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-[2]">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -289,7 +289,7 @@ export default function Mission() {
             </h2>
             <div className="mt-6 sm:mt-10">
               <Link href="/join">
-                <Button size="lg" className="bg-white text-primary hover:bg-slate-100 font-bold rounded-full px-8 sm:px-10 h-12 sm:h-14 shadow-lg hover:shadow-xl transition-all">
+                <Button size="lg" className="bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] hover:from-[#8f4583] hover:to-[#9e5090] text-white border border-white/30 font-bold rounded-full px-8 sm:px-10 h-12 sm:h-14 shadow-lg hover:shadow-xl transition-all">
                   Join the Movement
                 </Button>
               </Link>

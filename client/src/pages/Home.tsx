@@ -54,7 +54,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-50 pt-20">
         <div 
-          className="absolute inset-0 bg-cover bg-center z-0 opacity-[0.37]"
+          className="absolute inset-0 bg-cover bg-center z-0 opacity-[0.32]"
           style={{ backgroundImage: `url(${heroPattern})` }}
         />
         
@@ -94,13 +94,13 @@ export default function Home() {
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
               <Link href="/join">
-                <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">
+                <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] hover:from-[#8f4583] hover:to-[#9e5090] text-white border border-white/30 shadow-xl shadow-[#9f4f93]/20">
                   Join the Movement
                   <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
                 </Button>
               </Link>
               <Link href="/mission">
-                <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">
+                <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-gradient-to-r from-[#9f4f93] to-[#ae5a9f] hover:from-[#8f4583] hover:to-[#9e5090] text-white border border-white/30 shadow-xl shadow-[#9f4f93]/20">
                   Our Mission
                   <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
                 </Button>
