@@ -51,6 +51,7 @@ export default function Admin() {
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState("");
 
+  const [newUserName, setNewUserName] = useState("");
   const [newUserEmail, setNewUserEmail] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
   const [newUserRole, setNewUserRole] = useState<"participant" | "facilitator">("participant");
@@ -60,13 +61,14 @@ export default function Admin() {
   });
 
   const createUserMutation = useMutation({
-    mutationFn: async (data: { email: string; password: string; role: string }) => {
+    mutationFn: async (data: { name: string; email: string; password: string; role: string }) => {
       const res = await apiRequest("POST", "/api/users", data);
       return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/users"] });
       setShowCreateModal(false);
+      setNewUserName("");
       setNewUserEmail("");
       setNewUserPassword("");
       setNewUserRole("participant");
@@ -132,7 +134,8 @@ export default function Admin() {
   });
 
   const filteredUsers = users.filter((user) => {
-    const matchesSearch = user.email.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = user.email.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                          user.name.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesRole = roleFilter === "all" || user.role === roleFilter;
     return matchesSearch && matchesRole;
   });
@@ -221,7 +224,7 @@ export default function Admin() {
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                     <Input
-                      placeholder="Search by email..."
+                      placeholder="Search by name or email..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="pl-10 h-10 bg-white border-slate-200 rounded-lg"
@@ -265,11 +268,12 @@ export default function Admin() {
                           <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
                             user.role === "facilitator" ? "bg-[#457B9D]" : "bg-[#E6A697]"
                           }`}>
-                            {user.email.charAt(0).toUpperCase()}
+                            {user.name.charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <p className="font-medium text-slate-900">{user.email}</p>
-                            <p className="text-xs text-slate-500 capitalize">{user.role}</p>
+                            <p className="font-medium text-slate-900">{user.name}</p>
+                            <p className="text-xs text-slate-500">{user.email}</p>
+                            <p className="text-xs text-slate-400 capitalize">{user.role}</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-2 ml-auto sm:ml-0">
@@ -319,6 +323,17 @@ export default function Admin() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
+              <Label htmlFor="new-name">Full Name</Label>
+              <Input
+                id="new-name"
+                type="text"
+                placeholder="Jane Smith"
+                value={newUserName}
+                onChange={(e) => setNewUserName(e.target.value)}
+                data-testid="input-new-name"
+              />
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="new-email">Email</Label>
               <Input
                 id="new-email"
@@ -359,11 +374,12 @@ export default function Admin() {
             </Button>
             <Button
               onClick={() => createUserMutation.mutate({
+                name: newUserName,
                 email: newUserEmail,
                 password: newUserPassword,
                 role: newUserRole,
               })}
-              disabled={createUserMutation.isPending || !newUserEmail || !newUserPassword}
+              disabled={createUserMutation.isPending || !newUserName || !newUserEmail || !newUserPassword}
               className="bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white border border-white"
               data-testid="button-confirm-create"
             >
@@ -383,7 +399,7 @@ export default function Admin() {
           <DialogHeader>
             <DialogTitle>Reset Password</DialogTitle>
             <DialogDescription>
-              Set a new password for {selectedUser?.email}
+              Set a new password for {selectedUser?.name}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
@@ -438,7 +454,7 @@ export default function Admin() {
               Delete Account
             </DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete the account for {selectedUser?.email}? This action cannot be undone.
+              Are you sure you want to delete the account for {selectedUser?.name} ({selectedUser?.email})? This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-0">
