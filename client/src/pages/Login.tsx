@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useCreateUser } from "@/hooks/use-users";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Lock, User, Loader2, Users } from "lucide-react";
+import { ArrowRight, Lock, User, Loader2, Users, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,28 +15,38 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useLocation } from "wouter";
+import { apiRequest } from "@/lib/queryClient";
 import loginBg from "@assets/FLORA-Image_Upscaling-e60ce984_1766284146925.webp";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address" }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
+  password: z.string().min(1, { message: "Please enter your password" }),
 });
 
 const alumniSchema = z.object({
   password: z.string().min(1, { message: "Please enter the access password" }),
 });
 
+const adminSchema = z.object({
+  email: z.string().email({ message: "Please enter a valid email address" }),
+  password: z.string().min(1, { message: "Please enter your password" }),
+});
+
 type LoginData = z.infer<typeof loginSchema>;
 type AlumniData = z.infer<typeof alumniSchema>;
+type AdminData = z.infer<typeof adminSchema>;
 
 const ALUMNI_PASSWORD = "SHBevington2026";
 
 export default function Login() {
-  const createUser = useCreateUser();
   const [, setLocation] = useLocation();
-  const [activeTab, setActiveTab] = useState<"participant" | "facilitator" | "alumni">("participant");
+  const [activeTab, setActiveTab] = useState<"participant" | "facilitator" | "alumni" | "admin">("participant");
   const [alumniError, setAlumniError] = useState<string | null>(null);
   const [alumniLoading, setAlumniLoading] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [adminError, setAdminError] = useState<string | null>(null);
+  const [adminLoading, setAdminLoading] = useState(false);
 
   const form = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
@@ -47,11 +56,26 @@ export default function Login() {
     resolver: zodResolver(alumniSchema),
   });
 
-  const onSubmit = (data: LoginData) => {
-    createUser.mutate({
-      email: data.email,
-      role: activeTab === "facilitator" ? "facilitator" : "participant",
-    });
+  const adminForm = useForm<AdminData>({
+    resolver: zodResolver(adminSchema),
+  });
+
+  const onSubmit = async (data: LoginData) => {
+    setLoginError(null);
+    setLoginLoading(true);
+    
+    try {
+      const res = await apiRequest("POST", "/api/auth/login", data);
+      const response = await res.json();
+      
+      if (response.success) {
+        setLocation("/");
+      }
+    } catch (error: any) {
+      setLoginError(error.message || "Invalid email or password");
+    } finally {
+      setLoginLoading(false);
+    }
   };
 
   const onAlumniSubmit = (data: AlumniData) => {
@@ -66,6 +90,24 @@ export default function Login() {
       }
       setAlumniLoading(false);
     }, 500);
+  };
+
+  const onAdminSubmit = async (data: AdminData) => {
+    setAdminError(null);
+    setAdminLoading(true);
+    
+    try {
+      const res = await apiRequest("POST", "/api/auth/admin-login", data);
+      const response = await res.json();
+      
+      if (response.success) {
+        setLocation("/admin");
+      }
+    } catch (error: any) {
+      setAdminError(error.message || "Invalid admin credentials");
+    } finally {
+      setAdminLoading(false);
+    }
   };
 
   return (
@@ -94,10 +136,10 @@ export default function Login() {
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           {/* Tab Switcher */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-8 bg-white/80 backdrop-blur-sm p-1.5 sm:p-2 rounded-xl shadow-lg border border-white/50">
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2 mb-8 bg-white/80 backdrop-blur-sm p-1.5 sm:p-2 rounded-xl shadow-lg border border-white/50">
             <button
               onClick={() => setActiveTab("participant")}
-              className={`py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all ${
+              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
                 activeTab === "participant"
                   ? "bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white shadow-md border border-white"
                   : "text-slate-600 hover:bg-slate-100"
@@ -108,7 +150,7 @@ export default function Login() {
             </button>
             <button
               onClick={() => setActiveTab("facilitator")}
-              className={`py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all ${
+              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
                 activeTab === "facilitator"
                   ? "bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white shadow-md border border-white"
                   : "text-slate-600 hover:bg-slate-100"
@@ -119,7 +161,7 @@ export default function Login() {
             </button>
             <button
               onClick={() => setActiveTab("alumni")}
-              className={`py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all ${
+              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
                 activeTab === "alumni"
                   ? "bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white shadow-md border border-white"
                   : "text-slate-600 hover:bg-slate-100"
@@ -127,6 +169,17 @@ export default function Login() {
               data-testid="tab-alumni-login"
             >
               Alumni
+            </button>
+            <button
+              onClick={() => setActiveTab("admin")}
+              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
+                activeTab === "admin"
+                  ? "bg-gradient-to-r from-[#457B9D] to-[#5a8fad] text-white shadow-md border border-white"
+                  : "text-slate-600 hover:bg-slate-100"
+              }`}
+              data-testid="tab-admin-login"
+            >
+              Admin
             </button>
           </div>
 
@@ -138,7 +191,87 @@ export default function Login() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
             >
-              {activeTab === "alumni" ? (
+              {activeTab === "admin" ? (
+                <Card className="border-0 shadow-2xl shadow-primary/10 bg-white/95 backdrop-blur-xl rounded-2xl overflow-hidden">
+                  <div className="h-1.5 w-full bg-gradient-to-r from-[#457B9D] to-[#5a8fad]"></div>
+                  <CardHeader className="space-y-1 pt-8">
+                    <div className="flex justify-center mb-2">
+                      <div className="p-3 bg-gradient-to-br from-[#457B9D] to-[#5a8fad] rounded-full">
+                        <Shield className="h-6 w-6 text-white" />
+                      </div>
+                    </div>
+                    <CardTitle className="text-2xl font-bold text-center">
+                      Admin Login
+                    </CardTitle>
+                    <CardDescription className="text-center">
+                      Enter your admin credentials to access the dashboard
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="pb-8">
+                    <form onSubmit={adminForm.handleSubmit(onAdminSubmit)} className="space-y-5">
+                      <div className="space-y-2">
+                        <Label htmlFor="admin-email" className="text-slate-700 font-medium">Email</Label>
+                        <div className="relative">
+                          <div className="absolute left-3 top-3 p-1 bg-slate-100 rounded">
+                            <User className="h-4 w-4 text-slate-500" />
+                          </div>
+                          <Input 
+                            id="admin-email" 
+                            type="email"
+                            placeholder="admin@example.com" 
+                            className="pl-12 h-12 bg-slate-50/80 border-slate-200 focus:border-[#457B9D] focus:ring-[#457B9D]/20 rounded-xl"
+                            data-testid="input-admin-email"
+                            {...adminForm.register("email")}
+                          />
+                        </div>
+                        {adminForm.formState.errors.email && (
+                          <span className="text-xs text-red-500">{adminForm.formState.errors.email.message}</span>
+                        )}
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="admin-password" className="text-slate-700 font-medium">Password</Label>
+                        <div className="relative">
+                          <div className="absolute left-3 top-3 p-1 bg-slate-100 rounded">
+                            <Lock className="h-4 w-4 text-slate-500" />
+                          </div>
+                          <Input 
+                            id="admin-password" 
+                            type="password" 
+                            placeholder="Enter admin password" 
+                            className="pl-12 h-12 bg-slate-50/80 border-slate-200 focus:border-[#457B9D] focus:ring-[#457B9D]/20 rounded-xl"
+                            data-testid="input-admin-password"
+                            {...adminForm.register("password")}
+                          />
+                        </div>
+                        {adminForm.formState.errors.password && (
+                          <span className="text-xs text-red-500">{adminForm.formState.errors.password.message}</span>
+                        )}
+                        {adminError && (
+                          <span className="text-xs text-red-500">{adminError}</span>
+                        )}
+                      </div>
+
+                      <Button 
+                        type="submit" 
+                        className="w-full h-12 rounded-xl bg-gradient-to-r from-[#457B9D] to-[#5a8fad] hover:from-[#3a6a89] hover:to-[#4d7f9d] text-lg shadow-xl shadow-[#457B9D]/25 transition-all mt-2 font-semibold border border-white"
+                        disabled={adminLoading}
+                        data-testid="button-admin-login"
+                      >
+                        {adminLoading ? (
+                          <>
+                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                            Verifying...
+                          </>
+                        ) : (
+                          <>
+                            Access Dashboard <ArrowRight className="ml-2 h-5 w-5" />
+                          </>
+                        )}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+              ) : activeTab === "alumni" ? (
                 <Card className="border-0 shadow-2xl shadow-primary/10 bg-white/95 backdrop-blur-xl rounded-2xl overflow-hidden">
                   <div className="h-1.5 w-full bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8]"></div>
                   <CardHeader className="space-y-1 pt-8">
@@ -229,6 +362,9 @@ export default function Login() {
                         {form.formState.errors.email && (
                           <span className="text-xs text-red-500">{form.formState.errors.email.message}</span>
                         )}
+                        {loginError && (
+                          <span className="text-xs text-red-500">{loginError}</span>
+                        )}
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="password" className="text-slate-700 font-medium">Password</Label>
@@ -261,10 +397,10 @@ export default function Login() {
                       <Button 
                         type="submit" 
                         className="w-full h-12 rounded-xl bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-lg shadow-xl shadow-[#d98bb8]/25 transition-all mt-2 font-semibold border border-white"
-                        disabled={createUser.isPending}
+                        disabled={loginLoading}
                         data-testid="button-sign-in"
                       >
-                        {createUser.isPending ? (
+                        {loginLoading ? (
                           <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                             Processing...

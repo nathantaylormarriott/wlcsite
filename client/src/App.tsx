@@ -14,6 +14,7 @@ import Mission from "@/pages/Mission";
 import Login from "@/pages/Login";
 import Join from "@/pages/Join";
 import Alumni from "@/pages/Alumni";
+import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -51,6 +52,7 @@ function Router() {
         <Route path="/join" component={() => <PageWrapper><Join /></PageWrapper>} />
         <Route path="/login" component={() => <PageWrapper><Login /></PageWrapper>} />
         <Route path="/alumni" component={() => <PageWrapper><Alumni /></PageWrapper>} />
+        <Route path="/admin" component={() => <PageWrapper><Admin /></PageWrapper>} />
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>
