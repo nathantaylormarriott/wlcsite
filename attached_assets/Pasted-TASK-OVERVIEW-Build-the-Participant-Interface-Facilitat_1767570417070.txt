@@ -1,0 +1,116 @@
+TASK OVERVIEW
+
+Build the Participant Interface, Facilitator Interface, and related Admin access views for a 25-week programme. These interfaces must integrate with the existing authentication and admin-created user accounts.
+
+⸻
+
+PARTICIPANT INTERFACE
+
+Authentication
+	•	Participants log in using credentials created by the admin via the admin panel.
+	•	On login, users are taken to their personal participant dashboard.
+
+⸻
+
+Participant Dashboard Layout
+	1.	Welcome section
+	•	Display a general welcome statement at the top.
+	2.	Profile header
+	•	Show participant’s full name
+	•	Allow the user to upload a profile photo
+	•	Profile photo should appear next to the name
+	3.	Progress bar
+	•	Display course completion from 0–100%
+	•	Progress is calculated based on completed modules
+	•	The programme runs for 25 weeks (25 modules)
+
+⸻
+
+Module Access Rules
+	•	Week 1 is always unlocked
+	•	Weeks 2–25 are locked until the previous week is completed and submitted
+	•	Locked modules should be visibly disabled but still listed
+
+⸻
+
+Modules List (Weeks 1–25)
+	•	Display a vertical list of 25 module tiles
+	•	Each tile should include:
+	•	Header: “Week X”
+	•	Summary tagline: pulled from the participator DOCXs (text located under “Week X Participant Workbook”)
+	•	Clicking a tile opens the full module page
+
+⸻
+
+MODULE DETAIL PAGE (Participant)
+
+Each module page must include:
+	1.	Week Number
+	2.	Module Title
+	•	This title is the same summary tagline used on the dashboard tile
+	3.	Intention of the Week
+	•	Example (Week 2):
+Storytelling for Impact & Using Your Story to Strengthen Your Advocacy Project
+Include the explanatory paragraph describing the purpose of the week.
+	4.	What I Learned This Week
+	•	Display as a readable section with bullet points and summary text
+	•	Example content provided in the uploaded documents
+	5.	My Leadership Growth
+	•	Convert questions into appropriate digital inputs:
+	•	Some questions are multiple-choice (select all that apply)
+	•	Some questions are free-text
+	6.	My Advocacy Project
+	•	Convert questions into appropriate digital inputs (mix of selection and text fields)
+	7.	Your Journal Entry
+	•	Show a prompt
+	•	Provide a free-text journaling area
+	8.	Submit Button
+	•	Submits all module responses
+	•	Submission is sent to:
+	•	Facilitator interface
+	•	Admin interface
+	•	Submission unlocks the next week’s module
+
+⸻
+
+Content Source
+	•	The full written content for each module comes from DOCX/PDF attachments
+	•	Only 19 participator modules are uploaded initially; the remaining 6 will be provided in a follow-up prompt
+	•	Use the exact wording from the documents when rendering module content
+
+⸻
+
+FACILITATOR INTERFACE
+
+Authentication
+	•	Facilitators log in using credentials created by the admin
+
+⸻
+
+Facilitator Dashboard
+	1.	Welcome section
+	•	Display a general welcome statement (copy to be finalized later)
+	2.	Profile header
+	•	Facilitator name
+	•	Profile photo upload
+	3.	Progress bar
+	•	Shows facilitator’s programme progress (0–100%)
+	4.	Participant Management
+	•	Display a scalable system to view participant profiles
+	•	Expect approximately 40 participants
+	•	Facilitators should be able to:
+	•	Select a participant
+	•	View their weekly submissions
+	•	Navigate week by week  5.	Facilitator Modules Facilitators also have Modules List (Weeks 1–25)
+	•	Display a vertical list of 25 module tiles
+	•	Each tile should include:
+	•	Header: “Week X”
+	•	Summary tagline: pulled from specific facilitator DOCXs that I will upload later. 
+⸻
+
+ADMIN PANEL REQUIREMENTS (EXTENSION)
+	•	Under User Accounts, admins should be able to:
+	•	Click into a participant profile
+	•	View an overview of the participant
+	•	Access and review each week’s submissions
+	•	Admin and facilitator views should be consistent in structure and design 

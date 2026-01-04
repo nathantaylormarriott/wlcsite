@@ -2,6 +2,8 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api, adminLoginSchema, userLoginSchema, resetPasswordSchema } from "@shared/routes";
+import { insertModuleSubmissionSchema } from "@shared/schema";
+import { moduleContent, getModuleContent } from "@shared/moduleContent";
 import { z } from "zod";
 
 const ADMIN_CREDENTIALS = [
@@ -29,9 +31,11 @@ export async function registerRoutes(
           success: true, 
           user: { 
             id: 0, 
+            name: "Administrator",
             email: adminMatch.email, 
             password: "", 
             role: "admin" as const,
+            profilePhoto: null,
             createdAt: new Date() 
           } 
         });
@@ -125,6 +129,135 @@ export async function registerRoutes(
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });
       }
+      throw err;
+    }
+  });
+
+  app.patch("/api/users/:id/profile-photo", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid user ID" });
+      }
+      const { profilePhoto } = req.body;
+      const user = await storage.updateUserProfilePhoto(id, profilePhoto);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ ...user, password: "" });
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/users/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid user ID" });
+      }
+      const user = await storage.getUser(id);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ ...user, password: "" });
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/participants", async (req, res) => {
+    try {
+      const participants = await storage.getParticipants();
+      res.json(participants.map(u => ({ ...u, password: "" })));
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/modules", async (req, res) => {
+    try {
+      res.json(moduleContent);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/modules/:weekNumber", async (req, res) => {
+    try {
+      const weekNumber = parseInt(req.params.weekNumber, 10);
+      if (isNaN(weekNumber) || weekNumber < 1 || weekNumber > 25) {
+        return res.status(400).json({ message: "Invalid week number" });
+      }
+      const content = getModuleContent(weekNumber);
+      if (!content) {
+        return res.status(404).json({ message: "Module not found" });
+      }
+      res.json(content);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/users/:userId/submissions", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId, 10);
+      if (isNaN(userId)) {
+        return res.status(400).json({ message: "Invalid user ID" });
+      }
+      const submissions = await storage.getModuleSubmissions(userId);
+      res.json(submissions);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/users/:userId/submissions/:weekNumber", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId, 10);
+      const weekNumber = parseInt(req.params.weekNumber, 10);
+      if (isNaN(userId) || isNaN(weekNumber)) {
+        return res.status(400).json({ message: "Invalid parameters" });
+      }
+      const submission = await storage.getModuleSubmission(userId, weekNumber);
+      if (!submission) {
+        return res.status(404).json({ message: "Submission not found" });
+      }
+      res.json(submission);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.post("/api/submissions", async (req, res) => {
+    try {
+      const input = insertModuleSubmissionSchema.parse(req.body);
+      const existing = await storage.getModuleSubmission(input.userId, input.weekNumber);
+      if (existing) {
+        return res.status(400).json({ message: "Submission for this week already exists" });
+      }
+      const submission = await storage.createModuleSubmission(input);
+      res.status(201).json(submission);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
+  app.get("/api/submissions/week/:weekNumber", async (req, res) => {
+    try {
+      const weekNumber = parseInt(req.params.weekNumber, 10);
+      if (isNaN(weekNumber)) {
+        return res.status(400).json({ message: "Invalid week number" });
+      }
+      const submissions = await storage.getAllSubmissionsForWeek(weekNumber);
+      res.json(submissions.map(s => ({
+        ...s,
+        user: { ...s.user, password: "" }
+      })));
+    } catch (err) {
       throw err;
     }
   });
