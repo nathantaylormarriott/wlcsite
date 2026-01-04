@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { insertUserSchema } from "@shared/routes";
 import { useCreateUser } from "@/hooks/use-users";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Lock, User, Loader2, Users } from "lucide-react";
