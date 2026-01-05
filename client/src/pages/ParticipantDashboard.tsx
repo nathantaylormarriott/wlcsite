@@ -114,22 +114,22 @@ export default function ParticipantDashboard() {
         animate="visible"
       >
         <motion.section variants={itemVariants} className="mb-8">
-          <Card className="border-0 shadow-xl bg-gradient-to-br from-[#457B9D] to-[#3d6d8c] text-white rounded-2xl overflow-hidden">
+          <Card className="border-0 shadow-xl bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 rounded-2xl overflow-hidden">
             <CardContent className="p-6 sm:p-8">
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2">
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-slate-800">
                 Welcome back, {user.name.split(' ')[0]}!
               </h1>
-              <p className="text-white/80 mb-6">
+              <p className="text-slate-600 mb-6">
                 Continue your leadership journey with Women Leading Change. You're making great progress!
               </p>
               
-              <div className="bg-white/10 rounded-xl p-4">
+              <div className="bg-white/50 backdrop-blur-sm rounded-xl p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium">Programme Progress</span>
-                  <span className="text-sm font-bold">{Math.round(progressPercentage)}%</span>
+                  <span className="text-sm font-medium text-slate-700">Programme Progress</span>
+                  <span className="text-sm font-bold text-[#457B9D]">{Math.round(progressPercentage)}%</span>
                 </div>
-                <Progress value={progressPercentage} className="h-3 bg-white/20" />
-                <p className="text-xs text-white/70 mt-2">
+                <Progress value={progressPercentage} className="h-3" />
+                <p className="text-xs text-slate-500 mt-2">
                   {completedWeeks.length} of 25 weeks completed
                 </p>
               </div>

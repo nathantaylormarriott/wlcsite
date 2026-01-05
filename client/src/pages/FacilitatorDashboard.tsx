@@ -118,20 +118,20 @@ export default function FacilitatorDashboard() {
         animate="visible"
       >
         <motion.section variants={itemVariants} className="mb-8">
-          <Card className="border-0 shadow-xl bg-gradient-to-br from-[#457B9D] to-[#3d6d8c] text-white rounded-2xl overflow-hidden">
+          <Card className="border-0 shadow-xl bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 rounded-2xl overflow-hidden">
             <CardContent className="p-6 sm:p-8">
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2">
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-slate-800">
                 Welcome back, {user.name.split(' ')[0]}!
               </h1>
-              <p className="text-white/80 mb-4">
+              <p className="text-slate-600 mb-4">
                 As a facilitator, you can view participant progress and their weekly submissions.
               </p>
               <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 text-[#457B9D]">
                   <Users className="h-5 w-5" />
                   <span className="font-semibold">{participants.length} Participants</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 text-[#457B9D]">
                   <BookOpen className="h-5 w-5" />
                   <span className="font-semibold">25 Weeks</span>
                 </div>

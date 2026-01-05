@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
 import { 
   Users, UserPlus, Trash2, KeyRound, Loader2, 
-  Search, ChevronDown, X, Check, AlertCircle
+  Search, X, Check, AlertCircle, Eye, ChevronRight, ArrowLeft, BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
   SelectContent,
@@ -26,7 +30,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import type { User } from "@shared/schema";
+import type { User, ModuleSubmission, ModuleContent } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -49,6 +53,7 @@ export default function Admin() {
   const [showResetModal, setShowResetModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [viewingParticipant, setViewingParticipant] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState("");
 
   const [newUserName, setNewUserName] = useState("");
@@ -58,6 +63,15 @@ export default function Admin() {
 
   const { data: users = [], isLoading } = useQuery<User[]>({
     queryKey: ["/api/users"],
+  });
+
+  const { data: modules = [] } = useQuery<ModuleContent[]>({
+    queryKey: ["/api/modules"],
+  });
+
+  const { data: participantSubmissions = [] } = useQuery<ModuleSubmission[]>({
+    queryKey: ["/api/users", viewingParticipant?.id, "submissions"],
+    enabled: !!viewingParticipant?.id,
   });
 
   const createUserMutation = useMutation({
@@ -142,6 +156,115 @@ export default function Admin() {
 
   const participantCount = users.filter((u) => u.role === "participant").length;
   const facilitatorCount = users.filter((u) => u.role === "facilitator").length;
+
+  if (viewingParticipant) {
+    return (
+      <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
+        <motion.section
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+          className="py-8 sm:py-12"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div variants={itemVariants} className="mb-6">
+              <Button
+                variant="ghost"
+                onClick={() => setViewingParticipant(null)}
+                className="mb-4"
+                data-testid="button-back-to-admin"
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to User Accounts
+              </Button>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="mb-8">
+              <Card className="border-0 shadow-xl rounded-2xl overflow-hidden bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30">
+                <CardContent className="p-6 sm:p-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <Avatar className="h-16 w-16 border-3 border-white shadow-lg">
+                      <AvatarImage src={viewingParticipant.profilePhoto || undefined} />
+                      <AvatarFallback className="bg-gradient-to-br from-[#d98bb8] to-[#e7a3b8] text-white text-xl font-bold">
+                        {viewingParticipant.name.charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <h2 className="text-2xl font-bold text-slate-800">{viewingParticipant.name}</h2>
+                      <p className="text-slate-600">{viewingParticipant.email}</p>
+                      <p className="text-sm text-slate-500 capitalize mt-1">{viewingParticipant.role}</p>
+                    </div>
+                  </div>
+                  <div className="bg-white/50 backdrop-blur-sm rounded-xl p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-medium text-slate-700">Programme Progress</span>
+                      <span className="text-sm font-bold text-[#457B9D]">
+                        {participantSubmissions.length} / 25 weeks
+                      </span>
+                    </div>
+                    <Progress 
+                      value={(participantSubmissions.length / 25) * 100} 
+                      className="h-3" 
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={itemVariants}>
+              <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                <CardHeader className="border-b border-slate-100 bg-slate-50/50">
+                  <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 text-[#457B9D]" />
+                    Weekly Submissions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 max-h-[500px] overflow-y-auto">
+                  <div className="divide-y divide-slate-100">
+                    {modules.slice(0, 25).map((module) => {
+                      const submission = participantSubmissions.find(s => s.weekNumber === module.weekNumber);
+                      return (
+                        <div
+                          key={module.weekNumber}
+                          className={`p-4 flex items-center justify-between ${
+                            submission ? "bg-green-50/50" : ""
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold ${
+                              submission 
+                                ? "bg-green-100 text-green-600" 
+                                : "bg-slate-100 text-slate-400"
+                            }`}>
+                              {module.weekNumber}
+                            </div>
+                            <div>
+                              <p className="font-medium text-slate-900">Week {module.weekNumber}</p>
+                              <p className="text-xs text-slate-500">{module.tagline}</p>
+                            </div>
+                          </div>
+                          {submission ? (
+                            <Link href={`/admin/submission/${viewingParticipant.id}/${module.weekNumber}`}>
+                              <Button size="sm" variant="outline" className="text-[#457B9D]" data-testid={`button-view-submission-${module.weekNumber}`}>
+                                <Eye className="h-4 w-4 mr-1" />
+                                View
+                              </Button>
+                            </Link>
+                          ) : (
+                            <span className="text-xs text-slate-400">Not submitted</span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </motion.section>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
@@ -277,6 +400,18 @@ export default function Admin() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2 ml-auto sm:ml-0">
+                          {user.role === "participant" && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setViewingParticipant(user)}
+                              className="text-[#457B9D] border-[#457B9D]/30 hover:bg-[#457B9D]/5"
+                              data-testid={`button-view-profile-${user.id}`}
+                            >
+                              <Eye className="h-4 w-4 mr-1" />
+                              View
+                            </Button>
+                          )}
                           <Button
                             size="sm"
                             variant="outline"

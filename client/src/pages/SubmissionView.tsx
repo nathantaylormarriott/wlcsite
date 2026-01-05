@@ -169,10 +169,10 @@ export default function SubmissionView() {
         </motion.section>
 
         <motion.section variants={itemVariants} className="mb-8">
-          <Card className="border-0 shadow-xl bg-gradient-to-br from-[#457B9D] to-[#3d6d8c] text-white rounded-2xl overflow-hidden">
+          <Card className="border-0 shadow-xl bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 rounded-2xl overflow-hidden">
             <CardContent className="p-6 sm:p-8">
-              <h1 className="text-2xl sm:text-3xl font-bold mb-4">{module.title}</h1>
-              <p className="text-white/90 leading-relaxed">{module.intention}</p>
+              <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-slate-800">{module.title}</h1>
+              <p className="text-slate-700 leading-relaxed">{module.intention}</p>
             </CardContent>
           </Card>
         </motion.section>
