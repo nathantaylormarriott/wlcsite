@@ -69,7 +69,14 @@ export default function Login() {
       const response = await res.json();
       
       if (response.success) {
-        setLocation("/");
+        localStorage.setItem("user", JSON.stringify(response.user));
+        if (response.user.role === "participant") {
+          setLocation("/participant");
+        } else if (response.user.role === "facilitator") {
+          setLocation("/facilitator");
+        } else {
+          setLocation("/");
+        }
       }
     } catch (error: any) {
       setLoginError(error.message || "Invalid email or password");
@@ -101,6 +108,7 @@ export default function Login() {
       const response = await res.json();
       
       if (response.success) {
+        localStorage.setItem("user", JSON.stringify(response.user));
         setLocation("/admin");
       }
     } catch (error: any) {

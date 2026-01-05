@@ -15,6 +15,10 @@ import Login from "@/pages/Login";
 import Join from "@/pages/Join";
 import Alumni from "@/pages/Alumni";
 import Admin from "@/pages/Admin";
+import ParticipantDashboard from "@/pages/ParticipantDashboard";
+import ParticipantModule from "@/pages/ParticipantModule";
+import FacilitatorDashboard from "@/pages/FacilitatorDashboard";
+import SubmissionView from "@/pages/SubmissionView";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -53,6 +57,11 @@ function Router() {
         <Route path="/login" component={() => <PageWrapper><Login /></PageWrapper>} />
         <Route path="/alumni" component={() => <PageWrapper><Alumni /></PageWrapper>} />
         <Route path="/admin" component={() => <PageWrapper><Admin /></PageWrapper>} />
+        <Route path="/participant" component={ParticipantDashboard} />
+        <Route path="/participant/module/:weekNumber" component={ParticipantModule} />
+        <Route path="/facilitator" component={FacilitatorDashboard} />
+        <Route path="/facilitator/submission/:userId/:weekNumber" component={SubmissionView} />
+        <Route path="/admin/submission/:userId/:weekNumber" component={SubmissionView} />
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>
