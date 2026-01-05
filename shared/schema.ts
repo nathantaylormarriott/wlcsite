@@ -59,3 +59,49 @@ export interface QuestionItem {
   min?: number;
   max?: number;
 }
+
+export const facilitatorModuleCompletions = pgTable("facilitator_module_completions", {
+  id: serial("id").primaryKey(),
+  facilitatorId: integer("facilitator_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  weekNumber: integer("week_number").notNull(),
+  completedAt: timestamp("completed_at").defaultNow(),
+});
+
+export const insertFacilitatorModuleCompletionSchema = createInsertSchema(facilitatorModuleCompletions).omit({
+  id: true,
+  completedAt: true,
+});
+
+export type FacilitatorModuleCompletion = typeof facilitatorModuleCompletions.$inferSelect;
+export type InsertFacilitatorModuleCompletion = z.infer<typeof insertFacilitatorModuleCompletionSchema>;
+
+export interface FacilitatorModuleContent {
+  weekNumber: number;
+  title: string;
+  duration: string;
+  month: string;
+  learningOutcomes: string[];
+  materialsNeeded: string[];
+  roomSetup: string[];
+  aboutSession: {
+    description: string;
+    whatWeWant: string[];
+    sessionFlow: string[];
+    facilitationStyle: string[];
+  };
+  sessionBreakdown: SessionSection[];
+}
+
+export interface SessionSection {
+  title: string;
+  facilitatorScript?: string;
+  content: string[];
+  activities?: ActivityItem[];
+  discussionQuestions?: string[];
+  journalPrompt?: string;
+}
+
+export interface ActivityItem {
+  name: string;
+  instructions: string[];
+}
