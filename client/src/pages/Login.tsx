@@ -147,7 +147,7 @@ export default function Login() {
           <div className="grid grid-cols-4 gap-1.5 sm:gap-2 mb-8 bg-white/80 backdrop-blur-sm p-1.5 sm:p-2 rounded-xl shadow-lg border border-white/50">
             <button
               onClick={() => setActiveTab("participant")}
-              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
+              className={`py-2 sm:py-3 px-1 sm:px-2 rounded-lg font-semibold text-[10px] sm:text-sm transition-all text-center ${
                 activeTab === "participant"
                   ? "bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white shadow-md border border-white"
                   : "text-slate-600 hover:bg-slate-100"
@@ -158,7 +158,7 @@ export default function Login() {
             </button>
             <button
               onClick={() => setActiveTab("facilitator")}
-              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
+              className={`py-2 sm:py-3 px-1 sm:px-2 rounded-lg font-semibold text-[10px] sm:text-sm transition-all text-center ${
                 activeTab === "facilitator"
                   ? "bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white shadow-md border border-white"
                   : "text-slate-600 hover:bg-slate-100"
@@ -169,7 +169,7 @@ export default function Login() {
             </button>
             <button
               onClick={() => setActiveTab("alumni")}
-              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
+              className={`py-2 sm:py-3 px-1 sm:px-2 rounded-lg font-semibold text-[10px] sm:text-sm transition-all text-center ${
                 activeTab === "alumni"
                   ? "bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white shadow-md border border-white"
                   : "text-slate-600 hover:bg-slate-100"
@@ -180,7 +180,7 @@ export default function Login() {
             </button>
             <button
               onClick={() => setActiveTab("admin")}
-              className={`py-2 sm:py-3 px-1.5 sm:px-3 rounded-lg font-semibold text-[10px] sm:text-sm transition-all ${
+              className={`py-2 sm:py-3 px-1 sm:px-2 rounded-lg font-semibold text-[10px] sm:text-sm transition-all text-center ${
                 activeTab === "admin"
                   ? "bg-gradient-to-r from-[#457B9D] to-[#5a8fad] text-white shadow-md border border-white"
                   : "text-slate-600 hover:bg-slate-100"

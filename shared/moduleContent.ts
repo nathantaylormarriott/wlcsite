@@ -649,187 +649,233 @@ export const moduleContent: ModuleContent[] = [
   },
   {
     weekNumber: 20,
-    title: "Grassroots Leadership, Advocacy Skills & Guest Speaker Session",
-    tagline: "Grassroots Leadership in Action",
-    intention: "This week gives you a real-life example of community leadership in action. You heard from a grassroots leader, learned practical advocacy tools, and deepened your understanding of how change happens at the community level. This session was designed to feel inspiring, practical, and empowering.",
+    title: "Grassroots Leadership & Advocacy Skills",
+    tagline: "Learning From Real Leaders & Strengthening Your Own Campaign",
+    intention: "This week is all about real-life inspiration and practical advocacy skills. You learn from a guest grassroots leader AND build the communication skills you need for your own advocacy project. This is a transformational week where your project becomes clearer, stronger, and more confident.",
     whatILearned: [
-      "Learned from the lived experience of a grassroots leader",
-      "How community campaigns grow from idea to action",
-      "Key advocacy communication skills",
-      "How to influence decision-makers",
-      "Story-based advocacy techniques",
-      "How to make a clear and confident 'ask'",
-      "Elevator pitch development"
+      "The journey of a real grassroots leader",
+      "How community projects begin in small ways",
+      "Barriers leaders face and how they overcome them",
+      "The importance of resilience and purpose",
+      "How stories influence change",
+      "How to create an advocacy pitch",
+      "How to speak clearly about your project",
+      "How leadership grows through experience",
+      "Leadership isn't perfection — it's persistence, courage, and community support"
     ],
     leadershipGrowthQuestions: [
-      { id: "inspired_today", question: "What inspired you today from the guest speaker's story?", type: "textarea" },
-      { id: "biggest_challenge", question: "What was the biggest challenge the speaker faced, and how did they overcome it?", type: "textarea" },
-      { id: "skills_strengthen", question: "What skills do you want to strengthen next?", type: "checkbox", options: ["Story-based advocacy", "Making a clear ask", "Influence mapping", "Elevator pitch", "Public speaking", "Building partnerships", "Confidence"] },
-      { id: "action_this_week", question: "What is one action you will take this week based on what you learned?", type: "textarea" }
+      { id: "inspired_most", question: "What inspired me most from today's guest speaker?", type: "textarea" },
+      { id: "challenge_related", question: "What challenge from their journey did I relate to?", type: "textarea" },
+      { id: "strengths_shared", question: "What strengths did they show that I also have (or want to grow)?", type: "textarea" },
+      { id: "practical_tips", question: "What practical tips did I learn from the speaker?", type: "textarea" },
+      { id: "advocacy_skill_practise", question: "Which advocacy skill do I want to practise more?", type: "checkbox", options: ["Storytelling", "Confidence", "Clear asks", "Outreach", "Networking", "Speaking to decision-makers", "Planning", "Research"] }
     ],
     advocacyProjectQuestions: [
-      { id: "elevator_pitch_issue", question: "Elevator Pitch - The issue is:", type: "textarea" },
-      { id: "elevator_pitch_affects", question: "Elevator Pitch - It affects:", type: "textarea" },
-      { id: "elevator_pitch_change", question: "Elevator Pitch - The change we want is:", type: "textarea" },
-      { id: "elevator_pitch_ask", question: "Elevator Pitch - We're asking you to:", type: "textarea" },
-      { id: "pitch_feedback", question: "What feedback did you receive from practising your pitch?", type: "textarea" },
-      { id: "decision_maker", question: "Who is a decision-maker you could approach with your pitch?", type: "textarea" }
+      { id: "pitch_issue", question: "Advocacy Pitch - The Issue: What problem are you addressing?", type: "textarea" },
+      { id: "pitch_who_affected", question: "Advocacy Pitch - Who It Affects: Who is impacted?", type: "textarea" },
+      { id: "pitch_why_matters", question: "Advocacy Pitch - Why It Matters: Why is this important to you and your community?", type: "textarea" },
+      { id: "pitch_change_wanted", question: "Advocacy Pitch - The Change You Want: What specific change are you hoping to see?", type: "textarea" },
+      { id: "full_pitch", question: "Now combine all four into a 30-second advocacy pitch:", type: "textarea" },
+      { id: "pitch_felt", question: "How did it feel to practise your pitch out loud?", type: "textarea" },
+      { id: "pitch_feedback", question: "What feedback did you receive (if you shared it)?", type: "textarea" },
+      { id: "pitch_strengthen", question: "What part of your pitch do you want to strengthen?", type: "textarea" },
+      { id: "pitch_next_action", question: "What action will you take NEXT with your pitch?", type: "checkbox", options: ["Send it to someone", "Practise it again", "Use it in a conversation", "Share it in the group", "Use it to contact a partner", "Keep refining it"] },
+      { id: "confidence_check", question: "Confidence Check-In for My Project:", type: "scale", min: 0, max: 10 },
+      { id: "confidence_why", question: "Why this confidence level?", type: "textarea" }
     ],
-    journalPrompt: "What did I learn from today's grassroots leader that I will carry into my own advocacy work?"
+    journalPrompt: "What did this week's leader teach me about resilience, courage, and speaking up for what I believe in?"
   },
   {
     weekNumber: 21,
-    title: "Independent Project Week (Work From Home)",
-    tagline: "Refine Your Advocacy Project",
-    intention: "This week is intentionally flexible. It gives you protected time to refine your advocacy project, complete worksheets, prepare presentations, and strengthen your campaign plans. This week should feel empowering, achievable, and supportive.",
+    title: "Independent Project Week",
+    tagline: "Strengthening, Refining & Completing Your Advocacy Project Foundation",
+    intention: "This week is self-directed, meaning there is no formal in-person session. Instead, you are given protected time to work on your advocacy project and prepare for your Week 22 presentation. This week is essential for deepening your project, organising your ideas, filling any gaps, polishing your pitch, and getting support from your facilitator if needed.",
     whatILearned: [
-      "How to refine and finalise your advocacy project idea",
-      "Completing SMART goals, stakeholder map, and campaign draft",
-      "Identifying next steps for Week 22 presentations",
-      "Building confidence in your project direction",
-      "Seeking support through optional mentoring"
+      "Reviewing your project so far",
+      "Strengthening your SMART goal",
+      "Improving your pitch",
+      "Finishing your stakeholder map",
+      "Planning your first actions",
+      "Identifying support you need",
+      "Getting ready to present your idea next week",
+      "Leadership grows through consistency, clarity, and confidence"
     ],
     leadershipGrowthQuestions: [
-      { id: "project_strong", question: "What part of your project feels strong already?", type: "textarea" },
-      { id: "project_unclear", question: "What part feels unclear or needs more work?", type: "textarea" },
-      { id: "support_needed", question: "What support do you need to complete your project?", type: "checkbox", options: ["Feedback on SMART goals", "Help with stakeholder mapping", "Practice for presentation", "Clarity on my ask", "Confidence building", "Time management", "None - I feel ready"] },
-      { id: "confidence_check", question: "Rate your confidence about your project this week:", type: "scale", min: 0, max: 10 }
+      { id: "project_strongest", question: "What part of my project feels strongest right now?", type: "textarea" },
+      { id: "project_unclear", question: "What part still feels unclear or unfinished?", type: "textarea" },
+      { id: "facilitator_support", question: "What support do I need from my facilitator this week?", type: "textarea" },
+      { id: "skill_improving", question: "Which leadership skill am I improving the most?", type: "checkbox", options: ["Confidence", "Communication", "Planning", "Research", "Decision-making", "Problem solving", "Empathy", "Networking", "Storytelling"] },
+      { id: "skill_why", question: "Why this skill?", type: "textarea" }
     ],
     advocacyProjectQuestions: [
-      { id: "problem_statement", question: "Task 1 - Write a clear problem statement:", type: "textarea" },
-      { id: "smart_goal_final", question: "Task 2 - Finalise your SMART goal (clear, achievable, time-bound, measurable):", type: "textarea" },
-      { id: "stakeholder_allies", question: "Task 3 - Stakeholder Map - Allies:", type: "textarea" },
-      { id: "stakeholder_decision_makers", question: "Task 3 - Stakeholder Map - Decision-makers:", type: "textarea" },
-      { id: "stakeholder_partners", question: "Task 3 - Stakeholder Map - Partners:", type: "textarea" },
-      { id: "stakeholder_community", question: "Task 3 - Stakeholder Map - Community voices:", type: "textarea" },
-      { id: "action_1", question: "Task 4 - First 3 Actions - Action 1:", type: "textarea" },
-      { id: "action_2", question: "Task 4 - First 3 Actions - Action 2:", type: "textarea" },
-      { id: "action_3", question: "Task 4 - First 3 Actions - Action 3:", type: "textarea" },
-      { id: "presentation_outline", question: "Task 5 - Draft your 5-minute presentation outline:", type: "textarea" }
+      { id: "issue_statement", question: "My Issue Statement: Rewrite your issue in 1-2 clear sentences.", type: "textarea" },
+      { id: "root_cause_summary", question: "My Root Cause Summary: List the TRUE underlying reasons this issue exists.", type: "textarea" },
+      { id: "smart_goal_final", question: "My SMART Goal (Final Draft): Write your updated, clearer version.", type: "textarea" },
+      { id: "stakeholder_decision_makers", question: "Stakeholder Map - Decision-makers:", type: "textarea" },
+      { id: "stakeholder_influencers", question: "Stakeholder Map - Influencers/supporters:", type: "textarea" },
+      { id: "stakeholder_affected", question: "Stakeholder Map - People affected:", type: "textarea" },
+      { id: "stakeholder_partners", question: "Stakeholder Map - Possible partners:", type: "textarea" },
+      { id: "advocacy_pitch_refined", question: "My 30-Second Advocacy Pitch (Updated and refined):", type: "textarea" },
+      { id: "action_1", question: "My First 3 Actions - Action 1:", type: "textarea" },
+      { id: "action_2", question: "My First 3 Actions - Action 2:", type: "textarea" },
+      { id: "action_3", question: "My First 3 Actions - Action 3:", type: "textarea" },
+      { id: "barrier_1", question: "Barriers & Solutions - Barrier 1:", type: "textarea" },
+      { id: "solution_1", question: "Barriers & Solutions - Solution 1:", type: "textarea" },
+      { id: "barrier_2", question: "Barriers & Solutions - Barrier 2:", type: "textarea" },
+      { id: "solution_2", question: "Barriers & Solutions - Solution 2:", type: "textarea" },
+      { id: "support_needs", question: "My Support Needs: Who or what will help me succeed?", type: "textarea" },
+      { id: "readiness_present", question: "How ready do I feel to present next week?", type: "scale", min: 0, max: 10 },
+      { id: "readiness_why", question: "Why this number?", type: "textarea" }
     ],
-    journalPrompt: "What commitment am I making to myself to complete this project with clarity and confidence?"
+    journalPrompt: "What have I learned about myself through building this project from Week 1 to now?"
   },
   {
     weekNumber: 22,
     title: "Advocacy Project Presentations",
-    tagline: "Your Leadership Milestone",
-    intention: "This is one of the most powerful and emotional sessions in the programme. You presented your advocacy project - the result of 5 months of confidence-building, leadership training, and personal growth. This week should feel like a leadership milestone - a celebration of your voice, growth, and courage.",
+    tagline: "Sharing Your Leadership & Your Vision for Change",
+    intention: "This week is one of the most powerful milestones in your leadership journey. You present the advocacy project you've been building since Week 1 — your issue, your story, your root causes, your SMART goal, your stakeholders, and your plan for impact. This is NOT a 'test.' This is a celebration of your leadership, your growth, and your voice.",
     whatILearned: [
-      "How to deliver a confident public speaking presentation",
-      "How to showcase your advocacy project clearly",
-      "How to receive constructive, empowering feedback",
-      "Building pride in your progress",
-      "Strengthening communication and leadership identity"
+      "Public speaking",
+      "Presenting your advocacy project",
+      "Sharing your story with confidence",
+      "Communicating your idea clearly",
+      "Listening to others' projects",
+      "Reflecting on feedback",
+      "Feeling proud of your leadership journey",
+      "Standing in your voice and power",
+      "Your voice matters — and when you speak, people listen"
     ],
     leadershipGrowthQuestions: [
-      { id: "presenting_learned", question: "What did presenting your project teach you about your voice?", type: "textarea" },
-      { id: "presenting_felt", question: "How did it feel to present your project?", type: "textarea" },
-      { id: "feedback_received", question: "What positive feedback did you receive?", type: "textarea" },
-      { id: "learned_from_others", question: "What did you learn from listening to others present?", type: "textarea" },
-      { id: "proudest_moment", question: "What was your proudest moment today?", type: "textarea" }
+      { id: "feel_before", question: "How did I feel BEFORE presenting? (e.g. nervous, excited, unsure, confident, proud)", type: "textarea" },
+      { id: "feel_while", question: "How did I feel WHILE presenting?", type: "textarea" },
+      { id: "feel_after", question: "How did I feel AFTER presenting?", type: "textarea" },
+      { id: "strengths_shown", question: "What strengths did I show when presenting?", type: "checkbox", options: ["Confidence", "Clarity", "Eye contact", "Strong message", "Good pacing", "Passion", "Leadership", "Preparation", "Calmness"] },
+      { id: "feedback_received", question: "What feedback did I receive? Write the positive reflections given to you:", type: "textarea" },
+      { id: "learned_from_others", question: "What did I learn from listening to other women's projects?", type: "textarea" }
     ],
     advocacyProjectQuestions: [
-      { id: "presentation_issue", question: "Your Presentation - The issue you presented:", type: "textarea" },
-      { id: "presentation_affects", question: "Your Presentation - Who it affects:", type: "textarea" },
-      { id: "presentation_matters", question: "Your Presentation - Why it matters:", type: "textarea" },
-      { id: "presentation_goal", question: "Your Presentation - Your SMART goal:", type: "textarea" },
-      { id: "presentation_partners", question: "Your Presentation - Your partners and stakeholders:", type: "textarea" },
-      { id: "presentation_actions", question: "Your Presentation - Your planned actions:", type: "textarea" },
-      { id: "next_steps", question: "What are your next steps after the presentation?", type: "textarea" }
+      { id: "project_strongest", question: "What part of my project felt strongest in my presentation?", type: "textarea" },
+      { id: "project_improve", question: "What part do I want to improve or make clearer?", type: "textarea" },
+      { id: "smart_goal_rewrite", question: "Rewrite your SMART goal if needed (clean + clear):", type: "textarea" },
+      { id: "pitch_rewrite", question: "Rewrite your pitch if needed (smooth + confident):", type: "textarea" },
+      { id: "next_steps", question: "What next step do I want to take after the programme ends?", type: "checkbox", options: ["Keep developing this project", "Partner with someone I met", "Speak to a councillor", "Share my issue online", "Join a community group", "Volunteer", "Apply for a leadership role", "Start a small action in my neighbourhood", "Explore running for school governor/council", "Continue networking"] },
+      { id: "next_steps_why", question: "Which one(s) and why:", type: "textarea" },
+      { id: "confidence_after_presenting", question: "Confidence Check-In After Presenting:", type: "scale", min: 0, max: 10 },
+      { id: "confidence_why", question: "Why?", type: "textarea" }
     ],
-    journalPrompt: "What did presenting my project teach me about my voice and leadership potential?"
+    journalPrompt: "What did presenting my project teach me about my potential as a leader?"
   },
   {
     weekNumber: 23,
     title: "Personal Development Planning (PDP)",
-    tagline: "Your Leadership Pathway",
-    intention: "This week helps you reflect on your leadership journey, identify future goals, and build a realistic Personal Development Plan (PDP). This session should feel reflective, empowering, and forward-looking - helping you recognise how far you've come and where you want to go.",
+    tagline: "Designing Your Future Leadership Journey",
+    intention: "You have spent 22 weeks building your confidence, your voice, your project, and your leadership identity. Now, in Week 23, you begin planning your future — what kind of leader you want to become, and how your advocacy project fits into your long-term path. This is a deeply reflective and empowering week.",
     whatILearned: [
-      "How to reflect on personal growth and leadership strengths",
-      "How to identify future leadership ambitions",
-      "How to create a Personal Development Plan",
-      "How to set long-term goals",
-      "How to recognise support systems and opportunities",
-      "Strengthening your leadership identity"
+      "What a Personal Development Plan (PDP) is",
+      "Why leaders need a long-term vision",
+      "How to recognise your strengths and growth areas",
+      "How to set meaningful leadership goals",
+      "How to plan your next steps beyond the programme",
+      "How your advocacy project connects to your future leadership",
+      "How to use your voice in new spaces",
+      "Leadership is not a moment — it is a journey"
     ],
     leadershipGrowthQuestions: [
-      { id: "skills_gained", question: "What skills have you gained during this programme?", type: "textarea" },
-      { id: "most_proud", question: "What are you most proud of?", type: "textarea" },
-      { id: "barriers_overcome", question: "What barriers have you overcome?", type: "textarea" },
-      { id: "feedback_received_pdp", question: "What feedback have you received during the programme?", type: "textarea" },
-      { id: "leader_become", question: "What kind of leader have you become?", type: "textarea" },
-      { id: "belief_to_carry", question: "What belief about yourself do you want to carry into your future leadership?", type: "textarea" }
+      { id: "proudest_moment", question: "My proudest moment from this programme was:", type: "textarea" },
+      { id: "skills_developed", question: "Skills I have developed during Women Leading Change:", type: "checkbox", options: ["Confidence speaking", "Leadership presence", "Advocacy skills", "Conflict resolution", "Emotional intelligence", "Listening", "Planning", "Networking", "Project building", "Political understanding", "Community engagement", "Storytelling"] },
+      { id: "leadership_strengths", question: "What leadership strengths do I now recognise in myself?", type: "textarea" },
+      { id: "still_improve", question: "What do I still want to improve or develop?", type: "textarea" },
+      { id: "long_term_vision", question: "My long-term leadership vision (Think big — dream boldly):", type: "textarea" }
     ],
     advocacyProjectQuestions: [
-      { id: "pdp_strengths", question: "PDP Section - My Leadership Strengths:", type: "textarea" },
-      { id: "pdp_vision", question: "PDP Section - My Long-Term Vision:", type: "textarea" },
-      { id: "pdp_1year_goals", question: "PDP Section - My 1-Year Goals:", type: "textarea" },
-      { id: "pdp_skills_develop", question: "PDP Section - Skills I Want to Develop:", type: "textarea" },
-      { id: "pdp_opportunities", question: "PDP Section - Opportunities I Want to Explore:", type: "textarea" },
-      { id: "pdp_network", question: "PDP Section - My Leadership Network:", type: "textarea" },
-      { id: "pdp_first_3_actions", question: "PDP Section - My First 3 Actions (starting this month):", type: "textarea" },
-      { id: "pdp_support_needed", question: "PDP Section - Support I Need:", type: "textarea" },
-      { id: "roles_want", question: "What roles do you want in the future?", type: "checkbox", options: ["Councillor", "Board member", "Campaigner", "Community leader", "Charity trustee", "Volunteer coordinator", "Mentor", "Public speaker", "Other"] }
+      { id: "continue_project", question: "Do I want to continue developing my advocacy project after the programme?", type: "checkbox", options: ["Yes, a lot", "Yes, maybe", "I'm not sure yet", "Not right now"] },
+      { id: "continue_why", question: "Why?", type: "textarea" },
+      { id: "impact_6_12_months", question: "What impact do I want my project to make in the next 6-12 months?", type: "textarea" },
+      { id: "opportunities_open", question: "What opportunities could my project open for me?", type: "checkbox", options: ["Speaking opportunities", "Partnership roles", "Working with councillors", "Joining a board", "Community leadership roles", "Volunteering", "Networking pathways", "Job opportunities", "Starting a new initiative", "Becoming a mentor"] },
+      { id: "future_roles", question: "What leadership roles might interest me in the future?", type: "checkbox", options: ["School governor", "Councillor", "Charity trustee", "Community organiser", "Campaigner", "Youth leader", "Public speaker", "Project lead", "Mentor", "Other"] },
+      { id: "roles_why", question: "Write 'why' for 1-2 roles:", type: "textarea" },
+      { id: "one_year_goals", question: "My 1-year leadership goals (choose 1-3):", type: "textarea" },
+      { id: "skills_development_plan", question: "My skills development plan (what I want to learn next):", type: "textarea" },
+      { id: "mentor", question: "My Leadership Support Network - Mentor:", type: "textarea" },
+      { id: "champion", question: "My Leadership Support Network - Champion/Supporter:", type: "textarea" },
+      { id: "community_contact", question: "My Leadership Support Network - Community contact:", type: "textarea" },
+      { id: "organisation", question: "My Leadership Support Network - Organisation:", type: "textarea" },
+      { id: "confidence_future", question: "Confidence Check-In for My Leadership Future:", type: "scale", min: 0, max: 10 },
+      { id: "confidence_why", question: "Why?", type: "textarea" }
     ],
-    journalPrompt: "What belief about myself do I want to carry into my future leadership?"
+    journalPrompt: "What kind of leader do I want to be in 1 year? In 5 years? And how will I take the first step?"
   },
   {
     weekNumber: 24,
-    title: "Networking Event with Councillors, MPs & Local Organisations",
-    tagline: "Building Your Leadership Network",
-    intention: "This is one of the most important professional development sessions of the entire programme. You practised real networking with leaders, officers, and community organisations - building confidence and opening doors. This session should feel welcoming, professional, empowering, and like a launchpad for future leadership roles.",
+    title: "Networking Event",
+    tagline: "Building Professional Relationships & Creating Opportunities for Your Leadership Future",
+    intention: "This week is one of the most exciting and confidence-building sessions of the entire programme. You meet councillors, MPs, community leaders, organisations, and other key people who influence your community. This week teaches you how to introduce yourself professionally, share your project confidently, build relationships, ask meaningful questions, and expand your leadership network. This is the week where you step into your identity as a community leader.",
     whatILearned: [
-      "How to practise confident networking with real decision-makers",
-      "How to introduce yourself professionally",
+      "How to introduce yourself with confidence",
       "How to share your advocacy project clearly",
-      "How to build meaningful relationships",
-      "Strengthening communication and confidence",
-      "Expanding your leadership network"
+      "How networking creates opportunities",
+      "How leaders build relationships",
+      "How to speak to professionals in relaxed conversation",
+      "How networking can strengthen your project",
+      "How to overcome nerves and build presence",
+      "Networking is not about confidence — it is about connection"
     ],
     leadershipGrowthQuestions: [
-      { id: "who_connected", question: "Who did you connect with at the networking event?", type: "textarea" },
-      { id: "what_learned_networking", question: "What did you learn from networking?", type: "textarea" },
-      { id: "networking_skill_used", question: "What networking skill did you use today?", type: "checkbox", options: ["Introducing myself confidently", "Asking meaningful questions", "Active listening", "Sharing my advocacy project", "Exchanging contact details", "Following up after the event"] },
-      { id: "opportunities_opened", question: "What opportunities opened for you through networking?", type: "textarea" },
-      { id: "networking_confidence", question: "Rate your confidence in networking after today:", type: "scale", min: 0, max: 10 }
+      { id: "feel_before_event", question: "How did I feel before the networking event?", type: "textarea" },
+      { id: "what_helped_confidence", question: "What helped me feel more confident during the event?", type: "textarea" },
+      { id: "guests_connected", question: "Which guests did I connect with? List names or roles:", type: "textarea" },
+      { id: "positive_feedback", question: "What positive things did people say about my project?", type: "textarea" },
+      { id: "learned_from_professionals", question: "What did I learn from speaking to professionals and leaders?", type: "textarea" },
+      { id: "strengths_shown", question: "What strengths did I show tonight?", type: "checkbox", options: ["Confidence", "Clear communication", "Asking good questions", "Speaking about my project", "Leadership presence", "Courage", "Professionalism", "Openness", "Social skills"] }
     ],
     advocacyProjectQuestions: [
-      { id: "contacts_made", question: "List the contacts you made at the event:", type: "textarea" },
-      { id: "follow_up_actions", question: "What follow-up actions will you take with your new contacts?", type: "textarea" },
-      { id: "advice_received", question: "What advice did you receive from decision-makers?", type: "textarea" },
-      { id: "project_shared", question: "How did you share your advocacy project with others?", type: "textarea" },
-      { id: "next_networking_steps", question: "What are your next steps for building your leadership network?", type: "textarea" }
+      { id: "interest_shown", question: "Who showed interest in your project and why?", type: "textarea" },
+      { id: "advice_ideas", question: "What advice or ideas did you receive about your issue?", type: "textarea" },
+      { id: "opportunities_tonight", question: "What opportunities came from tonight's conversations?", type: "checkbox", options: ["Possible partnership", "Someone wants to meet again", "Invitation to a community event", "Information about funding", "Contact with a councillor", "Contact with an organisation", "Motivation to continue the project", "New knowledge about the issue", "A confidence boost", "A new direction or idea"] },
+      { id: "opportunities_details", question: "Write details if you can:", type: "textarea" },
+      { id: "follow_up_action", question: "What ONE follow-up action will I take from this event?", type: "checkbox", options: ["Message a contact", "Arrange a meeting", "Research something new", "Share my pitch again", "Connect on social media", "Attend an event", "Update my project notes"] },
+      { id: "follow_up_chosen", question: "Your chosen action:", type: "textarea" },
+      { id: "remember_as_leader", question: "What do I want people to remember about me as a leader?", type: "textarea" },
+      { id: "confidence_after_networking", question: "Confidence Check-In After Networking:", type: "scale", min: 0, max: 10 },
+      { id: "confidence_why", question: "Why?", type: "textarea" }
     ],
-    journalPrompt: "What did this networking experience teach me about my leadership potential?"
+    journalPrompt: "What did tonight teach me about my power, my voice, and the spaces I belong in?"
   },
   {
     weekNumber: 25,
-    title: "Celebration, Certificates & Alumni Network Launch",
-    tagline: "Graduation & New Beginnings",
-    intention: "This is your graduation ceremony - the final week of the Women Leading Change Programme! This session is designed to feel emotional, empowering, proud, joyful, reflective, and connected. It is a space to honour your journey, celebrate your growth, and reinforce that this is not an ending - it is a beginning.",
+    title: "Celebration, Certificates & Your Leadership Legacy",
+    tagline: "Stepping Into the Women Leading Change Alumni Network",
+    intention: "This is the final week of your 25-week leadership journey. Tonight is about celebration, pride, reflection, and recognising HOW FAR YOU HAVE COME. You are not the same woman who walked into Week 1. You are more confident, more informed, more powerful, more connected, and more ready to lead change. This final workbook section helps you reflect deeply, close this chapter, and step into the next one as part of the Women Leading Change Alumni Network.",
     whatILearned: [
-      "How to celebrate your leadership growth",
-      "Reflecting on your 6-month transformation",
-      "Strengthening group connection and sisterhood",
-      "Understanding opportunities after the programme",
-      "Joining the Women Leading Change Alumni Network",
-      "Receiving your certificate of completion"
+      "Your personal journey",
+      "Your growth as a leader",
+      "The strengths you discovered",
+      "Your advocacy project",
+      "Your voice and confidence",
+      "Your future leadership path",
+      "The power of sisterhood in the group",
+      "The importance of celebrating yourself",
+      "Leadership is not a destination — it is a lifelong identity"
     ],
     leadershipGrowthQuestions: [
-      { id: "biggest_growth", question: "What was your biggest moment of growth in the last 6 months?", type: "textarea" },
-      { id: "fear_overcame", question: "What fear did you overcome?", type: "textarea" },
-      { id: "learned_about_leadership", question: "What did you learn about your leadership?", type: "textarea" },
-      { id: "surprised_about_self", question: "What surprised you about yourself?", type: "textarea" },
-      { id: "proudest_of", question: "What are you proudest of?", type: "textarea" },
-      { id: "word_describes_feeling", question: "What is one word that describes how you feel today?", type: "textarea" }
+      { id: "feel_week_1", question: "How did I feel walking into Week 1?", type: "textarea" },
+      { id: "feel_now", question: "How do I feel NOW, at Week 25?", type: "textarea" },
+      { id: "three_qualities_grown", question: "What 3 leadership qualities have grown the MOST in me?", type: "textarea" },
+      { id: "moment_never_forget", question: "What moment from this programme I will never forget — and why?", type: "textarea" },
+      { id: "women_inspired", question: "Which women in the group inspired me the most? What did I learn from them?", type: "textarea" },
+      { id: "confidence_change", question: "How has my confidence changed since Week 1?", type: "scale", min: 0, max: 10 },
+      { id: "confidence_explain", question: "Explain your choice:", type: "textarea" }
     ],
     advocacyProjectQuestions: [
-      { id: "commitment_as_leader", question: "What commitment do you want to make to yourself as a leader this year?", type: "textarea" },
-      { id: "alumni_involvement", question: "How do you want to stay involved with the Alumni Network?", type: "checkbox", options: ["WhatsApp/Email group", "Future leadership workshops", "Volunteer opportunities", "Mentoring new participants", "Speaking at future events", "Supporting advocacy campaigns", "Attending networking events"] },
-      { id: "future_leadership_goals", question: "What are your future leadership goals beyond this programme?", type: "textarea" },
-      { id: "message_to_future_self", question: "Write a message to your future self about your leadership journey:", type: "textarea" }
+      { id: "continue_project", question: "Do you want to continue your advocacy project?", type: "checkbox", options: ["Yes — I am committed", "Yes — but slowly", "I want to explore other ideas first", "I may return to it later", "I feel complete with it for now"] },
+      { id: "continue_why", question: "Explain why:", type: "textarea" },
+      { id: "achieve_3_months", question: "What is ONE thing I want to achieve in the NEXT 3 MONTHS related to my project or leadership?", type: "textarea" },
+      { id: "achieve_12_months", question: "What is ONE thing I want to achieve in the NEXT 12 MONTHS?", type: "textarea" },
+      { id: "biggest_long_term_impact", question: "What is the BIGGEST long-term impact I dream of making? (Think: 5 years, future roles, community change, leadership growth)", type: "textarea" },
+      { id: "alumni_network", question: "How will I stay connected to the Women Leading Change Alumni Network?", type: "checkbox", options: ["WhatsApp group", "Events", "Workshops", "Supporting new participants", "Networking", "Taking up opportunities shared", "Staying connected with sisters in the group"] },
+      { id: "commitment_to_self", question: "What commitment do I make to MYSELF and my leadership from today onwards? I commit to...", type: "textarea" }
     ],
-    journalPrompt: "What commitment do I want to make to myself as a leader this year, and how will I carry this sisterhood forward?"
+    journalPrompt: "What legacy do I want to leave as a woman leading change — in my family, my community, and my future?"
   }
 ];
 
