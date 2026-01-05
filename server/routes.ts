@@ -2,8 +2,9 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api, adminLoginSchema, userLoginSchema, resetPasswordSchema } from "@shared/routes";
-import { insertModuleSubmissionSchema } from "@shared/schema";
+import { insertModuleSubmissionSchema, insertFacilitatorModuleCompletionSchema } from "@shared/schema";
 import { moduleContent, getModuleContent } from "@shared/moduleContent";
+import { facilitatorModuleContent, getFacilitatorModuleContent } from "@shared/facilitatorModuleContent";
 import { z } from "zod";
 
 const ADMIN_CREDENTIALS = [
@@ -258,6 +259,69 @@ export async function registerRoutes(
         user: { ...s.user, password: "" }
       })));
     } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/facilitators", async (req, res) => {
+    try {
+      const facilitators = await storage.getFacilitators();
+      res.json(facilitators.map(u => ({ ...u, password: "" })));
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/facilitator-modules", async (req, res) => {
+    try {
+      res.json(facilitatorModuleContent);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/facilitator-modules/:weekNumber", async (req, res) => {
+    try {
+      const weekNumber = parseInt(req.params.weekNumber, 10);
+      if (isNaN(weekNumber) || weekNumber < 1 || weekNumber > 20) {
+        return res.status(400).json({ message: "Invalid week number" });
+      }
+      const content = getFacilitatorModuleContent(weekNumber);
+      if (!content) {
+        return res.status(404).json({ message: "Facilitator module not found" });
+      }
+      res.json(content);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/facilitators/:facilitatorId/completions", async (req, res) => {
+    try {
+      const facilitatorId = parseInt(req.params.facilitatorId, 10);
+      if (isNaN(facilitatorId)) {
+        return res.status(400).json({ message: "Invalid facilitator ID" });
+      }
+      const completions = await storage.getFacilitatorModuleCompletions(facilitatorId);
+      res.json(completions);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.post("/api/facilitator-completions", async (req, res) => {
+    try {
+      const input = insertFacilitatorModuleCompletionSchema.parse(req.body);
+      const existing = await storage.getFacilitatorModuleCompletion(input.facilitatorId, input.weekNumber);
+      if (existing) {
+        return res.status(400).json({ message: "Module already marked as completed" });
+      }
+      const completion = await storage.createFacilitatorModuleCompletion(input);
+      res.status(201).json(completion);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
       throw err;
     }
   });

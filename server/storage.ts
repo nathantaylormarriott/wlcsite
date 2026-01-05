@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { users, moduleSubmissions, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission } from "@shared/schema";
+import { users, moduleSubmissions, facilitatorModuleCompletions, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion } from "@shared/schema";
 import { eq, ne, and } from "drizzle-orm";
 
 export interface IStorage {
@@ -16,6 +16,11 @@ export interface IStorage {
   getModuleSubmission(userId: number, weekNumber: number): Promise<ModuleSubmission | undefined>;
   createModuleSubmission(submission: InsertModuleSubmission): Promise<ModuleSubmission>;
   getAllSubmissionsForWeek(weekNumber: number): Promise<(ModuleSubmission & { user: User })[]>;
+  
+  getFacilitators(): Promise<User[]>;
+  getFacilitatorModuleCompletions(facilitatorId: number): Promise<FacilitatorModuleCompletion[]>;
+  getFacilitatorModuleCompletion(facilitatorId: number, weekNumber: number): Promise<FacilitatorModuleCompletion | undefined>;
+  createFacilitatorModuleCompletion(completion: InsertFacilitatorModuleCompletion): Promise<FacilitatorModuleCompletion>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -102,6 +107,36 @@ export class DatabaseStorage implements IStorage {
       ...s.module_submissions,
       user: s.users
     }));
+  }
+
+  async getFacilitators(): Promise<User[]> {
+    return await db.select().from(users).where(eq(users.role, "facilitator"));
+  }
+
+  async getFacilitatorModuleCompletions(facilitatorId: number): Promise<FacilitatorModuleCompletion[]> {
+    return await db
+      .select()
+      .from(facilitatorModuleCompletions)
+      .where(eq(facilitatorModuleCompletions.facilitatorId, facilitatorId))
+      .orderBy(facilitatorModuleCompletions.weekNumber);
+  }
+
+  async getFacilitatorModuleCompletion(facilitatorId: number, weekNumber: number): Promise<FacilitatorModuleCompletion | undefined> {
+    const [completion] = await db
+      .select()
+      .from(facilitatorModuleCompletions)
+      .where(
+        and(
+          eq(facilitatorModuleCompletions.facilitatorId, facilitatorId),
+          eq(facilitatorModuleCompletions.weekNumber, weekNumber)
+        )
+      );
+    return completion;
+  }
+
+  async createFacilitatorModuleCompletion(completion: InsertFacilitatorModuleCompletion): Promise<FacilitatorModuleCompletion> {
+    const [result] = await db.insert(facilitatorModuleCompletions).values(completion).returning();
+    return result;
   }
 }
 

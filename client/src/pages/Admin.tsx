@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import type { User, ModuleSubmission, ModuleContent } from "@shared/schema";
+import type { User, ModuleSubmission, ModuleContent, FacilitatorModuleCompletion, FacilitatorModuleContent } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -54,6 +54,7 @@ export default function Admin() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [viewingParticipant, setViewingParticipant] = useState<User | null>(null);
+  const [viewingFacilitator, setViewingFacilitator] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState("");
 
   const [newUserName, setNewUserName] = useState("");
@@ -72,6 +73,15 @@ export default function Admin() {
   const { data: participantSubmissions = [] } = useQuery<ModuleSubmission[]>({
     queryKey: ["/api/users", viewingParticipant?.id, "submissions"],
     enabled: !!viewingParticipant?.id,
+  });
+
+  const { data: facilitatorModules = [] } = useQuery<FacilitatorModuleContent[]>({
+    queryKey: ["/api/facilitator-modules"],
+  });
+
+  const { data: facilitatorCompletions = [] } = useQuery<FacilitatorModuleCompletion[]>({
+    queryKey: ["/api/facilitators", viewingFacilitator?.id, "completions"],
+    enabled: !!viewingFacilitator?.id,
   });
 
   const createUserMutation = useMutation({
@@ -156,6 +166,110 @@ export default function Admin() {
 
   const participantCount = users.filter((u) => u.role === "participant").length;
   const facilitatorCount = users.filter((u) => u.role === "facilitator").length;
+
+  if (viewingFacilitator) {
+    return (
+      <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
+        <motion.section
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+          className="py-8 sm:py-12"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div variants={itemVariants} className="mb-6">
+              <Button
+                variant="ghost"
+                onClick={() => setViewingFacilitator(null)}
+                className="mb-4"
+                data-testid="button-back-to-admin"
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to User Accounts
+              </Button>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="mb-8">
+              <Card className="border-0 shadow-xl rounded-2xl overflow-hidden bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30">
+                <CardContent className="p-6 sm:p-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <Avatar className="h-16 w-16 border-3 border-white shadow-lg">
+                      <AvatarImage src={viewingFacilitator.profilePhoto || undefined} />
+                      <AvatarFallback className="bg-gradient-to-br from-[#457B9D] to-[#3d6d8c] text-white text-xl font-bold">
+                        {viewingFacilitator.name.charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <h2 className="text-2xl font-bold text-slate-800">{viewingFacilitator.name}</h2>
+                      <p className="text-slate-600">{viewingFacilitator.email}</p>
+                      <p className="text-sm text-slate-500 capitalize mt-1">{viewingFacilitator.role}</p>
+                    </div>
+                  </div>
+                  <div className="bg-white/50 backdrop-blur-sm rounded-xl p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-medium text-slate-700">Module Completion Progress</span>
+                      <span className="text-sm font-bold text-[#457B9D]">
+                        {facilitatorCompletions.length} / 20 modules
+                      </span>
+                    </div>
+                    <Progress 
+                      value={(facilitatorCompletions.length / 20) * 100} 
+                      className="h-3" 
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={itemVariants}>
+              <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                <CardHeader className="border-b border-slate-100 bg-slate-50/50">
+                  <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 text-[#457B9D]" />
+                    Facilitator Module Completion
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 max-h-[500px] overflow-y-auto">
+                  <div className="divide-y divide-slate-100">
+                    {facilitatorModules.map((module) => {
+                      const completion = facilitatorCompletions.find(c => c.weekNumber === module.weekNumber);
+                      return (
+                        <div
+                          key={module.weekNumber}
+                          className={`p-4 flex items-center justify-between ${
+                            completion ? "bg-green-50/50" : ""
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold ${
+                              completion 
+                                ? "bg-green-100 text-green-600" 
+                                : "bg-slate-100 text-slate-400"
+                            }`}>
+                              {module.weekNumber}
+                            </div>
+                            <div>
+                              <p className="font-medium text-slate-900">Week {module.weekNumber}: {module.title}</p>
+                              <p className="text-xs text-slate-500">{module.month}</p>
+                            </div>
+                          </div>
+                          {completion ? (
+                            <span className="text-xs text-green-600 font-medium">Completed</span>
+                          ) : (
+                            <span className="text-xs text-slate-400">Not completed</span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </motion.section>
+      </div>
+    );
+  }
 
   if (viewingParticipant) {
     return (
@@ -407,6 +521,18 @@ export default function Admin() {
                               onClick={() => setViewingParticipant(user)}
                               className="text-[#457B9D] border-[#457B9D]/30 hover:bg-[#457B9D]/5"
                               data-testid={`button-view-profile-${user.id}`}
+                            >
+                              <Eye className="h-4 w-4 mr-1" />
+                              View
+                            </Button>
+                          )}
+                          {user.role === "facilitator" && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setViewingFacilitator(user)}
+                              className="text-[#457B9D] border-[#457B9D]/30 hover:bg-[#457B9D]/5"
+                              data-testid={`button-view-facilitator-${user.id}`}
                             >
                               <Eye className="h-4 w-4 mr-1" />
                               View

@@ -8,7 +8,8 @@ import {
   LogOut,
   ChevronRight,
   Eye,
-  Search
+  Search,
+  CheckCircle2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,7 +17,7 @@ import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { User as UserType, ModuleSubmission, ModuleContent } from "@shared/schema";
+import type { User as UserType, ModuleSubmission, ModuleContent, FacilitatorModuleContent, FacilitatorModuleCompletion } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -57,6 +58,15 @@ export default function FacilitatorDashboard() {
 
   const { data: modules = [] } = useQuery<ModuleContent[]>({
     queryKey: ["/api/modules"],
+  });
+
+  const { data: facilitatorModules = [] } = useQuery<FacilitatorModuleContent[]>({
+    queryKey: ["/api/facilitator-modules"],
+  });
+
+  const { data: facilitatorCompletions = [] } = useQuery<FacilitatorModuleCompletion[]>({
+    queryKey: ["/api/facilitators", user?.id, "completions"],
+    enabled: !!user?.id,
   });
 
   const { data: selectedSubmissions = [] } = useQuery<ModuleSubmission[]>({
@@ -144,11 +154,11 @@ export default function FacilitatorDashboard() {
           <TabsList className="bg-white border shadow-sm">
             <TabsTrigger value="participants" data-testid="tab-participants">
               <Users className="h-4 w-4 mr-2" />
-              Participants
+              My Participants
             </TabsTrigger>
             <TabsTrigger value="modules" data-testid="tab-modules">
               <BookOpen className="h-4 w-4 mr-2" />
-              Modules
+              My Modules
             </TabsTrigger>
           </TabsList>
 
@@ -283,26 +293,48 @@ export default function FacilitatorDashboard() {
           <TabsContent value="modules">
             <motion.div variants={itemVariants}>
               <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
-                <CardHeader className="border-b border-slate-100 bg-slate-50/50">
-                  <CardTitle>Programme Modules</CardTitle>
-                  <p className="text-sm text-slate-500">25-week curriculum overview</p>
+                <CardHeader className="border-b border-slate-100 bg-slate-50/50 flex flex-row items-center justify-between gap-4">
+                  <div>
+                    <CardTitle>Facilitator Session Guides</CardTitle>
+                    <p className="text-sm text-slate-500">20-week facilitation curriculum</p>
+                  </div>
+                  <div className="text-sm text-slate-600">
+                    <span className="font-semibold text-[#457B9D]">{facilitatorCompletions.length}</span> / 20 completed
+                  </div>
                 </CardHeader>
                 <CardContent className="p-0">
                   <div className="divide-y divide-slate-100">
-                    {modules.map((module) => (
-                      <div
-                        key={module.weekNumber}
-                        className="p-4 flex items-center gap-4 hover:bg-slate-50/50"
-                      >
-                        <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#d98bb8] to-[#e7a3b8] text-white font-bold">
-                          {module.weekNumber}
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-medium text-slate-900">{module.title}</p>
-                          <p className="text-sm text-slate-500">{module.tagline}</p>
-                        </div>
-                      </div>
-                    ))}
+                    {facilitatorModules.map((module) => {
+                      const isCompleted = facilitatorCompletions.some(c => c.weekNumber === module.weekNumber);
+                      return (
+                        <Link 
+                          key={module.weekNumber}
+                          href={`/facilitator/module/${module.weekNumber}`}
+                        >
+                          <div
+                            className="p-4 flex items-center gap-4 hover:bg-slate-50/50 cursor-pointer transition-colors"
+                            data-testid={`module-row-${module.weekNumber}`}
+                          >
+                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold ${
+                              isCompleted 
+                                ? "bg-green-500" 
+                                : "bg-gradient-to-br from-[#d98bb8] to-[#e7a3b8]"
+                            }`}>
+                              {isCompleted ? (
+                                <CheckCircle2 className="h-6 w-6" />
+                              ) : (
+                                module.weekNumber
+                              )}
+                            </div>
+                            <div className="flex-1">
+                              <p className="font-medium text-slate-900">Week {module.weekNumber}: {module.title}</p>
+                              <p className="text-sm text-slate-500">{module.month} - {module.duration}</p>
+                            </div>
+                            <ChevronRight className="h-5 w-5 text-slate-400" />
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </CardContent>
               </Card>
