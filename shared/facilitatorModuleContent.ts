@@ -2449,6 +2449,613 @@ export const facilitatorModuleContent: FacilitatorModuleContent[] = [
         journalPrompt: "What did I learn from today's grassroots leader that I will carry into my own advocacy work?"
       }
     ]
+  },
+  {
+    weekNumber: 21,
+    title: "Independent Project Week",
+    duration: "Self-directed",
+    month: "Advocacy & Community Action (May-June)",
+    learningOutcomes: [
+      "Refine and finalise their advocacy project idea",
+      "Complete their SMART goals, stakeholder map, and campaign draft",
+      "Identify next steps for Week 22 presentations",
+      "Gain confidence in their project direction",
+      "Feel supported through optional mentoring"
+    ],
+    materialsNeeded: [
+      "Advocacy project template (shared via email/WhatsApp)",
+      "Presentation template",
+      "SMART goal worksheet",
+      "Partnership map",
+      "Weekly support schedule",
+      "Optional video explanation (if available)"
+    ],
+    roomSetup: [
+      "No in-person session — work from home week",
+      "Optional 1:1 or group check-ins available"
+    ],
+    aboutSession: {
+      description: "Week 21 gives participants protected time to consolidate everything they have learned so far and to refine their advocacy projects in preparation for Week 22 presentations. There is no in-person or group teaching session this week. Instead, participants work independently (or in small project groups), with optional facilitator support available. This week is designed to feel empowering, achievable, and supportive, not pressured.",
+      whatWeWant: [
+        "Refine and finalise their advocacy project idea",
+        "Complete their SMART goals, stakeholder map, and campaign plan",
+        "Prepare a clear outline for their 5-minute presentation in Week 22",
+        "Feel confident about their project direction",
+        "Feel supported through optional mentoring and check-ins"
+      ],
+      sessionFlow: [
+        "No in-person session",
+        "Participants work independently on their project workbook",
+        "Templates and guidance shared via email/WhatsApp",
+        "Optional facilitator support windows offered",
+        "A short encouragement message sent at the end of the week"
+      ],
+      facilitationStyle: [
+        "Encouraging and confidence-building",
+        "Clear, calm, and reassuring",
+        "Non-directive (guiding rather than fixing)",
+        "Focused on helping participants clarify their own thinking",
+        "This week should feel safe, flexible, and empowering"
+      ]
+    },
+    sessionBreakdown: [
+      {
+        title: "Monday Check-In Message",
+        facilitatorScript: "Happy Week 21! This is your chance to polish your advocacy project. You choose what works best for you — quiet working, group meet-up, or a check-in with me.",
+        content: [
+          "Send participants a welcome message with encouragement, clear instructions, and attached templates"
+        ]
+      },
+      {
+        title: "Participants Review Their Work",
+        facilitatorScript: "Hi everyone! This week is your Independent Project Week. Use this time to finalise your advocacy project. Complete the project template, SMART goal, and partnership map. If you'd like support, I'm offering optional slots — just message me when you're free. You're doing incredibly well — keep going!",
+        content: [
+          "They revisit: Week 17 → Issue & root causes",
+          "Week 18 → SMART goals",
+          "Week 19 → Partnerships",
+          "Week 20 → Advocacy pitch"
+        ]
+      },
+      {
+        title: "Task 1 — Finalise Advocacy Issue",
+        facilitatorScript: "Write a clear problem statement that captures the heart of your advocacy project.",
+        content: [
+          "Participants write a clear problem statement"
+        ]
+      },
+      {
+        title: "Task 2 — Finalise SMART Goal",
+        facilitatorScript: "Your SMART goal must be clear, achievable, time-bound, and measurable.",
+        content: [
+          "Goal must be: Clear, Achievable, Time-bound, Measurable"
+        ]
+      },
+      {
+        title: "Task 3 — Complete Stakeholder Map",
+        facilitatorScript: "Identify the key people and organisations who can help make your advocacy project successful.",
+        content: [
+          "Identify: Allies, Decision-makers, Partners, Community voices"
+        ]
+      },
+      {
+        title: "Task 4 — Draft Advocacy Plan",
+        facilitatorScript: "Use the template to create a comprehensive plan for your advocacy project.",
+        content: [
+          "Use the template covering: Issue, Why it matters, Who it affects, SMART goal, Partners, Risks, First 3 actions"
+        ]
+      },
+      {
+        title: "Task 5 — Prepare for Presentation",
+        facilitatorScript: "In Week 22, you will present your advocacy project in 5 minutes. Start preparing your outline now.",
+        content: [
+          "Prepare 5-minute presentation outline for Week 22"
+        ]
+      },
+      {
+        title: "Optional Facilitator Support",
+        facilitatorScript: "What part of your project feels strong already? What part feels unclear? Let's make your message even clearer.",
+        content: [
+          "Offer windows where you are available",
+          "Suggested: 2 x one-hour slots during the week",
+          "15-min mini calls",
+          "Voice notes for guidance",
+          "Quick feedback on SMART goals or stakeholder maps"
+        ]
+      },
+      {
+        title: "End of Week Encouragement",
+        facilitatorScript: "You've done amazing work this week. Your advocacy project is the voice of your leadership. Get ready — next week is your presentation week. I'm already proud of every one of you.",
+        content: [
+          "Participants should produce: Completed Project Template, Clear SMART Goal, Defined Stakeholder Map, Draft 3-Step Action Plan, 5-Minute Presentation Outline"
+        ]
+      }
+    ]
+  },
+  {
+    weekNumber: 22,
+    title: "Advocacy Project Presentations",
+    duration: "2h30 hours",
+    month: "Impact, Networking & Legacy (May-June)",
+    learningOutcomes: [
+      "Deliver a confident public speaking presentation",
+      "Showcase their advocacy project",
+      "Receive constructive, empowering feedback",
+      "Build pride in their progress",
+      "Strengthen communication & leadership identity"
+    ],
+    materialsNeeded: [
+      "Timer",
+      "Printed agenda",
+      "Project presentation template (for reference)",
+      "Pens",
+      "Certificates (optional)",
+      "Evaluation forms",
+      "Camera/phone (photos for celebration)",
+      "\"Presenter\" name cards"
+    ],
+    roomSetup: [
+      "Chairs in audience format",
+      "\"Stage\" or front-space for presenting",
+      "Table for refreshments",
+      "Wall with banner: \"Women Leading Change - Advocacy Showcase\"",
+      "Lighting should feel warm and celebratory"
+    ],
+    aboutSession: {
+      description: "This session is an Advocacy Showcase, where participants present the advocacy projects they have developed over the past five months. For many participants, this will be the first time they speak publicly with confidence about an issue they care deeply about. This session is not an assessment — it is a celebration of leadership, growth, courage, and voice.",
+      whatWeWant: [
+        "Deliver a confident, structured public presentation",
+        "Clearly communicate their advocacy issue and goals",
+        "Experience being seen and heard as leaders",
+        "Receive uplifting, strengths-based feedback",
+        "Feel proud of their progress and leadership identity",
+        "Leave feeling validated, confident, and celebrated"
+      ],
+      sessionFlow: [
+        "A warm, celebratory welcome and tone-setting",
+        "Clear presentation guidelines and reassurance",
+        "Individual advocacy project presentations (5 minutes each)",
+        "Structured, positive-only feedback after each presentation",
+        "Group reflection circle",
+        "Journaling and a reflective close"
+      ],
+      facilitationStyle: [
+        "Warm, confident, and affirming",
+        "Clear with timekeeping while remaining kind",
+        "Highly attuned to emotions in the room",
+        "Strengths-based and celebratory",
+        "Calm and grounding if nerves arise",
+        "No critical feedback should be given in this session — feedback must be positive, specific, and empowering"
+      ]
+    },
+    sessionBreakdown: [
+      {
+        title: "Welcome & Celebration Tone",
+        facilitatorScript: "Welcome to Week 22 — our Advocacy Showcase! Today, you share ideas that matter deeply to you and your communities. This is not a test — this is a celebration of your leadership.",
+        content: [
+          "Encourage applause, smiles, warmth",
+          "Explain structure: Each person presents 5 minutes, followed by positive feedback only",
+          "You (the facilitator) will keep time"
+        ]
+      },
+      {
+        title: "Presentation Guidelines",
+        facilitatorScript: "Speak from your heart. Be clear, be confident, and remember: we are all rooting for you.",
+        content: [
+          "Presenters Must Include: The issue, Who it affects, Why it matters, Root causes, SMART goal, Partners & stakeholders, First 3 actions"
+        ]
+      },
+      {
+        title: "Advocacy Project Presentations (Main Activity)",
+        facilitatorScript: "Each participant presents for 5 minutes. Remember, this is a celebration session — no criticism.",
+        content: [
+          "Presentation Flow: Presenter introduction, Issue statement, Why it matters, Root cause understanding, Target SMART goal, Stakeholder map overview, Planned actions, Closing statement",
+          "Timekeeping: 5 minutes speaking, 2 minutes feedback"
+        ]
+      },
+      {
+        title: "Feedback Round (After Each Presentation)",
+        facilitatorScript: "Let's share what moved us about this presentation.",
+        content: [
+          "Feedback must be: Positive, Specific, Strength-based",
+          "Use this structure: 1. \"What I LOVED about your presentation was…\" 2. \"A strength I see in your leadership is…\" 3. \"One moment that really moved me was…\"",
+          "No criticism. This is a celebration session."
+        ]
+      },
+      {
+        title: "Group Reflection Circle",
+        facilitatorScript: "What did you learn from presenting today? What did you learn from listening to others? How do you feel about your leadership journey so far?",
+        content: [
+          "Bring chairs into a circle",
+          "Let 4–6 participants share"
+        ]
+      },
+      {
+        title: "Journaling & Close",
+        facilitatorScript: "You stepped into leadership today — visibly, confidently, powerfully. Next week, we turn your learning into a Personal Development Plan for your future leadership journey.",
+        content: [],
+        journalPrompt: "What did presenting my project teach me about my voice?"
+      }
+    ]
+  },
+  {
+    weekNumber: 23,
+    title: "Personal Development Planning (PDP)",
+    duration: "2h30 hours",
+    month: "Impact, Networking & Legacy (May-June)",
+    learningOutcomes: [
+      "Reflect on personal growth and leadership strengths",
+      "Identify future leadership ambitions",
+      "Create a Personal Development Plan",
+      "Understand how to set long-term goals",
+      "Recognise support systems and opportunities",
+      "Strengthen their leadership identity"
+    ],
+    materialsNeeded: [
+      "PDP workbook sheets",
+      "Goal-setting worksheets",
+      "Flipchart + markers",
+      "Pens",
+      "Journals",
+      "Leadership strengths cards (optional)"
+    ],
+    roomSetup: [
+      "U-shaped seating or small tables",
+      "Flipchart title: \"My Leadership Pathway\""
+    ],
+    aboutSession: {
+      description: "This week helps participants reflect on their leadership journey, identify future goals, and build a realistic Personal Development Plan (PDP). This session should feel reflective, empowering, and forward-looking. Your role is to help participants recognise how far they've come, what skills they've gained, what direction they want to grow in, and how to turn inspiration into a long-term plan.",
+      whatWeWant: [
+        "Reflect on their 6-month transformation",
+        "Identify clear leadership goals for the future",
+        "Create a practical Personal Development Plan",
+        "Recognise their growth and strengths",
+        "Feel confident about their next steps",
+        "Understand what support they need"
+      ],
+      sessionFlow: [
+        "A warm welcome and reflection starter",
+        "Mini teaching on Personal Development Plans",
+        "Reflection activity on leadership growth",
+        "Visioning exercise for future leadership",
+        "PDP creation (main activity)",
+        "Pair sharing",
+        "Journaling and forward-looking close"
+      ],
+      facilitationStyle: [
+        "Reflective and empowering",
+        "Encouraging self-recognition",
+        "Forward-looking and inspiring",
+        "Supportive and confidence-building",
+        "This session should feel hopeful and grounding"
+      ]
+    },
+    sessionBreakdown: [
+      {
+        title: "Welcome & Leadership Reflection Starter",
+        facilitatorScript: "Welcome back. Last week you presented powerful advocacy projects — your voices were incredible. Today, we look forward. What kind of leader do you want to be in the next year, 3 years, or 10 years?",
+        content: [
+          "Warm-Up Prompt (in pairs): \"What is one moment in this programme that made you proud of yourself?\"",
+          "Invite 2–3 participants to share"
+        ]
+      },
+      {
+        title: "Mini Teaching: What Is a Personal Development Plan?",
+        facilitatorScript: "Leadership is not a destination — it's a journey. Your PDP is your map.",
+        content: [
+          "Write on flipchart: PDP = A clear plan for your leadership growth",
+          "Including: Skills you want to build, Opportunities you want to explore, Networks you want to join, Goals you want to achieve, Support you need",
+          "Teach the 3 elements of PDP: 1. Reflection — Where am I now? 2. Vision — Where do I want to go? 3. Action — How will I get there?"
+        ]
+      },
+      {
+        title: "Reflection Activity: My Leadership Growth",
+        facilitatorScript: "You have grown in confidence, knowledge, and presence. Today we honour that growth.",
+        content: [
+          "Give out the reflection sheets",
+          "Prompts: What skills have I gained during this programme? What am I most proud of? What barriers have I overcome? What feedback have I received? What kind of leader have I become?",
+          "Participants write for 10–12 minutes",
+          "Invite volunteers to share (optional)"
+        ]
+      },
+      {
+        title: "Visioning Exercise: My Future Leadership",
+        facilitatorScript: "Close your eyes. Imagine yourself one year from now as a leader. Where are you? Who are you helping? What are you speaking up about? How do you feel? Now imagine yourself in five years… What impact are you making?",
+        content: [
+          "Use guided visualisation (slow and warm)",
+          "After the visualisation, participants write:",
+          "Prompts: What roles do I want? (Councillor, board member, campaigner, community leader, etc.), What skills do I want to gain?, What passions do I want to follow?, What impact do I want to have?"
+        ]
+      },
+      {
+        title: "PDP Creation (Main Activity)",
+        facilitatorScript: "Keep your plan realistic but inspiring. This is your roadmap — your next chapter of leadership.",
+        content: [
+          "Participants complete their PDP template",
+          "PDP SECTIONS: My Leadership Strengths, My Long-Term Vision, My 1-Year Goals, My Skills to Develop, My Opportunities to Explore, My Leadership Network, My First 3 Actions (starting this month), Support I Need",
+          "Walk around and offer help"
+        ]
+      },
+      {
+        title: "Pair Sharing",
+        facilitatorScript: "Share one part of your PDP with your partner.",
+        content: [
+          "Participants pair up to share",
+          "Prompts: \"What is one goal you're excited about?\", \"What support do you need to achieve it?\""
+        ]
+      },
+      {
+        title: "Journaling & Close",
+        facilitatorScript: "Next week, you'll practise networking — one of the most important skills for leadership. Get ready to connect with councillors, MPs, organisations, and each other.",
+        content: [],
+        journalPrompt: "What belief about myself do I want to carry into my future leadership?"
+      }
+    ]
+  },
+  {
+    weekNumber: 24,
+    title: "Networking Event with Councillors, MPs & Local Organisations",
+    duration: "2h30 hours",
+    month: "Impact, Networking & Legacy (May-June)",
+    learningOutcomes: [
+      "Practise confident networking with real decision-makers",
+      "Introduce themselves professionally",
+      "Share their advocacy project clearly",
+      "Build meaningful relationships",
+      "Strengthen communication & confidence",
+      "Begin expanding their leadership network"
+    ],
+    materialsNeeded: [
+      "Name badges (participants & guests)",
+      "Guest welcome cards",
+      "\"Networking prompts\" cards",
+      "Drinks & light refreshments",
+      "Photos backdrop or banner",
+      "Sign-in sheet for guests",
+      "Camera/phone for photos",
+      "Soft music for arrival"
+    ],
+    roomSetup: [
+      "Standing tables or open space (NOT classroom style)",
+      "Welcome area for guests",
+      "Banner: \"Women Leading Change Networking Event\"",
+      "Chairs at back for optional seating",
+      "Drinks table",
+      "Conversation stations (optional)"
+    ],
+    aboutSession: {
+      description: "This session gives participants the opportunity to practise real networking with councillors, MPs, officers, and representatives from local organisations. For many participants, this will be their first formal networking experience in a professional leadership setting. The session is designed to feel welcoming, structured, empowering, and safe, while still mirroring real-world professional environments. This is not about perfection — it is about confidence, connection, and presence.",
+      whatWeWant: [
+        "Practise confident, professional networking",
+        "Introduce themselves clearly and authentically",
+        "Share their advocacy project succinctly",
+        "Build meaningful relationships with decision-makers",
+        "Strengthen communication and confidence",
+        "Begin expanding their leadership and professional network"
+      ],
+      sessionFlow: [
+        "Participant arrival and confidence preparation",
+        "Guest arrival and warm welcome",
+        "Short opening remarks setting the tone",
+        "Structured networking rounds (rotational)",
+        "Open networking time",
+        "Participant-only group reflection",
+        "Journaling and a forward-looking close"
+      ],
+      facilitationStyle: [
+        "Warm, professional, and confident",
+        "Highly organised and time-aware",
+        "Encouraging and empowering",
+        "Skilled at making introductions",
+        "Attentive to participants' confidence levels",
+        "Your role is to host the space, manage flow, and step in gently if participants feel unsure or overwhelmed"
+      ]
+    },
+    sessionBreakdown: [
+      {
+        title: "Participant Arrival & Preparation",
+        facilitatorScript: "Welcome to Week 24 — your first leadership networking event. Tonight, you are here as community leaders, advocates, and emerging voices.",
+        content: [
+          "Quick confidence warm-up: In pairs, practise saying: Name, What issue you care about, One line about your advocacy project",
+          "Prep participants BEFORE guests arrive"
+        ]
+      },
+      {
+        title: "Guest Arrival & Welcome",
+        facilitatorScript: "Thank you for joining us. These women have been on a 6-month leadership journey, and tonight they are here to connect, share, and learn.",
+        content: [
+          "Greet guests warmly",
+          "Invite guests to mingle freely"
+        ]
+      },
+      {
+        title: "Opening Remarks",
+        facilitatorScript: "Women Leading Change exists because women's voices shape communities. These incredible women have developed their leadership, confidence, advocacy skills, and community understanding. Tonight is their opportunity to meet local leaders who can support their journey.",
+        content: [
+          "Gather everyone briefly",
+          "Keep it short — 3 minutes maximum"
+        ]
+      },
+      {
+        title: "Networking Rounds (Main Activity)",
+        facilitatorScript: "This is your moment to shine. You belong in every leadership space.",
+        content: [
+          "Participants rotate every 10–12 minutes",
+          "Structure: Guests stand at networking stations, Participants move between stations in groups of 3–4, Each round lasts 10 minutes",
+          "What participants practise: Introducing themselves, Summarising their advocacy project, Asking meaningful questions, Listening actively, Exchanging contact details (if appropriate)",
+          "Conversation Prompts (place on tables): \"What leadership challenges do you face?\", \"What projects are you involved in right now?\", \"How can women support local decision-making?\", \"What advice do you have for new leaders?\", \"What opportunities exist for community involvement?\"",
+          "Facilitator Role: Host, Make introductions, Keep energy positive, Move groups along on time, Step in if someone is nervous"
+        ]
+      },
+      {
+        title: "Open Networking",
+        facilitatorScript: "This is your moment to shine. You belong in every leadership space.",
+        content: [
+          "Allow free conversation",
+          "Encourage participants to: Approach guests themselves, Ask deeper questions, Share ambitions, Practise confidence"
+        ]
+      },
+      {
+        title: "Group Reflection (Participants Only)",
+        facilitatorScript: "Networking is not about confidence — it is about connection.",
+        content: [
+          "After guests depart, gather participants in a circle"
+        ],
+        discussionQuestions: [
+          "Who did you connect with?",
+          "What did you learn?",
+          "What networking skill did you use today?",
+          "What opportunities opened for you?"
+        ]
+      },
+      {
+        title: "Journaling & Close",
+        facilitatorScript: "Next week is our final week — your celebration. You have grown, stretched, and stepped into leadership more than you know. Get ready for a beautiful closing ceremony.",
+        content: [],
+        journalPrompt: "What did this experience teach me about my leadership potential?"
+      }
+    ]
+  },
+  {
+    weekNumber: 25,
+    title: "Celebration, Certificates & Alumni Network Launch",
+    duration: "4h30 hours",
+    month: "Impact, Networking & Legacy (May-June)",
+    learningOutcomes: [
+      "Celebrate their leadership growth",
+      "Reflect on their 6-month transformation",
+      "Strengthen group connection and sisterhood",
+      "Understand opportunities after the programme",
+      "Join the Women Leading Change Alumni Network",
+      "Receive their certificate of completion"
+    ],
+    materialsNeeded: [
+      "Certificates",
+      "Flowers (optional)",
+      "Music playlist",
+      "Refreshments",
+      "\"Leadership Wins\" cards",
+      "Pens",
+      "Photo backdrop or banner",
+      "Feedback forms",
+      "Alumni sign-up sheet"
+    ],
+    roomSetup: [
+      "Celebration atmosphere",
+      "Table for certificates",
+      "Chairs in a circle",
+      "Refreshment area",
+      "Photo area",
+      "Soft, uplifting background music"
+    ],
+    aboutSession: {
+      description: "This final session must feel emotional, empowering, proud, joyful, reflective, and connected. This is not simply a \"last session\" — it is a graduation, a recognition of growth, and the beginning of the Women Leading Change Alumni Network. Your role is to celebrate every woman, hold a warm space, honour the journey, highlight achievements, inspire future leadership, and send them off with confidence and community.",
+      whatWeWant: [
+        "Celebrate their personal and leadership growth",
+        "Reflect on their six-month transformation",
+        "Feel proud, seen, and recognised",
+        "Strengthen group connection and sisterhood",
+        "Understand opportunities beyond the programme",
+        "Join the Women Leading Change Alumni Network",
+        "Receive their certificate of completion"
+      ],
+      sessionFlow: [
+        "A warm, celebratory welcome with music",
+        "A reflective opening circle",
+        "Group reflection using \"Leadership Wins\" prompts",
+        "A personalised certificate ceremony",
+        "A short inspirational legacy speech",
+        "Introduction and launch of the Alumni Network",
+        "Final reflection and personal commitment",
+        "A joyful closing ceremony with photos and refreshments"
+      ],
+      facilitationStyle: [
+        "Warm, present, and emotionally attuned",
+        "Celebratory and affirming",
+        "Calm and grounded",
+        "Confident in holding emotion and joy",
+        "Intentional about honouring every woman",
+        "This is not a session to rush. Pauses, emotion, applause, and reflection are all welcome."
+      ]
+    },
+    sessionBreakdown: [
+      {
+        title: "Welcome & Celebration Atmosphere",
+        facilitatorScript: "Welcome to your Graduation Ceremony. Today we honour your bravery, your leadership, and your journey. You have shown up week after week with strength, honesty, and heart.",
+        content: [
+          "Play uplifting music as participants arrive"
+        ]
+      },
+      {
+        title: "Opening Reflection Circle",
+        facilitatorScript: "Each of you came into this programme with a story. Today, your story shines brighter.",
+        content: [
+          "Chairs in a circle",
+          "Prompt: \"What is one word that describes how you feel today?\"",
+          "(Expect words like proud, emotional, excited, grateful)"
+        ]
+      },
+      {
+        title: "Looking Back: Group Reflection",
+        facilitatorScript: "You have grown in ways you may not fully see yet. But look around — we see it in you.",
+        content: [
+          "Use the \"Leadership Wins\" cards",
+          "Allow time and emotion — this is powerful"
+        ],
+        discussionQuestions: [
+          "What was your biggest moment of growth in the last 6 months?",
+          "What fear did you overcome?",
+          "What did you learn about your leadership?",
+          "What surprised you about yourself?",
+          "What are you proudest of?"
+        ]
+      },
+      {
+        title: "Certificate Ceremony",
+        facilitatorScript: "You are a leader. This certificate marks your journey and your future.",
+        content: [
+          "Play warm music in the background",
+          "One by one, call participants to the front",
+          "When giving each certificate: Say their name, Then say one personalised sentence based on your observation",
+          "Examples: \"Your confidence has grown so beautifully.\", \"Your voice carries wisdom.\", \"You are a natural advocate.\", \"Your leadership inspires others.\"",
+          "Take a photo with each participant",
+          "Offer flowers or a small token (optional)"
+        ]
+      },
+      {
+        title: "Message of Legacy",
+        facilitatorScript: "You are now part of a growing movement of women who refuse to stay silent, who choose leadership, who choose courage. Your leadership does not end today — it begins today. Carry this confidence into your families, your workplaces, your communities, your city. You are Women Leading Change.",
+        content: [
+          "Give a short inspirational speech"
+        ]
+      },
+      {
+        title: "Alumni Network Launch",
+        facilitatorScript: "This network will carry you forward. Stay connected. Keep supporting each other. Leadership is a shared journey.",
+        content: [
+          "Explain that graduation is not the end — it is step 1 of a long community journey",
+          "Share: WhatsApp/Email Alumni group, Future leadership workshops, Opportunities with local organisations, Volunteer/internship options, Support for future campaigns or elections, Coaching and mentoring opportunities"
+        ]
+      },
+      {
+        title: "Final Reflection & Commitment",
+        facilitatorScript: "What commitment do you want to make to yourself as a leader this year?",
+        content: [
+          "Participants write in their journals",
+          "Go around the circle — everyone reads ONE sentence if they feel comfortable"
+        ],
+        journalPrompt: "What commitment do I want to make to myself as a leader this year?"
+      },
+      {
+        title: "Closing Ceremony",
+        facilitatorScript: "Women Leading Change is not a programme — it is a sisterhood. You entered as individuals. You leave as leaders.",
+        content: [
+          "Stand together in a circle",
+          "Invite the group to clap, hug, take group photos, and celebrate",
+          "End with music, photos, and refreshments",
+          "Celebrate them. Celebrate the journey. Celebrate the future."
+        ]
+      }
+    ]
   }
 ];
 

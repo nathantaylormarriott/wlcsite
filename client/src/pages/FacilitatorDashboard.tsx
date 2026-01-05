@@ -296,10 +296,10 @@ export default function FacilitatorDashboard() {
                 <CardHeader className="border-b border-slate-100 bg-slate-50/50 flex flex-row items-center justify-between gap-4">
                   <div>
                     <CardTitle>Facilitator Session Guides</CardTitle>
-                    <p className="text-sm text-slate-500">20-week facilitation curriculum</p>
+                    <p className="text-sm text-slate-500">25-week facilitation curriculum</p>
                   </div>
                   <div className="text-sm text-slate-600">
-                    <span className="font-semibold text-[#457B9D]">{facilitatorCompletions.length}</span> / 20 completed
+                    <span className="font-semibold text-[#457B9D]">{facilitatorCompletions.length}</span> / 25 completed
                   </div>
                 </CardHeader>
                 <CardContent className="p-0">

@@ -209,11 +209,11 @@ export default function Admin() {
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-medium text-slate-700">Module Completion Progress</span>
                       <span className="text-sm font-bold text-[#457B9D]">
-                        {facilitatorCompletions.length} / 20 modules
+                        {facilitatorCompletions.length} / 25 modules
                       </span>
                     </div>
                     <Progress 
-                      value={(facilitatorCompletions.length / 20) * 100} 
+                      value={(facilitatorCompletions.length / 25) * 100} 
                       className="h-3" 
                     />
                   </div>
