@@ -19,7 +19,10 @@ import { apiRequest } from "@/lib/queryClient";
 import loginBg from "@assets/FLORA-Image_Upscaling-e60ce984_1766284146925.webp";
 
 const loginSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email address" }),
+  email: z.string().min(1, { message: "Please enter your email" }).refine(
+    (val) => val === "demo" || z.string().email().safeParse(val).success,
+    { message: "Please enter a valid email address" }
+  ),
   password: z.string().min(1, { message: "Please enter your password" }),
 });
 
@@ -65,7 +68,7 @@ export default function Login() {
     setLoginLoading(true);
     
     try {
-      const res = await apiRequest("POST", "/api/auth/login", data);
+      const res = await apiRequest("POST", "/api/auth/login", { ...data, role: activeTab });
       const response = await res.json();
       
       if (response.success) {

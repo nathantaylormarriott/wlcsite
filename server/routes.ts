@@ -53,6 +53,25 @@ export async function registerRoutes(
 
   app.post(api.auth.userLogin.path, async (req, res) => {
     try {
+      const { email, password, role } = req.body;
+      
+      // Demo login - secret access for testing
+      if (email === "demo" && password === "demo") {
+        const demoRole = role === "facilitator" ? "facilitator" : "participant";
+        return res.json({ 
+          success: true, 
+          user: { 
+            id: -1, 
+            name: "Demo User",
+            email: "demo", 
+            password: "", 
+            role: demoRole as "participant" | "facilitator",
+            profilePhoto: null,
+            createdAt: new Date() 
+          } 
+        });
+      }
+      
       const input = userLoginSchema.parse(req.body);
       const user = await storage.getUserByEmail(input.email);
       
