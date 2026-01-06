@@ -75,21 +75,27 @@ export async function registerRoutes(
 
   app.post(api.users.create.path, async (req, res) => {
     try {
+      console.log("Creating user with data:", JSON.stringify(req.body));
       const input = api.users.create.input.parse(req.body);
       const existingUser = await storage.getUserByEmail(input.email);
       if (existingUser) {
-        return res.status(400).json({ message: "User already exists" });
+        return res.status(400).json({ message: "A user with this email already exists" });
       }
       const user = await storage.createUser(input);
+      console.log("User created successfully:", user.id);
       res.status(201).json({ ...user, password: "" });
-    } catch (err) {
+    } catch (err: any) {
+      console.error("Error creating user:", err);
       if (err instanceof z.ZodError) {
         return res.status(400).json({
           message: err.errors[0].message,
           field: err.errors[0].path.join('.'),
         });
       }
-      throw err;
+      if (err.code === '23505') {
+        return res.status(400).json({ message: "A user with this email already exists" });
+      }
+      return res.status(500).json({ message: err.message || "Failed to create user" });
     }
   });
 
