@@ -4,9 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { 
   Users, UserPlus, Trash2, KeyRound, Loader2, 
-  Search, X, Check, AlertCircle, Eye, ChevronRight, ArrowLeft, BookOpen, FileText, Download
+  Search, X, Check, AlertCircle, Eye, ChevronRight, ArrowLeft, BookOpen
 } from "lucide-react";
-import { jsPDF } from "jspdf";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -62,10 +61,6 @@ export default function Admin() {
   const [newUserEmail, setNewUserEmail] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
   const [newUserRole, setNewUserRole] = useState<"participant" | "facilitator">("participant");
-  
-  const [showReportModal, setShowReportModal] = useState(false);
-  const [selectedWeeks, setSelectedWeeks] = useState<number[]>([]);
-  const [reportParticipant, setReportParticipant] = useState<User | null>(null);
 
   const { data: users = [], isLoading } = useQuery<User[]>({
     queryKey: ["/api/users"],
@@ -88,156 +83,6 @@ export default function Admin() {
     queryKey: ["/api/facilitators", viewingFacilitator?.id, "completions"],
     enabled: !!viewingFacilitator?.id,
   });
-
-  const { data: reportSubmissions = [] } = useQuery<ModuleSubmission[]>({
-    queryKey: ["/api/users", reportParticipant?.id, "submissions"],
-    enabled: !!reportParticipant?.id,
-  });
-
-  const toggleWeekSelection = (weekNumber: number) => {
-    setSelectedWeeks(prev => 
-      prev.includes(weekNumber) 
-        ? prev.filter(w => w !== weekNumber)
-        : [...prev, weekNumber].sort((a, b) => a - b)
-    );
-  };
-
-  const selectAllWeeks = () => {
-    if (selectedWeeks.length === 25) {
-      setSelectedWeeks([]);
-    } else {
-      setSelectedWeeks(Array.from({ length: 25 }, (_, i) => i + 1));
-    }
-  };
-
-  const generatePDFReport = () => {
-    if (!reportParticipant || selectedWeeks.length === 0) return;
-
-    const doc = new jsPDF();
-    const pageWidth = doc.internal.pageSize.getWidth();
-    let yPosition = 20;
-
-    doc.setFontSize(20);
-    doc.setFont("helvetica", "bold");
-    doc.text("Women Leading Change", pageWidth / 2, yPosition, { align: "center" });
-    yPosition += 10;
-    
-    doc.setFontSize(14);
-    doc.setFont("helvetica", "normal");
-    doc.text("Module Submission Report", pageWidth / 2, yPosition, { align: "center" });
-    yPosition += 15;
-
-    doc.setFontSize(12);
-    doc.text(`Participant: ${reportParticipant.name}`, 20, yPosition);
-    yPosition += 7;
-    doc.text(`Email: ${reportParticipant.email}`, 20, yPosition);
-    yPosition += 7;
-    doc.text(`Report Generated: ${new Date().toLocaleDateString("en-GB")}`, 20, yPosition);
-    yPosition += 7;
-    doc.text(`Weeks Included: ${selectedWeeks.join(", ")}`, 20, yPosition);
-    yPosition += 15;
-
-    doc.setDrawColor(69, 123, 157);
-    doc.line(20, yPosition, pageWidth - 20, yPosition);
-    yPosition += 10;
-
-    selectedWeeks.forEach((weekNumber) => {
-      const submission = reportSubmissions.find(s => s.weekNumber === weekNumber);
-      const module = modules.find(m => m.weekNumber === weekNumber);
-
-      if (yPosition > 250) {
-        doc.addPage();
-        yPosition = 20;
-      }
-
-      doc.setFontSize(14);
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(69, 123, 157);
-      doc.text(`Week ${weekNumber}: ${module?.title || "Module"}`, 20, yPosition);
-      yPosition += 10;
-
-      doc.setFont("helvetica", "normal");
-      doc.setTextColor(0, 0, 0);
-      doc.setFontSize(10);
-
-      if (submission) {
-        if (submission.journalEntry) {
-          doc.setFont("helvetica", "bold");
-          doc.text("Journal Entry:", 20, yPosition);
-          yPosition += 6;
-          doc.setFont("helvetica", "normal");
-          const journalLines = doc.splitTextToSize(submission.journalEntry, pageWidth - 40);
-          journalLines.forEach((line: string) => {
-            if (yPosition > 270) {
-              doc.addPage();
-              yPosition = 20;
-            }
-            doc.text(line, 20, yPosition);
-            yPosition += 5;
-          });
-          yPosition += 5;
-        }
-
-        if (submission.leadershipGrowth && typeof submission.leadershipGrowth === "object") {
-          doc.setFont("helvetica", "bold");
-          doc.text("Leadership Growth Responses:", 20, yPosition);
-          yPosition += 6;
-          doc.setFont("helvetica", "normal");
-          const growthData = submission.leadershipGrowth as Record<string, string>;
-          Object.entries(growthData).forEach(([key, value]) => {
-            if (yPosition > 270) {
-              doc.addPage();
-              yPosition = 20;
-            }
-            const lines = doc.splitTextToSize(`${key}: ${value}`, pageWidth - 40);
-            lines.forEach((line: string) => {
-              doc.text(line, 20, yPosition);
-              yPosition += 5;
-            });
-          });
-          yPosition += 5;
-        }
-
-        if (submission.advocacyProject && typeof submission.advocacyProject === "object") {
-          doc.setFont("helvetica", "bold");
-          doc.text("Advocacy Project Responses:", 20, yPosition);
-          yPosition += 6;
-          doc.setFont("helvetica", "normal");
-          const projectData = submission.advocacyProject as Record<string, string>;
-          Object.entries(projectData).forEach(([key, value]) => {
-            if (yPosition > 270) {
-              doc.addPage();
-              yPosition = 20;
-            }
-            const lines = doc.splitTextToSize(`${key}: ${value}`, pageWidth - 40);
-            lines.forEach((line: string) => {
-              doc.text(line, 20, yPosition);
-              yPosition += 5;
-            });
-          });
-          yPosition += 5;
-        }
-      } else {
-        doc.setTextColor(128, 128, 128);
-        doc.text("No submission for this week.", 20, yPosition);
-        doc.setTextColor(0, 0, 0);
-        yPosition += 10;
-      }
-
-      yPosition += 10;
-    });
-
-    doc.save(`${reportParticipant.name.replace(/\s+/g, "_")}_Report_Weeks_${selectedWeeks.join("-")}.pdf`);
-    
-    toast({
-      title: "Report Downloaded",
-      description: `PDF report for ${reportParticipant.name} has been generated.`,
-    });
-
-    setShowReportModal(false);
-    setSelectedWeeks([]);
-    setReportParticipant(null);
-  };
 
   const createUserMutation = useMutation({
     mutationFn: async (data: { name: string; email: string; password: string; role: string }) => {
@@ -475,19 +320,6 @@ export default function Admin() {
                       value={(participantSubmissions.length / 25) * 100} 
                       className="h-3" 
                     />
-                  </div>
-                  <div className="mt-4">
-                    <Button
-                      onClick={() => {
-                        setReportParticipant(viewingParticipant);
-                        setShowReportModal(true);
-                      }}
-                      className="w-full bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white border border-white"
-                      data-testid="button-download-report"
-                    >
-                      <FileText className="h-4 w-4 mr-2" />
-                      Download PDF Report
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -906,97 +738,6 @@ export default function Admin() {
                 <Trash2 className="h-4 w-4 mr-2" />
               )}
               Delete Account
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={showReportModal} onOpenChange={(open) => {
-        setShowReportModal(open);
-        if (!open) {
-          setSelectedWeeks([]);
-          setReportParticipant(null);
-        }
-      }}>
-        <DialogContent className="sm:max-w-lg max-h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-[#457B9D]" />
-              Download PDF Report
-            </DialogTitle>
-            <DialogDescription>
-              Select the weeks to include in the report for {reportParticipant?.name}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="py-4">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-sm font-medium text-slate-700">
-                {selectedWeeks.length} week{selectedWeeks.length !== 1 ? "s" : ""} selected
-              </span>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={selectAllWeeks}
-                data-testid="button-select-all-weeks"
-              >
-                {selectedWeeks.length === 25 ? "Deselect All" : "Select All"}
-              </Button>
-            </div>
-            <div className="grid grid-cols-5 gap-2">
-              {Array.from({ length: 25 }, (_, i) => i + 1).map((weekNumber) => {
-                const hasSubmission = reportSubmissions.some(s => s.weekNumber === weekNumber);
-                const isSelected = selectedWeeks.includes(weekNumber);
-                return (
-                  <button
-                    key={weekNumber}
-                    onClick={() => toggleWeekSelection(weekNumber)}
-                    className={`
-                      p-2 rounded-lg text-sm font-medium transition-all
-                      ${isSelected 
-                        ? "bg-[#457B9D] text-white" 
-                        : hasSubmission
-                          ? "bg-green-100 text-green-700 hover:bg-green-200"
-                          : "bg-slate-100 text-slate-400 hover:bg-slate-200"
-                      }
-                    `}
-                    data-testid={`button-week-${weekNumber}`}
-                  >
-                    {weekNumber}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="mt-4 flex items-center gap-4 text-xs text-slate-500">
-              <div className="flex items-center gap-1">
-                <div className="w-3 h-3 rounded bg-green-100"></div>
-                <span>Has submission</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="w-3 h-3 rounded bg-slate-100"></div>
-                <span>No submission</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="w-3 h-3 rounded bg-[#457B9D]"></div>
-                <span>Selected</span>
-              </div>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => {
-              setShowReportModal(false);
-              setSelectedWeeks([]);
-              setReportParticipant(null);
-            }}>
-              Cancel
-            </Button>
-            <Button
-              onClick={generatePDFReport}
-              disabled={selectedWeeks.length === 0}
-              className="bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] text-white border border-white"
-              data-testid="button-generate-report"
-            >
-              <Download className="h-4 w-4 mr-2" />
-              Download Report
             </Button>
           </DialogFooter>
         </DialogContent>
