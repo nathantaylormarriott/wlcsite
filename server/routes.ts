@@ -288,6 +288,19 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/submissions/batch", async (req, res) => {
+    try {
+      const { userIds, weekNumbers } = req.body;
+      if (!Array.isArray(userIds) || !Array.isArray(weekNumbers)) {
+        return res.status(400).json({ message: "userIds and weekNumbers must be arrays" });
+      }
+      const submissions = await storage.getBatchSubmissions(userIds, weekNumbers);
+      res.json(submissions);
+    } catch (err) {
+      throw err;
+    }
+  });
+
   app.get("/api/facilitators", async (req, res) => {
     try {
       const facilitators = await storage.getFacilitators();

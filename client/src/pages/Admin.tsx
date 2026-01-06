@@ -4,8 +4,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { 
   Users, UserPlus, Trash2, KeyRound, Loader2, 
-  Search, X, Check, AlertCircle, Eye, ChevronRight, ArrowLeft, BookOpen
+  Search, X, Check, AlertCircle, Eye, ChevronRight, ArrowLeft, BookOpen, FileText, Download
 } from "lucide-react";
+import { jsPDF } from "jspdf";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -61,6 +62,10 @@ export default function Admin() {
   const [newUserEmail, setNewUserEmail] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
   const [newUserRole, setNewUserRole] = useState<"participant" | "facilitator">("participant");
+  
+  const [selectedParticipants, setSelectedParticipants] = useState<number[]>([]);
+  const [selectedWeeks, setSelectedWeeks] = useState<number[]>([]);
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
 
   const { data: users = [], isLoading } = useQuery<User[]>({
     queryKey: ["/api/users"],
@@ -166,6 +171,217 @@ export default function Admin() {
 
   const participantCount = users.filter((u) => u.role === "participant").length;
   const facilitatorCount = users.filter((u) => u.role === "facilitator").length;
+  const participants = users.filter((u) => u.role === "participant");
+
+  const toggleParticipant = (id: number) => {
+    setSelectedParticipants(prev => 
+      prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]
+    );
+  };
+
+  const toggleWeek = (week: number) => {
+    setSelectedWeeks(prev => 
+      prev.includes(week) ? prev.filter(w => w !== week) : [...prev, week]
+    );
+  };
+
+  const selectAllParticipants = () => {
+    if (selectedParticipants.length === participants.length) {
+      setSelectedParticipants([]);
+    } else {
+      setSelectedParticipants(participants.map(p => p.id));
+    }
+  };
+
+  const selectAllWeeks = () => {
+    if (selectedWeeks.length === 25) {
+      setSelectedWeeks([]);
+    } else {
+      setSelectedWeeks(Array.from({ length: 25 }, (_, i) => i + 1));
+    }
+  };
+
+  const generatePDFReport = async () => {
+    if (selectedParticipants.length === 0 || selectedWeeks.length === 0) {
+      toast({
+        title: "Selection Required",
+        description: "Please select at least one participant and one week.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsGeneratingPDF(true);
+    
+    try {
+      const res = await apiRequest("POST", "/api/submissions/batch", {
+        userIds: selectedParticipants,
+        weekNumbers: selectedWeeks.sort((a, b) => a - b),
+      });
+      const submissions = await res.json();
+
+      const doc = new jsPDF();
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 20;
+      const contentWidth = pageWidth - (margin * 2);
+      let yPosition = margin;
+
+      doc.setFontSize(20);
+      doc.setFont("helvetica", "bold");
+      doc.text("Women Leading Change", pageWidth / 2, yPosition, { align: "center" });
+      yPosition += 10;
+
+      doc.setFontSize(14);
+      doc.setFont("helvetica", "normal");
+      doc.text("Module Submission Report", pageWidth / 2, yPosition, { align: "center" });
+      yPosition += 8;
+
+      doc.setFontSize(10);
+      doc.text(`Generated: ${new Date().toLocaleDateString("en-GB")}`, pageWidth / 2, yPosition, { align: "center" });
+      yPosition += 15;
+
+      const groupedByUser: Record<string, typeof submissions> = {};
+      submissions.forEach((sub: any) => {
+        const userName = sub.user?.name || "Unknown";
+        if (!groupedByUser[userName]) {
+          groupedByUser[userName] = [];
+        }
+        groupedByUser[userName].push(sub);
+      });
+
+      Object.entries(groupedByUser).forEach(([userName, userSubs]: [string, any[]]) => {
+        if (yPosition > pageHeight - 50) {
+          doc.addPage();
+          yPosition = margin;
+        }
+
+        doc.setFillColor(69, 123, 157);
+        doc.rect(margin, yPosition, contentWidth, 10, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "bold");
+        doc.text(userName, margin + 5, yPosition + 7);
+        doc.setTextColor(0, 0, 0);
+        yPosition += 18;
+
+        userSubs.sort((a, b) => a.weekNumber - b.weekNumber).forEach((sub: any) => {
+          const moduleInfo = modules.find(m => m.weekNumber === sub.weekNumber);
+          
+          if (yPosition > pageHeight - 60) {
+            doc.addPage();
+            yPosition = margin;
+          }
+
+          doc.setFillColor(168, 218, 220);
+          doc.rect(margin, yPosition, contentWidth, 8, "F");
+          doc.setFontSize(11);
+          doc.setFont("helvetica", "bold");
+          doc.text(`Week ${sub.weekNumber}: ${moduleInfo?.title || "Module"}`, margin + 3, yPosition + 6);
+          yPosition += 12;
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10);
+
+          if (sub.leadershipGrowth && Object.keys(sub.leadershipGrowth).length > 0) {
+            if (yPosition > pageHeight - 40) {
+              doc.addPage();
+              yPosition = margin;
+            }
+            doc.setFont("helvetica", "bold");
+            doc.text("Leadership Growth:", margin, yPosition);
+            yPosition += 6;
+            doc.setFont("helvetica", "normal");
+            
+            Object.entries(sub.leadershipGrowth).forEach(([key, value]: [string, any]) => {
+              if (yPosition > pageHeight - 20) {
+                doc.addPage();
+                yPosition = margin;
+              }
+              const question = moduleInfo?.leadershipGrowthQuestions?.find((q: any) => q.id === key);
+              const questionText = question?.question || key;
+              const lines = doc.splitTextToSize(`Q: ${questionText}`, contentWidth - 5);
+              doc.text(lines, margin + 2, yPosition);
+              yPosition += lines.length * 5;
+              
+              const answerLines = doc.splitTextToSize(`A: ${value}`, contentWidth - 5);
+              doc.text(answerLines, margin + 2, yPosition);
+              yPosition += answerLines.length * 5 + 4;
+            });
+          }
+
+          if (sub.advocacyProject && Object.keys(sub.advocacyProject).length > 0) {
+            if (yPosition > pageHeight - 40) {
+              doc.addPage();
+              yPosition = margin;
+            }
+            doc.setFont("helvetica", "bold");
+            doc.text("Advocacy Project:", margin, yPosition);
+            yPosition += 6;
+            doc.setFont("helvetica", "normal");
+            
+            Object.entries(sub.advocacyProject).forEach(([key, value]: [string, any]) => {
+              if (yPosition > pageHeight - 20) {
+                doc.addPage();
+                yPosition = margin;
+              }
+              const question = moduleInfo?.advocacyProjectQuestions?.find((q: any) => q.id === key);
+              const questionText = question?.question || key;
+              const lines = doc.splitTextToSize(`Q: ${questionText}`, contentWidth - 5);
+              doc.text(lines, margin + 2, yPosition);
+              yPosition += lines.length * 5;
+              
+              const answerLines = doc.splitTextToSize(`A: ${value}`, contentWidth - 5);
+              doc.text(answerLines, margin + 2, yPosition);
+              yPosition += answerLines.length * 5 + 4;
+            });
+          }
+
+          if (sub.journalEntry) {
+            if (yPosition > pageHeight - 40) {
+              doc.addPage();
+              yPosition = margin;
+            }
+            doc.setFont("helvetica", "bold");
+            doc.text("Journal Entry:", margin, yPosition);
+            yPosition += 6;
+            doc.setFont("helvetica", "normal");
+            
+            const journalLines = doc.splitTextToSize(sub.journalEntry, contentWidth - 5);
+            doc.text(journalLines, margin + 2, yPosition);
+            yPosition += journalLines.length * 5 + 8;
+          }
+
+          yPosition += 5;
+        });
+
+        yPosition += 10;
+      });
+
+      if (Object.keys(groupedByUser).length === 0) {
+        doc.setFontSize(12);
+        doc.text("No submissions found for the selected participants and weeks.", margin, yPosition);
+      }
+
+      doc.save(`WLC_Module_Report_${new Date().toISOString().split("T")[0]}.pdf`);
+      
+      toast({
+        title: "Report Generated",
+        description: "Your PDF report has been downloaded.",
+      });
+
+      setSelectedParticipants([]);
+      setSelectedWeeks([]);
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to generate report",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGeneratingPDF(false);
+    }
+  };
 
   if (viewingFacilitator) {
     return (
@@ -568,6 +784,132 @@ export default function Admin() {
                     ))}
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="mt-8">
+            <Card className="border-0 shadow-xl bg-white rounded-2xl overflow-hidden">
+              <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 p-4 sm:p-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="p-3 bg-white/50 backdrop-blur-sm rounded-xl">
+                    <FileText className="h-6 w-6 text-[#457B9D]" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl font-bold text-slate-900">Download PDF Reports</CardTitle>
+                    <p className="text-sm text-slate-600 mt-1">Generate module submission reports for selected participants</p>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-4 sm:p-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <Label className="text-sm font-semibold text-slate-700">Select Participants</Label>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={selectAllParticipants}
+                        className="text-xs text-[#457B9D]"
+                        data-testid="button-select-all-participants"
+                      >
+                        {selectedParticipants.length === participants.length ? "Deselect All" : "Select All"}
+                      </Button>
+                    </div>
+                    <div className="border border-slate-200 rounded-xl max-h-48 overflow-y-auto">
+                      {participants.length === 0 ? (
+                        <div className="p-4 text-center text-slate-500 text-sm">
+                          No participants found
+                        </div>
+                      ) : (
+                        participants.map((participant) => (
+                          <div
+                            key={participant.id}
+                            onClick={() => toggleParticipant(participant.id)}
+                            className={`flex items-center gap-3 p-3 cursor-pointer transition-colors border-b border-slate-100 last:border-b-0 ${
+                              selectedParticipants.includes(participant.id) ? "bg-[#457B9D]/10" : "hover:bg-slate-50"
+                            }`}
+                            data-testid={`checkbox-participant-${participant.id}`}
+                          >
+                            <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
+                              selectedParticipants.includes(participant.id) 
+                                ? "bg-[#457B9D] border-[#457B9D]" 
+                                : "border-slate-300"
+                            }`}>
+                              {selectedParticipants.includes(participant.id) && (
+                                <Check className="h-3 w-3 text-white" />
+                              )}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-slate-900 text-sm truncate">{participant.name}</p>
+                              <p className="text-xs text-slate-500 truncate">{participant.email}</p>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 mt-2">
+                      {selectedParticipants.length} participant{selectedParticipants.length !== 1 ? "s" : ""} selected
+                    </p>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <Label className="text-sm font-semibold text-slate-700">Select Weeks</Label>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={selectAllWeeks}
+                        className="text-xs text-[#457B9D]"
+                        data-testid="button-select-all-weeks"
+                      >
+                        {selectedWeeks.length === 25 ? "Deselect All" : "Select All"}
+                      </Button>
+                    </div>
+                    <div className="border border-slate-200 rounded-xl p-3 max-h-48 overflow-y-auto">
+                      <div className="grid grid-cols-5 gap-2">
+                        {Array.from({ length: 25 }, (_, i) => i + 1).map((week) => (
+                          <button
+                            key={week}
+                            onClick={() => toggleWeek(week)}
+                            className={`p-2 rounded-lg text-sm font-medium transition-colors ${
+                              selectedWeeks.includes(week)
+                                ? "bg-[#457B9D] text-white"
+                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                            }`}
+                            data-testid={`button-week-${week}`}
+                          >
+                            {week}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-2">
+                      {selectedWeeks.length} week{selectedWeeks.length !== 1 ? "s" : ""} selected
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100">
+                  <Button
+                    onClick={generatePDFReport}
+                    disabled={isGeneratingPDF || selectedParticipants.length === 0 || selectedWeeks.length === 0}
+                    className="w-full sm:w-auto bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full"
+                    data-testid="button-generate-pdf"
+                  >
+                    {isGeneratingPDF ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Generating Report...
+                      </>
+                    ) : (
+                      <>
+                        <Download className="h-4 w-4 mr-2" />
+                        Download PDF Report
+                      </>
+                    )}
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </motion.div>

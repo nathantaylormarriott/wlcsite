@@ -1,6 +1,6 @@
 import { db } from "./db";
 import { users, moduleSubmissions, facilitatorModuleCompletions, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion } from "@shared/schema";
-import { eq, ne, and } from "drizzle-orm";
+import { eq, ne, and, inArray } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -16,6 +16,7 @@ export interface IStorage {
   getModuleSubmission(userId: number, weekNumber: number): Promise<ModuleSubmission | undefined>;
   createModuleSubmission(submission: InsertModuleSubmission): Promise<ModuleSubmission>;
   getAllSubmissionsForWeek(weekNumber: number): Promise<(ModuleSubmission & { user: User })[]>;
+  getBatchSubmissions(userIds: number[], weekNumbers: number[]): Promise<(ModuleSubmission & { user: User })[]>;
   
   getFacilitators(): Promise<User[]>;
   getFacilitatorModuleCompletions(facilitatorId: number): Promise<FacilitatorModuleCompletion[]>;
@@ -102,6 +103,28 @@ export class DatabaseStorage implements IStorage {
       .from(moduleSubmissions)
       .innerJoin(users, eq(moduleSubmissions.userId, users.id))
       .where(eq(moduleSubmissions.weekNumber, weekNumber));
+    
+    return submissions.map(s => ({
+      ...s.module_submissions,
+      user: s.users
+    }));
+  }
+
+  async getBatchSubmissions(userIds: number[], weekNumbers: number[]): Promise<(ModuleSubmission & { user: User })[]> {
+    if (userIds.length === 0 || weekNumbers.length === 0) {
+      return [];
+    }
+    const submissions = await db
+      .select()
+      .from(moduleSubmissions)
+      .innerJoin(users, eq(moduleSubmissions.userId, users.id))
+      .where(
+        and(
+          inArray(moduleSubmissions.userId, userIds),
+          inArray(moduleSubmissions.weekNumber, weekNumbers)
+        )
+      )
+      .orderBy(users.name, moduleSubmissions.weekNumber);
     
     return submissions.map(s => ({
       ...s.module_submissions,
