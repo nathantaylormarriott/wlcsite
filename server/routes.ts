@@ -51,9 +51,36 @@ export async function registerRoutes(
     }
   });
 
+  // Demo accounts for stakeholder quick access (not shown in admin panel)
+  const DEMO_ACCOUNTS = [
+    { email: "demo", password: "demo", role: "participant" as const, name: "Demo Participant" },
+    { email: "demo-facilitator", password: "demo", role: "facilitator" as const, name: "Demo Facilitator" },
+  ];
+
   app.post(api.auth.userLogin.path, async (req, res) => {
     try {
       const input = userLoginSchema.parse(req.body);
+      
+      // Check for demo accounts first
+      const demoAccount = DEMO_ACCOUNTS.find(
+        (demo) => demo.email.toLowerCase() === input.email.toLowerCase() && demo.password === input.password
+      );
+      
+      if (demoAccount) {
+        return res.json({
+          success: true,
+          user: {
+            id: demoAccount.role === "participant" ? -1 : -2,
+            name: demoAccount.name,
+            email: demoAccount.email,
+            password: "",
+            role: demoAccount.role,
+            profilePhoto: null,
+            createdAt: new Date()
+          }
+        });
+      }
+      
       const user = await storage.getUserByEmail(input.email);
       
       if (!user) {
