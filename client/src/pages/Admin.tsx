@@ -659,7 +659,133 @@ export default function Admin() {
             </Card>
           </motion.div>
 
-          <motion.div variants={itemVariants}>
+          <motion.div variants={itemVariants} className="mt-8">
+            <Card className="border-0 shadow-xl bg-white rounded-2xl overflow-hidden">
+              <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 p-4 sm:p-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="p-3 bg-white/50 backdrop-blur-sm rounded-xl">
+                    <FileText className="h-6 w-6 text-[#457B9D]" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl font-bold text-slate-900">Download PDF Reports</CardTitle>
+                    <p className="text-sm text-slate-600 mt-1">Generate module submission reports for selected participants</p>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-4 sm:p-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <Label className="text-sm font-semibold text-slate-700">Select Participants</Label>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={selectAllParticipants}
+                        className="text-xs text-[#457B9D]"
+                        data-testid="button-select-all-participants"
+                      >
+                        {selectedParticipants.length === participants.length ? "Deselect All" : "Select All"}
+                      </Button>
+                    </div>
+                    <div className="border border-slate-200 rounded-xl max-h-64 overflow-y-auto">
+                      {participants.length === 0 ? (
+                        <div className="p-4 text-center text-slate-500 text-sm">
+                          No participants found
+                        </div>
+                      ) : (
+                        participants.map((participant) => (
+                          <div
+                            key={participant.id}
+                            onClick={() => toggleParticipant(participant.id)}
+                            className={`flex items-center gap-3 p-3 cursor-pointer transition-colors border-b border-slate-100 last:border-b-0 ${
+                              selectedParticipants.includes(participant.id) ? "bg-[#457B9D]/10" : "hover:bg-slate-50"
+                            }`}
+                            data-testid={`checkbox-participant-${participant.id}`}
+                          >
+                            <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
+                              selectedParticipants.includes(participant.id) 
+                                ? "bg-[#457B9D] border-[#457B9D]" 
+                                : "border-slate-300"
+                            }`}>
+                              {selectedParticipants.includes(participant.id) && (
+                                <Check className="h-3 w-3 text-white" />
+                              )}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-slate-900 text-sm truncate">{participant.name}</p>
+                              <p className="text-xs text-slate-500 truncate">{participant.email}</p>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 mt-2">
+                      {selectedParticipants.length} participant{selectedParticipants.length !== 1 ? "s" : ""} selected
+                    </p>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <Label className="text-sm font-semibold text-slate-700">Select Weeks</Label>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={selectAllWeeks}
+                        className="text-xs text-[#457B9D]"
+                        data-testid="button-select-all-weeks"
+                      >
+                        {selectedWeeks.length === 25 ? "Deselect All" : "Select All"}
+                      </Button>
+                    </div>
+                    <div className="border border-slate-200 rounded-xl p-4">
+                      <div className="grid grid-cols-5 gap-3">
+                        {Array.from({ length: 25 }, (_, i) => i + 1).map((week) => (
+                          <button
+                            key={week}
+                            onClick={() => toggleWeek(week)}
+                            className={`p-3 rounded-lg text-sm font-semibold transition-colors ${
+                              selectedWeeks.includes(week)
+                                ? "bg-[#457B9D] text-white"
+                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                            }`}
+                            data-testid={`button-week-${week}`}
+                          >
+                            {week}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-2">
+                      {selectedWeeks.length} week{selectedWeeks.length !== 1 ? "s" : ""} selected
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100">
+                  <Button
+                    onClick={generatePDFReport}
+                    disabled={isGeneratingPDF || selectedParticipants.length === 0 || selectedWeeks.length === 0}
+                    className="w-full sm:w-auto bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full"
+                    data-testid="button-generate-pdf"
+                  >
+                    {isGeneratingPDF ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Generating Report...
+                      </>
+                    ) : (
+                      <>
+                        <Download className="h-4 w-4 mr-2" />
+                        Download PDF Report
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="mt-8">
             <Card className="border-0 shadow-xl bg-white rounded-2xl overflow-hidden">
               <CardHeader className="border-b border-slate-100 bg-slate-50/50 p-4 sm:p-6">
                 <div className="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
@@ -784,132 +910,6 @@ export default function Admin() {
                     ))}
                   </div>
                 )}
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="mt-8">
-            <Card className="border-0 shadow-xl bg-white rounded-2xl overflow-hidden">
-              <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 p-4 sm:p-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="p-3 bg-white/50 backdrop-blur-sm rounded-xl">
-                    <FileText className="h-6 w-6 text-[#457B9D]" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-xl font-bold text-slate-900">Download PDF Reports</CardTitle>
-                    <p className="text-sm text-slate-600 mt-1">Generate module submission reports for selected participants</p>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="p-4 sm:p-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <Label className="text-sm font-semibold text-slate-700">Select Participants</Label>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={selectAllParticipants}
-                        className="text-xs text-[#457B9D]"
-                        data-testid="button-select-all-participants"
-                      >
-                        {selectedParticipants.length === participants.length ? "Deselect All" : "Select All"}
-                      </Button>
-                    </div>
-                    <div className="border border-slate-200 rounded-xl max-h-48 overflow-y-auto">
-                      {participants.length === 0 ? (
-                        <div className="p-4 text-center text-slate-500 text-sm">
-                          No participants found
-                        </div>
-                      ) : (
-                        participants.map((participant) => (
-                          <div
-                            key={participant.id}
-                            onClick={() => toggleParticipant(participant.id)}
-                            className={`flex items-center gap-3 p-3 cursor-pointer transition-colors border-b border-slate-100 last:border-b-0 ${
-                              selectedParticipants.includes(participant.id) ? "bg-[#457B9D]/10" : "hover:bg-slate-50"
-                            }`}
-                            data-testid={`checkbox-participant-${participant.id}`}
-                          >
-                            <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
-                              selectedParticipants.includes(participant.id) 
-                                ? "bg-[#457B9D] border-[#457B9D]" 
-                                : "border-slate-300"
-                            }`}>
-                              {selectedParticipants.includes(participant.id) && (
-                                <Check className="h-3 w-3 text-white" />
-                              )}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="font-medium text-slate-900 text-sm truncate">{participant.name}</p>
-                              <p className="text-xs text-slate-500 truncate">{participant.email}</p>
-                            </div>
-                          </div>
-                        ))
-                      )}
-                    </div>
-                    <p className="text-xs text-slate-500 mt-2">
-                      {selectedParticipants.length} participant{selectedParticipants.length !== 1 ? "s" : ""} selected
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <Label className="text-sm font-semibold text-slate-700">Select Weeks</Label>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={selectAllWeeks}
-                        className="text-xs text-[#457B9D]"
-                        data-testid="button-select-all-weeks"
-                      >
-                        {selectedWeeks.length === 25 ? "Deselect All" : "Select All"}
-                      </Button>
-                    </div>
-                    <div className="border border-slate-200 rounded-xl p-3 max-h-48 overflow-y-auto">
-                      <div className="grid grid-cols-5 gap-2">
-                        {Array.from({ length: 25 }, (_, i) => i + 1).map((week) => (
-                          <button
-                            key={week}
-                            onClick={() => toggleWeek(week)}
-                            className={`p-2 rounded-lg text-sm font-medium transition-colors ${
-                              selectedWeeks.includes(week)
-                                ? "bg-[#457B9D] text-white"
-                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                            }`}
-                            data-testid={`button-week-${week}`}
-                          >
-                            {week}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-xs text-slate-500 mt-2">
-                      {selectedWeeks.length} week{selectedWeeks.length !== 1 ? "s" : ""} selected
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <Button
-                    onClick={generatePDFReport}
-                    disabled={isGeneratingPDF || selectedParticipants.length === 0 || selectedWeeks.length === 0}
-                    className="w-full sm:w-auto bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full"
-                    data-testid="button-generate-pdf"
-                  >
-                    {isGeneratingPDF ? (
-                      <>
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                        Generating Report...
-                      </>
-                    ) : (
-                      <>
-                        <Download className="h-4 w-4 mr-2" />
-                        Download PDF Report
-                      </>
-                    )}
-                  </Button>
-                </div>
               </CardContent>
             </Card>
           </motion.div>
