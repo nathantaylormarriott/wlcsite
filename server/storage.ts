@@ -1,6 +1,6 @@
 import { db } from "./db";
-import { users, moduleSubmissions, facilitatorModuleCompletions, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion } from "@shared/schema";
-import { eq, ne, and, inArray } from "drizzle-orm";
+import { users, moduleSubmissions, facilitatorModuleCompletions, participantFeedback, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion, type ParticipantFeedback, type InsertParticipantFeedback } from "@shared/schema";
+import { eq, ne, and, inArray, desc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -22,6 +22,9 @@ export interface IStorage {
   getFacilitatorModuleCompletions(facilitatorId: number): Promise<FacilitatorModuleCompletion[]>;
   getFacilitatorModuleCompletion(facilitatorId: number, weekNumber: number): Promise<FacilitatorModuleCompletion | undefined>;
   createFacilitatorModuleCompletion(completion: InsertFacilitatorModuleCompletion): Promise<FacilitatorModuleCompletion>;
+  
+  getParticipantFeedback(participantId: number): Promise<(ParticipantFeedback & { facilitator: User })[]>;
+  createParticipantFeedback(feedback: InsertParticipantFeedback): Promise<ParticipantFeedback>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -159,6 +162,25 @@ export class DatabaseStorage implements IStorage {
 
   async createFacilitatorModuleCompletion(completion: InsertFacilitatorModuleCompletion): Promise<FacilitatorModuleCompletion> {
     const [result] = await db.insert(facilitatorModuleCompletions).values(completion).returning();
+    return result;
+  }
+
+  async getParticipantFeedback(participantId: number): Promise<(ParticipantFeedback & { facilitator: User })[]> {
+    const feedback = await db
+      .select()
+      .from(participantFeedback)
+      .innerJoin(users, eq(participantFeedback.facilitatorId, users.id))
+      .where(eq(participantFeedback.participantId, participantId))
+      .orderBy(desc(participantFeedback.submittedAt));
+    
+    return feedback.map(f => ({
+      ...f.participant_feedback,
+      facilitator: f.users
+    }));
+  }
+
+  async createParticipantFeedback(feedback: InsertParticipantFeedback): Promise<ParticipantFeedback> {
+    const [result] = await db.insert(participantFeedback).values(feedback).returning();
     return result;
   }
 }

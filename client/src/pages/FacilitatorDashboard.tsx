@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect, useRef } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
@@ -9,14 +9,22 @@ import {
   ChevronRight,
   Eye,
   Search,
-  CheckCircle2
+  CheckCircle2,
+  Camera,
+  MessageCircle,
+  Send,
+  Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { User as UserType, ModuleSubmission, ModuleContent, FacilitatorModuleContent, FacilitatorModuleCompletion } from "@shared/schema";
 
 const containerVariants = {
@@ -37,6 +45,10 @@ export default function FacilitatorDashboard() {
   const [user, setUser] = useState<UserType | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedParticipant, setSelectedParticipant] = useState<UserType | null>(null);
+  const [feedbackText, setFeedbackText] = useState("");
+  const [feedbackWeek, setFeedbackWeek] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     const stored = localStorage.getItem("user");
@@ -51,6 +63,89 @@ export default function FacilitatorDashboard() {
       setLocation("/login");
     }
   }, [setLocation]);
+
+  const uploadPhotoMutation = useMutation({
+    mutationFn: async (photoData: string) => {
+      const res = await apiRequest("PATCH", `/api/users/${user?.id}/profile-photo`, { profilePhoto: photoData });
+      return res.json();
+    },
+    onSuccess: (updatedUser) => {
+      setUser(updatedUser);
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      toast({
+        title: "Photo Updated",
+        description: "Your profile photo has been updated successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Upload Failed",
+        description: "Failed to upload profile photo. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const submitFeedbackMutation = useMutation({
+    mutationFn: async (data: { participantId: number; facilitatorId: number; weekNumber: number; feedback: string }) => {
+      const res = await apiRequest("POST", "/api/feedback", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      setFeedbackText("");
+      setFeedbackWeek("");
+      toast({
+        title: "Feedback Submitted",
+        description: "Your feedback has been sent to the participant.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Submission Failed",
+        description: "Failed to submit feedback. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (file.size > 2 * 1024 * 1024) {
+      toast({
+        title: "File Too Large",
+        description: "Please choose an image smaller than 2MB.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = reader.result as string;
+      uploadPhotoMutation.mutate(base64);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSubmitFeedback = () => {
+    if (!selectedParticipant || !user || !feedbackWeek || !feedbackText.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please select a week and enter your feedback.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    submitFeedbackMutation.mutate({
+      participantId: selectedParticipant.id,
+      facilitatorId: user.id,
+      weekNumber: parseInt(feedbackWeek, 10),
+      feedback: feedbackText.trim(),
+    });
+  };
 
   const { data: participants = [] } = useQuery<UserType[]>({
     queryKey: ["/api/participants"],
@@ -130,12 +225,43 @@ export default function FacilitatorDashboard() {
         <motion.section variants={itemVariants} className="mb-8">
           <Card className="border-0 shadow-xl bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 rounded-2xl overflow-hidden">
             <CardContent className="p-6 sm:p-8">
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-slate-800">
-                Welcome back, {user.name.split(' ')[0]}!
-              </h1>
-              <p className="text-slate-600 mb-4">
-                As a facilitator, you can view participant progress and their weekly submissions.
-              </p>
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div className="flex-1">
+                  <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-slate-800">
+                    Welcome back, {user.name.split(' ')[0]}!
+                  </h1>
+                  <p className="text-slate-600">
+                    As a facilitator, you can view participant progress and provide weekly feedback.
+                  </p>
+                </div>
+                <div className="relative">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    className="hidden"
+                    data-testid="input-profile-photo"
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadPhotoMutation.isPending || user.id === -1}
+                    className="bg-white/70 backdrop-blur-sm border-white text-slate-700 hover:bg-white/90"
+                    data-testid="button-upload-photo"
+                  >
+                    {uploadPhotoMutation.isPending ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <>
+                        <Camera className="h-4 w-4 mr-2" />
+                        {user.profilePhoto ? "Change Photo" : "Upload Photo"}
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
               <div className="flex items-center gap-6">
                 <div className="flex items-center gap-2 text-[#457B9D]">
                   <Users className="h-5 w-5" />
@@ -243,9 +369,51 @@ export default function FacilitatorDashboard() {
                         />
                       </div>
                     </CardHeader>
-                    <CardContent className="p-4 max-h-[400px] overflow-y-auto">
+                    <CardContent className="p-4">
+                      <div className="mb-6 p-4 bg-gradient-to-br from-[#A8DADC]/20 to-[#E6A697]/10 rounded-xl border border-[#457B9D]/10">
+                        <div className="flex items-center gap-2 mb-3">
+                          <MessageCircle className="h-4 w-4 text-[#457B9D]" />
+                          <h4 className="font-medium text-slate-900">Submit Weekly Feedback</h4>
+                        </div>
+                        <div className="space-y-3">
+                          <Select value={feedbackWeek} onValueChange={setFeedbackWeek}>
+                            <SelectTrigger className="bg-white" data-testid="select-feedback-week">
+                              <SelectValue placeholder="Select week..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({ length: 25 }, (_, i) => i + 1).map((week) => (
+                                <SelectItem key={week} value={week.toString()}>
+                                  Week {week}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <Textarea
+                            placeholder="Write your feedback for this participant..."
+                            value={feedbackText}
+                            onChange={(e) => setFeedbackText(e.target.value)}
+                            className="bg-white resize-none"
+                            rows={3}
+                            data-testid="textarea-feedback"
+                          />
+                          <Button
+                            onClick={handleSubmitFeedback}
+                            disabled={submitFeedbackMutation.isPending || !feedbackWeek || !feedbackText.trim() || user?.id === -1}
+                            className="w-full bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full"
+                            data-testid="button-submit-feedback"
+                          >
+                            {submitFeedbackMutation.isPending ? (
+                              <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                            ) : (
+                              <Send className="h-4 w-4 mr-2" />
+                            )}
+                            Send Feedback
+                          </Button>
+                        </div>
+                      </div>
+
                       <h4 className="font-medium text-slate-900 mb-3">Weekly Submissions</h4>
-                      <div className="space-y-2">
+                      <div className="space-y-2 max-h-[300px] overflow-y-auto">
                         {modules.slice(0, 25).map((module) => {
                           const submission = selectedSubmissions.find(s => s.weekNumber === module.weekNumber);
                           return (

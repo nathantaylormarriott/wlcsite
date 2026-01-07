@@ -2,7 +2,7 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api, adminLoginSchema, userLoginSchema, resetPasswordSchema } from "@shared/routes";
-import { insertModuleSubmissionSchema, insertFacilitatorModuleCompletionSchema } from "@shared/schema";
+import { insertModuleSubmissionSchema, insertFacilitatorModuleCompletionSchema, insertParticipantFeedbackSchema } from "@shared/schema";
 import { moduleContent, getModuleContent } from "@shared/moduleContent";
 import { facilitatorModuleContent, getFacilitatorModuleContent } from "@shared/facilitatorModuleContent";
 import { z } from "zod";
@@ -192,6 +192,26 @@ export async function registerRoutes(
     }
   });
 
+  app.patch("/api/users/:id/profile-photo", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid user ID" });
+      }
+      const { profilePhoto } = req.body;
+      if (typeof profilePhoto !== "string") {
+        return res.status(400).json({ message: "Invalid profile photo data" });
+      }
+      const user = await storage.updateUserProfilePhoto(id, profilePhoto);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ ...user, password: "" });
+    } catch (err) {
+      throw err;
+    }
+  });
+
   app.get("/api/participants", async (req, res) => {
     try {
       const participants = await storage.getParticipants();
@@ -356,6 +376,35 @@ export async function registerRoutes(
       }
       const completion = await storage.createFacilitatorModuleCompletion(input);
       res.status(201).json(completion);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
+  app.get("/api/feedback/:participantId", async (req, res) => {
+    try {
+      const participantId = parseInt(req.params.participantId, 10);
+      if (isNaN(participantId)) {
+        return res.status(400).json({ message: "Invalid participant ID" });
+      }
+      const feedback = await storage.getParticipantFeedback(participantId);
+      res.json(feedback.map(f => ({
+        ...f,
+        facilitator: { ...f.facilitator, password: "" }
+      })));
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.post("/api/feedback", async (req, res) => {
+    try {
+      const input = insertParticipantFeedbackSchema.parse(req.body);
+      const feedback = await storage.createParticipantFeedback(input);
+      res.status(201).json(feedback);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });

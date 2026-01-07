@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
   User, 
@@ -9,13 +9,19 @@ import {
   CheckCircle2, 
   LogOut,
   Camera,
-  ChevronRight
+  ChevronRight,
+  MessageCircle,
+  ChevronDown,
+  ChevronUp,
+  Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import type { User as UserType, ModuleSubmission, ModuleContent } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import type { User as UserType, ModuleSubmission, ModuleContent, ParticipantFeedback } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,9 +36,16 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } }
 };
 
+interface FeedbackWithFacilitator extends ParticipantFeedback {
+  facilitator: UserType;
+}
+
 export default function ParticipantDashboard() {
   const [, setLocation] = useLocation();
   const [user, setUser] = useState<UserType | null>(null);
+  const [showAllFeedback, setShowAllFeedback] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     const stored = localStorage.getItem("user");
@@ -56,6 +69,54 @@ export default function ParticipantDashboard() {
   const { data: modules = [] } = useQuery<ModuleContent[]>({
     queryKey: ["/api/modules"],
   });
+
+  const { data: feedback = [] } = useQuery<FeedbackWithFacilitator[]>({
+    queryKey: ["/api/feedback", user?.id],
+    enabled: !!user?.id && user.id !== -1,
+  });
+
+  const uploadPhotoMutation = useMutation({
+    mutationFn: async (photoData: string) => {
+      const res = await apiRequest("PATCH", `/api/users/${user?.id}/profile-photo`, { profilePhoto: photoData });
+      return res.json();
+    },
+    onSuccess: (updatedUser) => {
+      setUser(updatedUser);
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      toast({
+        title: "Photo Updated",
+        description: "Your profile photo has been updated successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Upload Failed",
+        description: "Failed to upload profile photo. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    if (file.size > 2 * 1024 * 1024) {
+      toast({
+        title: "File Too Large",
+        description: "Please choose an image smaller than 2MB.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = reader.result as string;
+      uploadPhotoMutation.mutate(base64);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const completedWeeks = submissions.map(s => s.weekNumber);
   const progressPercentage = (completedWeeks.length / 25) * 100;
@@ -116,12 +177,43 @@ export default function ParticipantDashboard() {
         <motion.section variants={itemVariants} className="mb-8">
           <Card className="border-0 shadow-xl bg-gradient-to-br from-[#A8DADC] via-[#c5e8e9] to-[#E6A697]/30 rounded-2xl overflow-hidden">
             <CardContent className="p-6 sm:p-8">
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-slate-800">
-                Welcome back, {user.name.split(' ')[0]}!
-              </h1>
-              <p className="text-slate-600 mb-6">
-                Continue your leadership journey with Women Leading Change. You're making great progress!
-              </p>
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div className="flex-1">
+                  <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-slate-800">
+                    Welcome back, {user.name.split(' ')[0]}!
+                  </h1>
+                  <p className="text-slate-600">
+                    Continue your leadership journey with Women Leading Change. You're making great progress!
+                  </p>
+                </div>
+                <div className="relative">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    className="hidden"
+                    data-testid="input-profile-photo"
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadPhotoMutation.isPending || user.id === -1}
+                    className="bg-white/70 backdrop-blur-sm border-white text-slate-700 hover:bg-white/90"
+                    data-testid="button-upload-photo"
+                  >
+                    {uploadPhotoMutation.isPending ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <>
+                        <Camera className="h-4 w-4 mr-2" />
+                        {user.profilePhoto ? "Change Photo" : "Upload Photo"}
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
               
               <div className="bg-white/50 backdrop-blur-sm rounded-xl p-4">
                 <div className="flex items-center justify-between mb-2">
@@ -133,6 +225,57 @@ export default function ParticipantDashboard() {
                   {completedWeeks.length} of 25 weeks completed
                 </p>
               </div>
+
+              {feedback.length > 0 && (
+                <div className="mt-4 bg-white/50 backdrop-blur-sm rounded-xl p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <MessageCircle className="h-4 w-4 text-[#457B9D]" />
+                      <span className="text-sm font-medium text-slate-700">Facilitator Feedback</span>
+                    </div>
+                    {feedback.length > 1 && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowAllFeedback(!showAllFeedback)}
+                        className="text-xs text-[#457B9D]"
+                        data-testid="button-toggle-feedback"
+                      >
+                        {showAllFeedback ? (
+                          <>Hide Older <ChevronUp className="h-3 w-3 ml-1" /></>
+                        ) : (
+                          <>View All ({feedback.length}) <ChevronDown className="h-3 w-3 ml-1" /></>
+                        )}
+                      </Button>
+                    )}
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {(showAllFeedback ? feedback : feedback.slice(0, 1)).map((fb, idx) => (
+                      <div
+                        key={fb.id}
+                        className={`p-3 rounded-lg ${idx === 0 && !showAllFeedback ? "bg-[#457B9D]/10 border border-[#457B9D]/20" : "bg-slate-50"}`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-semibold text-[#457B9D]">Week {fb.weekNumber}</span>
+                            {idx === 0 && !showAllFeedback && (
+                              <span className="text-[10px] bg-[#457B9D] text-white px-2 py-0.5 rounded-full">Latest</span>
+                            )}
+                          </div>
+                          <span className="text-xs text-slate-400">
+                            {fb.submittedAt ? new Date(fb.submittedAt).toLocaleDateString("en-GB") : ""}
+                          </span>
+                        </div>
+                        <p className="text-sm text-slate-700">{fb.feedback}</p>
+                        <p className="text-xs text-slate-500 mt-2">
+                          From: {fb.facilitator?.name || "Facilitator"}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
         </motion.section>
