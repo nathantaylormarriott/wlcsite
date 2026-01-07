@@ -105,3 +105,20 @@ export interface ActivityItem {
   name: string;
   instructions: string[];
 }
+
+export const participantFeedback = pgTable("participant_feedback", {
+  id: serial("id").primaryKey(),
+  participantId: integer("participant_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  facilitatorId: integer("facilitator_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  weekNumber: integer("week_number").notNull(),
+  feedback: text("feedback").notNull(),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+});
+
+export const insertParticipantFeedbackSchema = createInsertSchema(participantFeedback).omit({
+  id: true,
+  submittedAt: true,
+});
+
+export type ParticipantFeedback = typeof participantFeedback.$inferSelect;
+export type InsertParticipantFeedback = z.infer<typeof insertParticipantFeedbackSchema>;

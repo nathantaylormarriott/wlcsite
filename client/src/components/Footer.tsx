@@ -134,7 +134,7 @@ export function Footer() {
               <img 
                 src={auroraMediaLogo} 
                 alt="Aurora Media" 
-                className="h-8 md:h-10 w-auto object-contain object-left -mt-[4px]"
+                className="h-10 w-auto object-contain object-left -mt-[4px]"
               />
             </div>
           </div>
