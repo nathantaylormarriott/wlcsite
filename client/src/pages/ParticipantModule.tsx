@@ -71,6 +71,21 @@ export default function ParticipantModule() {
     enabled: !!user?.id && !!weekNumber,
   });
 
+  // Populate form with existing submission data when viewing completed weeks
+  useEffect(() => {
+    if (existingSubmission) {
+      if (existingSubmission.leadershipGrowth) {
+        setLeadershipAnswers(existingSubmission.leadershipGrowth as Record<string, any>);
+      }
+      if (existingSubmission.advocacyProject) {
+        setAdvocacyAnswers(existingSubmission.advocacyProject as Record<string, any>);
+      }
+      if (existingSubmission.journalEntry) {
+        setJournalEntry(existingSubmission.journalEntry);
+      }
+    }
+  }, [existingSubmission]);
+
   const submitMutation = useMutation({
     mutationFn: async (data: any) => {
       const res = await apiRequest("POST", "/api/submissions", data);
