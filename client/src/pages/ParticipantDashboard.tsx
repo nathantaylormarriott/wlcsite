@@ -267,7 +267,7 @@ export default function ParticipantDashboard() {
                             {fb.submittedAt ? new Date(fb.submittedAt).toLocaleDateString("en-GB") : ""}
                           </span>
                         </div>
-                        <p className="text-sm text-slate-700">{fb.feedback}</p>
+                        <p className="text-sm text-slate-700 whitespace-pre-wrap">{fb.feedback}</p>
                         <p className="text-xs text-slate-500 mt-2">
                           From: {fb.facilitator?.name || "Facilitator"}
                         </p>
