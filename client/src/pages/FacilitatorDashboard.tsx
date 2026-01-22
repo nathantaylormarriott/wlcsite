@@ -25,7 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import type { User as UserType, ModuleSubmission, ModuleContent, FacilitatorModuleContent, FacilitatorModuleCompletion } from "@shared/schema";
+import type { User as UserType, ModuleSubmission, ModuleContent, FacilitatorModuleContent, FacilitatorModuleCompletion, ParticipantFeedback } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -94,6 +94,10 @@ export default function FacilitatorDashboard() {
     onSuccess: () => {
       setFeedbackText("");
       setFeedbackWeek("");
+      // Invalidate feedback cache to update the indicator
+      if (selectedParticipant) {
+        queryClient.invalidateQueries({ queryKey: ["/api/feedback", selectedParticipant.id] });
+      }
       toast({
         title: "Feedback Submitted",
         description: "Your feedback has been sent to the participant.",
@@ -168,6 +172,17 @@ export default function FacilitatorDashboard() {
     queryKey: ["/api/users", selectedParticipant?.id, "submissions"],
     enabled: !!selectedParticipant?.id,
   });
+
+  // Fetch feedback given by this facilitator to the selected participant
+  const { data: participantFeedback = [] } = useQuery<ParticipantFeedback[]>({
+    queryKey: ["/api/feedback", selectedParticipant?.id],
+    enabled: !!selectedParticipant?.id,
+  });
+
+  // Get weeks where this facilitator has given feedback
+  const feedbackWeeks = participantFeedback
+    .filter(fb => fb.facilitatorId === user?.id)
+    .map(fb => fb.weekNumber);
 
   const filteredParticipants = participants.filter((p) =>
     p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -416,6 +431,7 @@ export default function FacilitatorDashboard() {
                       <div className="space-y-2 max-h-[300px] overflow-y-auto">
                         {modules.slice(0, 25).map((module) => {
                           const submission = selectedSubmissions.find(s => s.weekNumber === module.weekNumber);
+                          const hasFeedback = feedbackWeeks.includes(module.weekNumber);
                           return (
                             <div
                               key={module.weekNumber}
@@ -428,12 +444,20 @@ export default function FacilitatorDashboard() {
                                 <p className="text-xs text-slate-500">{module.tagline}</p>
                               </div>
                               {submission ? (
-                                <Link href={`/facilitator/submission/${selectedParticipant.id}/${module.weekNumber}`}>
-                                  <Button size="sm" variant="outline" className="text-[#457B9D]">
-                                    <Eye className="h-4 w-4 mr-1" />
-                                    View
-                                  </Button>
-                                </Link>
+                                <div className="flex items-center gap-2">
+                                  {hasFeedback && (
+                                    <span className="flex items-center gap-1 text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">
+                                      <MessageCircle className="h-3 w-3" />
+                                      Feedback sent
+                                    </span>
+                                  )}
+                                  <Link href={`/facilitator/submission/${selectedParticipant.id}/${module.weekNumber}`}>
+                                    <Button size="sm" variant="outline" className="text-[#457B9D]">
+                                      <Eye className="h-4 w-4 mr-1" />
+                                      View
+                                    </Button>
+                                  </Link>
+                                </div>
                               ) : (
                                 <span className="text-xs text-slate-400">Not submitted</span>
                               )}
