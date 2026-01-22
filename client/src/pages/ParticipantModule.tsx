@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Link, useLocation, useParams } from "wouter";
@@ -10,7 +10,8 @@ import {
   Target,
   Send,
   Loader2,
-  CheckCircle2
+  CheckCircle2,
+  Save
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,20 +47,76 @@ export default function ParticipantModule() {
   const [leadershipAnswers, setLeadershipAnswers] = useState<Record<string, any>>({});
   const [advocacyAnswers, setAdvocacyAnswers] = useState<Record<string, any>>({});
   const [journalEntry, setJournalEntry] = useState("");
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const initialLoadRef = useRef(true);
 
+  const getDraftKey = useCallback((userId: number) => `draft_week_${weekNumber}_user_${userId}`, [weekNumber]);
+
+  // Load draft from localStorage on mount
   useEffect(() => {
     const stored = localStorage.getItem("user");
     if (stored) {
       const parsed = JSON.parse(stored);
       if (parsed.role === "participant") {
         setUser(parsed);
+        // Load draft if exists
+        const draftKey = `draft_week_${weekNumber}_user_${parsed.id}`;
+        const draft = localStorage.getItem(draftKey);
+        if (draft) {
+          try {
+            const draftData = JSON.parse(draft);
+            if (draftData.leadershipAnswers) setLeadershipAnswers(draftData.leadershipAnswers);
+            if (draftData.advocacyAnswers) setAdvocacyAnswers(draftData.advocacyAnswers);
+            if (draftData.journalEntry) setJournalEntry(draftData.journalEntry);
+          } catch (e) {
+            console.error("Failed to load draft");
+          }
+        }
       } else {
         setLocation("/login");
       }
     } else {
       setLocation("/login");
     }
-  }, [setLocation]);
+  }, [setLocation, weekNumber]);
+
+  // Auto-save to localStorage with debounce
+  const saveDraft = useCallback(() => {
+    if (!user || initialLoadRef.current) return;
+    
+    setSaveStatus("saving");
+    const draftData = {
+      leadershipAnswers,
+      advocacyAnswers,
+      journalEntry,
+      savedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(getDraftKey(user.id), JSON.stringify(draftData));
+    
+    setTimeout(() => setSaveStatus("saved"), 300);
+    setTimeout(() => setSaveStatus("idle"), 2000);
+  }, [user, leadershipAnswers, advocacyAnswers, journalEntry, getDraftKey]);
+
+  // Debounced auto-save
+  useEffect(() => {
+    if (initialLoadRef.current) {
+      initialLoadRef.current = false;
+      return;
+    }
+    
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+    }
+    
+    saveTimeoutRef.current = setTimeout(saveDraft, 1000);
+    
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
+  }, [leadershipAnswers, advocacyAnswers, journalEntry, saveDraft]);
 
   const { data: module, isLoading: moduleLoading } = useQuery<ModuleContent>({
     queryKey: ["/api/modules", weekNumber],
@@ -92,6 +149,10 @@ export default function ParticipantModule() {
       return res.json();
     },
     onSuccess: () => {
+      // Clear draft on successful submission
+      if (user) {
+        localStorage.removeItem(getDraftKey(user.id));
+      }
       queryClient.invalidateQueries({ queryKey: ["/api/users", user?.id, "submissions"] });
       toast({
         title: "Submission Successful!",
@@ -369,7 +430,22 @@ export default function ParticipantModule() {
         </motion.section>
 
         {!existingSubmission && (
-          <motion.section variants={itemVariants}>
+          <motion.section variants={itemVariants} className="space-y-3">
+            {saveStatus !== "idle" && (
+              <div className="flex items-center justify-center gap-2 text-sm text-slate-500">
+                {saveStatus === "saving" ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Saving draft...</span>
+                  </>
+                ) : (
+                  <>
+                    <Save className="h-4 w-4 text-green-500" />
+                    <span className="text-green-600">Draft saved</span>
+                  </>
+                )}
+              </div>
+            )}
             <Button
               onClick={handleSubmit}
               disabled={submitMutation.isPending}
