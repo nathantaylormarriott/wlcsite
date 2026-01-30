@@ -11,7 +11,10 @@ import {
   Send,
   Loader2,
   CheckCircle2,
-  Save
+  Save,
+  ClipboardList,
+  BarChart3,
+  MessageSquare
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -47,6 +50,8 @@ export default function ParticipantModule() {
   const [leadershipAnswers, setLeadershipAnswers] = useState<Record<string, any>>({});
   const [advocacyAnswers, setAdvocacyAnswers] = useState<Record<string, any>>({});
   const [journalEntry, setJournalEntry] = useState("");
+  const [surveyAnswers, setSurveyAnswers] = useState<Record<string, any>>({});
+  const [sessionReflectionAnswers, setSessionReflectionAnswers] = useState<Record<string, any>>({});
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const initialLoadRef = useRef(true);
@@ -69,6 +74,8 @@ export default function ParticipantModule() {
             if (draftData.leadershipAnswers) setLeadershipAnswers(draftData.leadershipAnswers);
             if (draftData.advocacyAnswers) setAdvocacyAnswers(draftData.advocacyAnswers);
             if (draftData.journalEntry) setJournalEntry(draftData.journalEntry);
+            if (draftData.surveyAnswers) setSurveyAnswers(draftData.surveyAnswers);
+            if (draftData.sessionReflectionAnswers) setSessionReflectionAnswers(draftData.sessionReflectionAnswers);
           } catch (e) {
             console.error("Failed to load draft");
           }
@@ -90,13 +97,15 @@ export default function ParticipantModule() {
       leadershipAnswers,
       advocacyAnswers,
       journalEntry,
+      surveyAnswers,
+      sessionReflectionAnswers,
       savedAt: new Date().toISOString(),
     };
     localStorage.setItem(getDraftKey(user.id), JSON.stringify(draftData));
     
     setTimeout(() => setSaveStatus("saved"), 300);
     setTimeout(() => setSaveStatus("idle"), 2000);
-  }, [user, leadershipAnswers, advocacyAnswers, journalEntry, getDraftKey]);
+  }, [user, leadershipAnswers, advocacyAnswers, journalEntry, surveyAnswers, sessionReflectionAnswers, getDraftKey]);
 
   // Debounced auto-save
   useEffect(() => {
@@ -116,7 +125,7 @@ export default function ParticipantModule() {
         clearTimeout(saveTimeoutRef.current);
       }
     };
-  }, [leadershipAnswers, advocacyAnswers, journalEntry, saveDraft]);
+  }, [leadershipAnswers, advocacyAnswers, journalEntry, surveyAnswers, sessionReflectionAnswers, saveDraft]);
 
   const { data: module, isLoading: moduleLoading } = useQuery<ModuleContent>({
     queryKey: ["/api/modules", weekNumber],
@@ -131,8 +140,28 @@ export default function ParticipantModule() {
   // Populate form with existing submission data when viewing completed weeks
   useEffect(() => {
     if (existingSubmission) {
-      if (existingSubmission.leadershipGrowth) {
-        setLeadershipAnswers(existingSubmission.leadershipGrowth as Record<string, any>);
+      const data = existingSubmission.leadershipGrowth as Record<string, any>;
+      if (data) {
+        // Extract survey and session reflection answers from leadershipGrowth
+        const surveyKeys = ['pre_', 'post_', 'mid_', 'eval_'];
+        const sessionKeys = ['session_'];
+        const surveyData: Record<string, any> = {};
+        const sessionData: Record<string, any> = {};
+        const leadershipData: Record<string, any> = {};
+        
+        Object.keys(data).forEach(key => {
+          if (surveyKeys.some(prefix => key.startsWith(prefix))) {
+            surveyData[key] = data[key];
+          } else if (sessionKeys.some(prefix => key.startsWith(prefix))) {
+            sessionData[key] = data[key];
+          } else {
+            leadershipData[key] = data[key];
+          }
+        });
+        
+        setLeadershipAnswers(leadershipData);
+        setSurveyAnswers(surveyData);
+        setSessionReflectionAnswers(sessionData);
       }
       if (existingSubmission.advocacyProject) {
         setAdvocacyAnswers(existingSubmission.advocacyProject as Record<string, any>);
@@ -172,10 +201,17 @@ export default function ParticipantModule() {
   const handleSubmit = () => {
     if (!user) return;
     
+    // Combine all leadership-related answers into one object
+    const combinedLeadershipGrowth = {
+      ...leadershipAnswers,
+      ...surveyAnswers,
+      ...sessionReflectionAnswers,
+    };
+    
     submitMutation.mutate({
       userId: user.id,
       weekNumber,
-      leadershipGrowth: leadershipAnswers,
+      leadershipGrowth: combinedLeadershipGrowth,
       advocacyProject: advocacyAnswers,
       journalEntry,
     });
@@ -280,6 +316,31 @@ export default function ParticipantModule() {
               />
               <span className="text-sm text-slate-500">{max}</span>
               <span className="text-lg font-bold text-[#457B9D] w-8 text-center">{scaleValue}</span>
+            </div>
+          </div>
+        );
+
+      case "radio":
+        return (
+          <div key={question.id} className="space-y-3">
+            <Label className="text-slate-700 font-medium">{question.question}</Label>
+            <div className="flex flex-wrap gap-2">
+              {question.options?.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => !existingSubmission && setAnswers({ ...answers, [question.id]: option })}
+                  disabled={!!existingSubmission}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors border ${
+                    value === option
+                      ? "bg-[#457B9D] text-white border-[#457B9D]"
+                      : "bg-white text-slate-600 border-slate-200 hover:border-[#457B9D]/50"
+                  } ${existingSubmission ? "opacity-60 cursor-not-allowed" : ""}`}
+                  data-testid={`radio-${prefix}-${question.id}-${option}`}
+                >
+                  {option}
+                </button>
+              ))}
             </div>
           </div>
         );
@@ -405,6 +466,89 @@ export default function ParticipantModule() {
           </motion.section>
         )}
 
+        {module.preProgrammeSurvey && module.preProgrammeSurvey.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-purple-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-purple-100 rounded-lg">
+                    <ClipboardList className="h-5 w-5 text-purple-600" />
+                  </div>
+                  Pre-Programme Survey
+                </CardTitle>
+                <p className="text-sm text-slate-500 mt-1">Rate each area from 1 (very low) to 10 (very high)</p>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.preProgrammeSurvey.map((q) => 
+                  renderQuestion(q, surveyAnswers, setSurveyAnswers, "survey")
+                )}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.midProgrammeReview && module.midProgrammeReview.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-amber-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-amber-100 rounded-lg">
+                    <BarChart3 className="h-5 w-5 text-amber-600" />
+                  </div>
+                  Mid-Programme Review
+                </CardTitle>
+                <p className="text-sm text-slate-500 mt-1">Measure your overall development halfway through the programme</p>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.midProgrammeReview.map((q) => 
+                  renderQuestion(q, surveyAnswers, setSurveyAnswers, "review")
+                )}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.evaluationCriteria && module.evaluationCriteria.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-teal-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-teal-100 rounded-lg">
+                    <ClipboardList className="h-5 w-5 text-teal-600" />
+                  </div>
+                  Evaluation Criteria
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.evaluationCriteria.map((q) => 
+                  renderQuestion(q, surveyAnswers, setSurveyAnswers, "eval")
+                )}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.postProgrammeSurvey && module.postProgrammeSurvey.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-green-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-green-100 rounded-lg">
+                    <ClipboardList className="h-5 w-5 text-green-600" />
+                  </div>
+                  Post-Programme Survey
+                </CardTitle>
+                <p className="text-sm text-slate-500 mt-1">Rate each area from 1 (very low) to 10 (very high)</p>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.postProgrammeSurvey.map((q) => 
+                  renderQuestion(q, surveyAnswers, setSurveyAnswers, "survey")
+                )}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
         <motion.section variants={itemVariants} className="mb-8">
           <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
             <CardHeader className="bg-[#457B9D]/10 border-b border-slate-100">
@@ -428,6 +572,26 @@ export default function ParticipantModule() {
             </CardContent>
           </Card>
         </motion.section>
+
+        {module.sessionReflection && module.sessionReflection.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-indigo-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-indigo-100 rounded-lg">
+                    <MessageSquare className="h-5 w-5 text-indigo-600" />
+                  </div>
+                  Session Reflection
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.sessionReflection.map((q) => 
+                  renderQuestion(q, sessionReflectionAnswers, setSessionReflectionAnswers, "session")
+                )}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
 
         {!existingSubmission && (
           <motion.section variants={itemVariants} className="space-y-3">

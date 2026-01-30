@@ -49,12 +49,18 @@ export interface ModuleContent {
   leadershipGrowthQuestions: QuestionItem[];
   advocacyProjectQuestions: QuestionItem[];
   journalPrompt: string;
+  // Optional special sections
+  preProgrammeSurvey?: QuestionItem[];
+  postProgrammeSurvey?: QuestionItem[];
+  midProgrammeReview?: QuestionItem[];
+  evaluationCriteria?: QuestionItem[];
+  sessionReflection?: QuestionItem[];
 }
 
 export interface QuestionItem {
   id: string;
   question: string;
-  type: "text" | "textarea" | "checkbox" | "scale";
+  type: "text" | "textarea" | "checkbox" | "scale" | "radio";
   options?: string[];
   min?: number;
   max?: number;

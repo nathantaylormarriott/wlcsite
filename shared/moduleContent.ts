@@ -1,4 +1,13 @@
-import type { ModuleContent } from "./schema";
+import type { ModuleContent, QuestionItem } from "./schema";
+
+// Session reflection questions for all modules
+export const sessionReflectionQuestions: QuestionItem[] = [
+  { id: "session_learned", question: "Today I learned:", type: "textarea" },
+  { id: "session_enjoyed", question: "The activity I enjoyed most was:", type: "textarea" },
+  { id: "session_challenging", question: "One thing I found challenging:", type: "textarea" },
+  { id: "session_improve", question: "One thing I would improve for next week:", type: "textarea" },
+  { id: "session_confident", question: "I feel more confident after today's session:", type: "radio", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] }
+];
 
 export const moduleContent: ModuleContent[] = [
   {
@@ -108,6 +117,18 @@ export const moduleContent: ModuleContent[] = [
       "How to speak with presence",
       "How to stand, breathe, and deliver your message clearly",
       "How your physical confidence supports your advocacy project"
+    ],
+    preProgrammeSurvey: [
+      { id: "pre_public_speaking", question: "Confidence in public speaking", type: "scale", min: 1, max: 10 },
+      { id: "pre_sharing_opinions", question: "Confidence in sharing opinions in groups", type: "scale", min: 1, max: 10 },
+      { id: "pre_local_democracy", question: "Understanding of local democracy", type: "scale", min: 1, max: 10 },
+      { id: "pre_rights_equality", question: "Awareness of rights & equality", type: "scale", min: 1, max: 10 },
+      { id: "pre_leadership_roles", question: "Comfort with leadership roles", type: "scale", min: 1, max: 10 },
+      { id: "pre_safeguarding", question: "Knowledge of safeguarding principles", type: "scale", min: 1, max: 10 },
+      { id: "pre_community_issues", question: "Ability to engage in community issues", type: "scale", min: 1, max: 10 },
+      { id: "pre_hope_gain", question: "What do you hope to gain from this programme?", type: "textarea" },
+      { id: "pre_current_strengths", question: "What are your current leadership strengths?", type: "textarea" },
+      { id: "pre_areas_develop", question: "What areas would you like to develop?", type: "textarea" }
     ],
     leadershipGrowthQuestions: [
       { id: "posture_notes", question: "What you learned about Posture:", type: "textarea" },
@@ -390,6 +411,16 @@ export const moduleContent: ModuleContent[] = [
       { id: "success_looks", question: "What would success look like if the council voted YES on your issue?", type: "textarea" },
       { id: "confidence_check", question: "Confidence Check-In for My Project:", type: "scale", min: 0, max: 10 },
       { id: "why_confidence", question: "Why?", type: "textarea" }
+    ],
+    midProgrammeReview: [
+      { id: "mid_public_speaking", question: "Public speaking confidence", type: "scale", min: 1, max: 10 },
+      { id: "mid_leadership", question: "Leadership confidence", type: "scale", min: 1, max: 10 },
+      { id: "mid_democracy", question: "Understanding democracy", type: "scale", min: 1, max: 10 },
+      { id: "mid_community_action", question: "Taking action in the community", type: "scale", min: 1, max: 10 },
+      { id: "mid_impacted_most", question: "What part of the programme has impacted you most so far?", type: "textarea" },
+      { id: "mid_challenges", question: "What challenges have you faced in the first 12 weeks?", type: "textarea" },
+      { id: "mid_campaign_feel", question: "How do you feel about your campaign idea?", type: "textarea" },
+      { id: "mid_support_needed", question: "What support do you need for the second half?", type: "textarea" }
     ],
     journalPrompt: "What did today teach me about my power and my right to be heard?"
   },
@@ -763,6 +794,15 @@ export const moduleContent: ModuleContent[] = [
       { id: "confidence_after_presenting", question: "Confidence Check-In After Presenting:", type: "scale", min: 0, max: 10 },
       { id: "confidence_why", question: "Why?", type: "textarea" }
     ],
+    evaluationCriteria: [
+      { id: "eval_issue_identified", question: "Clear issue identified", type: "radio", options: ["Yes", "Somewhat", "No"] },
+      { id: "eval_evidence", question: "Strong evidence included", type: "radio", options: ["Yes", "Somewhat", "No"] },
+      { id: "eval_call_to_action", question: "Clear call to action", type: "radio", options: ["Yes", "Somewhat", "No"] },
+      { id: "eval_partnership", question: "Partnership plan", type: "radio", options: ["Yes", "Somewhat", "No"] },
+      { id: "eval_next_steps", question: "Feasible next steps", type: "radio", options: ["Yes", "Somewhat", "No"] },
+      { id: "eval_impact_hope", question: "What impact do you hope your project will have?", type: "textarea" },
+      { id: "eval_next_after", question: "What are your next steps after the programme?", type: "textarea" }
+    ],
     journalPrompt: "What did presenting my project teach me about my potential as a leader?"
   },
   {
@@ -875,10 +915,30 @@ export const moduleContent: ModuleContent[] = [
       { id: "alumni_network", question: "How will I stay connected to the Women Leading Change Alumni Network?", type: "checkbox", options: ["WhatsApp group", "Events", "Workshops", "Supporting new participants", "Networking", "Taking up opportunities shared", "Staying connected with sisters in the group"] },
       { id: "commitment_to_self", question: "What commitment do I make to MYSELF and my leadership from today onwards? I commit to...", type: "textarea" }
     ],
+    postProgrammeSurvey: [
+      { id: "post_public_speaking", question: "Confidence in public speaking", type: "scale", min: 1, max: 10 },
+      { id: "post_sharing_opinions", question: "Confidence in sharing opinions in groups", type: "scale", min: 1, max: 10 },
+      { id: "post_local_democracy", question: "Understanding of local democracy", type: "scale", min: 1, max: 10 },
+      { id: "post_rights_equality", question: "Awareness of rights & equality", type: "scale", min: 1, max: 10 },
+      { id: "post_leadership_roles", question: "Comfort with leadership roles", type: "scale", min: 1, max: 10 },
+      { id: "post_safeguarding", question: "Knowledge of safeguarding principles", type: "scale", min: 1, max: 10 },
+      { id: "post_community_issues", question: "Ability to engage in community issues", type: "scale", min: 1, max: 10 },
+      { id: "post_gained", question: "What have you gained from this programme?", type: "textarea" },
+      { id: "post_proud_of", question: "What are you most proud of?", type: "textarea" },
+      { id: "post_continue_building", question: "What leadership skills do you want to continue building?", type: "textarea" }
+    ],
     journalPrompt: "What legacy do I want to leave as a woman leading change — in my family, my community, and my future?"
   }
 ];
 
 export function getModuleContent(weekNumber: number): ModuleContent | undefined {
-  return moduleContent.find(m => m.weekNumber === weekNumber);
+  const module = moduleContent.find(m => m.weekNumber === weekNumber);
+  if (module) {
+    // Add session reflection to all modules
+    return {
+      ...module,
+      sessionReflection: sessionReflectionQuestions
+    };
+  }
+  return module;
 }
