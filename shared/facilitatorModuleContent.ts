@@ -635,120 +635,173 @@ export const facilitatorModuleContent: FacilitatorModuleContent[] = [
   {
     weekNumber: 6,
     title: "Conflict Resolution & Decision-Making",
-    duration: "2h30 hours",
+    duration: "2h30",
     month: "Leadership in Action (February)",
     learningOutcomes: [
-      "Understand the 5 conflict styles",
-      "Identify their personal conflict response",
-      "Learn simple mediation techniques",
-      "Practice calm and assertive communication",
-      "Explore decision-making tools (helpful in leadership & community work)"
+      "Recognise the three TA ego states (Parent, Adult, Child) and notice which one they move into under pressure",
+      "Identify their default conflict response and understand how it helps or limits them",
+      "Describe key triggers and threat responses (e.g. freeze, appease, fight, withdraw) in conflict situations",
+      "Practise a practical \"Return to Adult\" self-regulation and communication toolkit",
+      "Use basic mediation techniques (reflective listening, neutral language, open questions) in role-play scenarios",
+      "Apply simple leadership decision-making tools to support effective action in community work and their advocacy project"
     ],
     materialsNeeded: [
-      "Scenario cards",
-      "Conflict styles quiz",
-      "Flipchart / digital whiteboard",
-      "Journals",
-      "Pen + paper"
+      "Week 6 Participant Worksheet (printed or digital)",
+      "Scenario cards (or slides with scenarios)",
+      "Flipchart / markers OR digital whiteboard",
+      "Timer",
+      "Pens and journals"
     ],
     roomSetup: [
-      "In Person: Chairs in a circle, Tables for group work",
-      "Online: Breakout rooms (3-4 people), Screen share slides, Digital conflict quiz"
+      "In Person: Chairs in a circle + tables for triads/group work",
+      "Online: Breakout rooms (3-4), screen share slides, digital worksheet/Google Form option"
     ],
     aboutSession: {
-      description: "This session supports women to understand that conflict is a natural part of leadership, community work, and everyday life. Many participants either avoid conflict or feel overwhelmed by it; this workshop reframes conflict as something that can be handled with clarity, emotional intelligence, and respect. The session combines self-awareness, communication tools, mediation practice, and simple decision-making frameworks.",
+      description: "This session equips participants to navigate disagreement as a normal part of leadership and community work. Using Transactional Analysis (TA) and a light psychodynamic lens, participants build self-awareness, practise emotional regulation, develop calm and assertive communication, and apply simple mediation and decision-making tools to real leadership situations and their advocacy projects.",
       whatWeWant: [
-        "Understand the five conflict styles and recognise their own default response",
-        "Build awareness of how their conflict style helps or limits them",
-        "Learn and practise calm, assertive communication techniques",
-        "Gain confidence using basic mediation and listening skills",
-        "Apply simple decision-making tools relevant to leadership and community work",
-        "Feel more capable and grounded when facing disagreement"
+        "Recognise the three TA ego states and notice which one they move into under pressure",
+        "Identify their default conflict response and understand how it helps or limits them",
+        "Describe key triggers and threat responses in conflict situations",
+        "Practise a practical \"Return to Adult\" self-regulation and communication toolkit",
+        "Use basic mediation techniques in role-play scenarios",
+        "Apply simple leadership decision-making tools to their advocacy project"
       ],
       sessionFlow: [
-        "A welcome and emotional check-in",
-        "Teaching input on the five conflict styles",
-        "A self-reflection conflict styles quiz",
-        "Group discussion on strengths and growth areas",
-        "Practical mediation role-play using real-life scenarios",
-        "Introduction to two simple leadership decision-making tools",
-        "Journaling and a reflective close"
+        "Welcome and emotional check-in",
+        "TA Foundations: Ego States (Parent-Adult-Child)",
+        "My Conflict Style + What Conflict Feels Like (Worksheet 1A + 1B)",
+        "Psychodynamic Lens: Triggers + Threat Responses",
+        "Skills Practice: \"Return to Adult\" Toolkit",
+        "TA in Action: Transactions + Conflict Patterns",
+        "Role-play: Mediation Using TA",
+        "Decision-Making: Adult-led Choices",
+        "Advocacy Project Application",
+        "Journal Close"
       ],
       facilitationStyle: [
-        "Calm, grounded, and emotionally intelligent",
-        "Trauma-informed and psychologically safe",
+        "Calm, grounded, emotionally intelligent",
+        "Trauma-informed and psychologically safe (choice-based, no forced sharing)",
         "Encouraging and non-judgemental",
         "Practical and skills-focused",
-        "Participants should feel supported to explore conflict honestly, without fear of criticism or pressure to perform."
+        "Keep psychodynamic content accessible (insight, not therapy)"
       ]
     },
     sessionBreakdown: [
       {
-        title: "Welcome & Emotional Check-In",
-        facilitatorScript: "Welcome back, leaders. Conflict is a natural part of leadership. Today we explore how to face conflict with clarity, calmness, and confidence.",
+        title: "Welcome + Emotional Check-In (10 mins)",
+        facilitatorScript: "Welcome back, leaders. Conflict is a normal part of leadership and community work. Today we'll learn how to stay calm, communicate clearly, and handle disagreements with confidence.",
         content: [
-          "Check-In Prompt: \"What word describes how you respond to conflict?\"",
-          "Examples: avoid, anxious, confident, frustrated, calm, unsure.",
-          "Participants share one word each."
+          "Prompt: \"What one word describes how you respond to conflict?\"",
+          "Bridge to TA: \"That word often connects to a state we slip into under pressure.\""
         ]
       },
       {
-        title: "Teaching: The 5 Conflict Styles",
-        facilitatorScript: "No style is good or bad. Strong leaders learn to adapt based on the situation.",
+        title: "TA Foundations: Ego States (Parent-Adult-Child) (20 mins)",
+        facilitatorScript: "No ego state is 'bad'. Leadership is having the awareness to choose the Adult response when it matters.",
         content: [
-          "Draw on flipchart:",
-          "1. Avoiding — \"I withdraw or stay quiet\" — Useful: cooling-off period, Risk: issues remain unresolved",
-          "2. Accommodating — \"I give in to keep the peace\" — Useful: maintaining harmony, Risk: resentment builds",
-          "3. Competing — \"I push for my way\" — Useful: quick decisions, Risk: can feel aggressive",
-          "4. Compromising — \"We both give something up\" — Useful: fair, balanced, Risk: nobody is fully satisfied",
-          "5. Collaborating — \"We find a win–win solution\" — Useful: long-term harmony, Risk: requires time + effort"
+          "Teach with simple examples (tone/body language):",
+          "Parent (Critical/Nurturing): rules, judgement, \"should\", rescuing",
+          "Adult: facts, curiosity, calm problem-solving",
+          "Child (Adapted/Free): fear, shutdown, people-pleasing, defiance, emotion",
+          "Key takeaway: Conflict escalates when we get pulled into Parent <-> Child instead of Adult <-> Adult."
         ]
       },
       {
-        title: "Conflict Style Quiz",
-        facilitatorScript: "Our goal is not to change who you are — but to grow your awareness.",
+        title: "Workbook Link: My Conflict Style + What Conflict Feels Like (15 mins)",
+        facilitatorScript: "Our goal is not to change who you are - but to grow your awareness.",
         content: [
-          "Participants complete a short quiz to identify their natural approach."
+          "Participants complete Worksheet 1A + 1B."
         ],
         discussionQuestions: [
-          "Did your result surprise you?",
-          "How does your style help you?",
-          "Where does it hold you back?"
+          "Did anything surprise you?",
+          "When you avoid/compete/accommodate - which ego state are you usually in?",
+          "What does that protect you from?"
         ]
       },
       {
-        title: "Teaching: Calm + Assertive Communication",
-        facilitatorScript: "Leadership is not about avoiding conflict — it's about navigating it with respect and clarity.",
+        title: "Psychodynamic Lens: Triggers + Threat Responses (15 mins)",
+        facilitatorScript: "This isn't about diagnosing yourself. It's about noticing patterns so you can lead with choice, not reaction.",
         content: [
-          "Tool 1 — The Pause: Before responding, breathe. Slows reactions, reduces emotional intensity",
-          "Tool 2 — The \"I\" Statement: \"I feel… when… because…\" Useful for expressing emotions without blame.",
-          "Tool 3 — Reflective Clarifying: \"What I hear you saying is…\" Helps prevent misunderstanding.",
-          "Tool 4 — The Boundary Line: \"It's okay to feel upset, but it's not okay to shout at me.\""
+          "Keep it light and empowering.",
+          "Prompt 1: \"What does conflict mean to you?\" Examples: rejection, disrespect, loss of control, being misunderstood, not being valued.",
+          "Prompt 2: \"What does your body do?\" Freeze / appease / fight / withdraw.",
+          "Workbook tie-in: Worksheet 1B + 1C (staying calm strategies)."
         ]
       },
       {
-        title: "Group Activity: Mediation Scenarios",
-        facilitatorScript: "Mediation is not about choosing sides — it's about guiding people back to respect and clarity.",
+        title: "Skills Practice: \"Return to Adult\" Toolkit (25 mins)",
+        facilitatorScript: "Leadership is not about avoiding conflict - it's about navigating it with respect and clarity.",
         content: [
-          "Split participants into groups of 3: Person A: Speaker, Person B: Listener / Mediator, Person C: Observer. Rotate roles.",
-          "Scenario Examples: Two neighbours having a disagreement, Workplace misunderstanding, Community group disagreement on priorities, Miscommunication between friends, Leadership challenge in a volunteer team",
-          "Mediator Instructions: Use reflective listening, Use open questions, Aim for solution-focused dialogue, Remain calm and neutral",
-          "Observer Role: Track emotional cues, Note strengths, Give constructive feedback"
+          "Teach and practise as a group (2-minute practice each).",
+          "Step 1: Name the shift - \"I notice I'm moving into Parent/Child.\"",
+          "Step 2: Pause + regulate - Breath, feet on floor, slow tone, lower volume.",
+          "Step 3: Adult language frames:",
+          "  - \"Help me understand...\"",
+          "  - \"What outcome do we both want?\"",
+          "  - \"What facts do we agree on?\"",
+          "  - \"What would be fair and respectful here?\"",
+          "Step 4: Boundary + respect - \"It's okay to disagree, but it's not okay to shout at me.\"",
+          "Workbook tie-in: Worksheet 1C."
         ]
       },
       {
-        title: "Decision-Making Tools (Mini Teaching)",
-        facilitatorScript: "Leaders who decide with clarity inspire trust.",
+        title: "TA in Action: Transactions + Conflict Patterns (20 mins)",
+        facilitatorScript: "Understanding how transactions flow helps you spot where conflict starts - and how to redirect it.",
         content: [
-          "1. The 2-Minute Decision — Useful in emergencies. Ask: \"What's the problem?\", \"What's the quickest safe option?\", \"What action can we take now?\"",
-          "2. The Pros Cons Impact Grid — Useful for thoughtful decisions. Participants write: Pros, Cons, Impact on others, Long-term consequences"
+          "Teach three transaction types:",
+          "Complementary (flows)",
+          "Crossed (clashes)",
+          "Ulterior (hidden messages)",
+          "Mini exercise: read 2-3 short dialogues and ask:",
+          "  - \"Which ego state is speaking?\"",
+          "  - \"Where did it cross?\"",
+          "  - \"What would an Adult response sound like?\""
         ]
       },
       {
-        title: "Journaling & Close",
-        facilitatorScript: "Next week, you'll hear from inspiring women leaders who have walked many of the paths you are just beginning. Their stories will fuel your confidence and vision.",
+        title: "Role-play: Mediation Using TA (35 mins)",
+        facilitatorScript: "Mediation is not about choosing sides - it's about guiding people back to respect and clarity.",
+        content: [
+          "Triads: Speaker / Mediator / Observer (rotate roles).",
+          "Mediator checklist:",
+          "  - Spot ego states: \"I'm hearing a bit of Parent/Child energy - can we come back to Adult?\"",
+          "  - Reflect feelings + facts",
+          "  - Ask Adult questions: \"What do you need?\" \"What would repair look like?\"",
+          "  - Stay neutral and solution-focused",
+          "Observer focuses on:",
+          "  - Escalation moments",
+          "  - When Adult language lowered tension",
+          "  - Emotional cues + body language",
+          "  - One strength + one improvement",
+          "Workbook tie-in: Worksheet 1D reflection."
+        ]
+      },
+      {
+        title: "Decision-Making: Adult-led Choices (15 mins)",
+        facilitatorScript: "When we're in Child (fear) or Parent (judgement), decisions become reactive. Adult decisions build trust.",
+        content: [
+          "Use either:",
+          "1. 2-minute decision tool - Ask: \"What's the problem?\", \"What's the quickest safe option?\", \"What action can we take now?\"",
+          "2. Pros / Cons / Impact grid - Participants write: Pros, Cons, Impact on others, Long-term consequences",
+          "Workbook tie-in: 2E decision-making practice."
+        ]
+      },
+      {
+        title: "Advocacy Project Application (10 mins)",
+        facilitatorScript: "Conflict planning is leadership. It protects your energy and strengthens your message.",
+        content: [
+          "Participants complete relevant parts of Worksheet Section 2:",
+          "  - Likely disagreements",
+          "  - Who might resist and why",
+          "  - Best conflict style for the project",
+          "  - Calm response sentence starter"
+        ]
+      },
+      {
+        title: "Journal Close (5 mins)",
+        facilitatorScript: "Leadership is not the absence of conflict - it's the ability to stay grounded, fair, and clear in the middle of it.",
         content: [],
-        journalPrompt: "In conflict, what strength do I bring — and what do I want to improve?"
+        journalPrompt: "How do I want to respond as a leader when disagreements happen?"
       }
     ]
   },
