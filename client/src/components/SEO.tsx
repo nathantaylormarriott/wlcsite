@@ -38,12 +38,12 @@ export function SEO({ title, description, path = "/", type = "website" }: SEOPro
     setMeta("og:type", type, "property");
     setMeta("og:site_name", SITE_NAME, "property");
     setMeta("og:locale", "en_GB", "property");
-    setMeta("og:image", `${BASE_URL}/favicon.png`, "property");
+    setMeta("og:image", `${BASE_URL}/og-image.webp`, "property");
 
-    setMeta("twitter:card", "summary", "name");
+    setMeta("twitter:card", "summary_large_image", "name");
     setMeta("twitter:title", fullTitle, "name");
     setMeta("twitter:description", fullDescription, "name");
-    setMeta("twitter:image", `${BASE_URL}/favicon.png`, "name");
+    setMeta("twitter:image", `${BASE_URL}/og-image.webp`, "name");
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
