@@ -7,12 +7,12 @@ interface SEOProps {
   type?: string;
 }
 
-const SITE_NAME = "Women Leading Change | Saathi House";
+const SITE_NAME = "Women Leading Change";
 const BASE_URL = "https://womenleadingchange.co.uk";
 const DEFAULT_DESCRIPTION = "Women Leading Change is a free 25-week leadership development programme for women, run by Saathi House (Registered Charity No. 1114219). Build confidence, develop leadership skills, and create lasting impact in your community.";
 
 export function SEO({ title, description, path = "/", type = "website" }: SEOProps) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+  const fullTitle = SITE_NAME;
   const fullDescription = description || DEFAULT_DESCRIPTION;
   const fullUrl = `${BASE_URL}${path}`;
 

@@ -34,23 +34,6 @@
   --radius: 0.75rem;
 }
 
-.dark {
-  --background: 222 47% 11%;
-  --foreground: 210 40% 98%;
-  
-  --primary: 203 39% 54%; /* Lighter for dark mode */
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 187 42% 26%; /* Darker for dark mode context */
-  --secondary-foreground: 210 40% 98%;
-
-  --card: 222 47% 10%;
-  --card-foreground: 210 40% 98%;
-  
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -73,22 +56,11 @@
     border-bottom: 1px solid rgba(69, 123, 157, 0.1);
   }
   
-  .dark .glass-nav {
-    background: rgba(15, 23, 42, 0.9);
-    border-bottom: 1px solid rgba(69, 123, 157, 0.2);
-  }
-  
   .glass-card {
     background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-  }
-  
-  .dark .glass-card {
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
   }
   
   .text-gradient {
