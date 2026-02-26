@@ -25,7 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import type { User as UserType, ModuleSubmission, ModuleContent, FacilitatorModuleContent, FacilitatorModuleCompletion, ParticipantFeedback } from "@shared/schema";
+import type { User as UserType, ModuleSubmission, FacilitatorModuleCompletion, ParticipantFeedback } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -155,12 +155,12 @@ export default function FacilitatorDashboard() {
     queryKey: ["/api/participants"],
   });
 
-  const { data: modules = [] } = useQuery<ModuleContent[]>({
-    queryKey: ["/api/modules"],
+  const { data: modules = [] } = useQuery<{ weekNumber: number; title: string; tagline: string }[]>({
+    queryKey: ["/api/modules/meta"],
   });
 
-  const { data: facilitatorModules = [] } = useQuery<FacilitatorModuleContent[]>({
-    queryKey: ["/api/facilitator-modules"],
+  const { data: facilitatorModules = [] } = useQuery<{ weekNumber: number; title: string; month: string }[]>({
+    queryKey: ["/api/facilitator-modules/meta"],
   });
 
   const { data: facilitatorCompletions = [] } = useQuery<FacilitatorModuleCompletion[]>({

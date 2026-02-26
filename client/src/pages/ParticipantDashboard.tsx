@@ -21,7 +21,7 @@ import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import type { User as UserType, ModuleSubmission, ModuleContent, ParticipantFeedback } from "@shared/schema";
+import type { User as UserType, ModuleSubmission, ParticipantFeedback } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -66,8 +66,8 @@ export default function ParticipantDashboard() {
     enabled: !!user?.id,
   });
 
-  const { data: modules = [] } = useQuery<ModuleContent[]>({
-    queryKey: ["/api/modules"],
+  const { data: modules = [] } = useQuery<{ weekNumber: number; title: string; tagline: string }[]>({
+    queryKey: ["/api/modules/meta"],
   });
 
   const { data: feedback = [] } = useQuery<FeedbackWithFacilitator[]>({

@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import type { User, ModuleSubmission, ModuleContent, FacilitatorModuleCompletion, FacilitatorModuleContent } from "@shared/schema";
+import type { User, ModuleSubmission, FacilitatorModuleCompletion } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -71,8 +71,8 @@ export default function Admin() {
     queryKey: ["/api/users"],
   });
 
-  const { data: modules = [] } = useQuery<ModuleContent[]>({
-    queryKey: ["/api/modules"],
+  const { data: modules = [] } = useQuery<{ weekNumber: number; title: string; tagline: string }[]>({
+    queryKey: ["/api/modules/meta"],
   });
 
   const { data: participantSubmissions = [] } = useQuery<ModuleSubmission[]>({
@@ -80,8 +80,8 @@ export default function Admin() {
     enabled: !!viewingParticipant?.id,
   });
 
-  const { data: facilitatorModules = [] } = useQuery<FacilitatorModuleContent[]>({
-    queryKey: ["/api/facilitator-modules"],
+  const { data: facilitatorModules = [] } = useQuery<{ weekNumber: number; title: string; month: string }[]>({
+    queryKey: ["/api/facilitator-modules/meta"],
   });
 
   const { data: facilitatorCompletions = [] } = useQuery<FacilitatorModuleCompletion[]>({

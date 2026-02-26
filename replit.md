@@ -15,17 +15,26 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 - **Framework**: React 18 with TypeScript
 - **Routing**: Wouter (lightweight React router)
+- **Code Splitting**: React.lazy + Suspense for route-level lazy loading
 - **State Management**: TanStack React Query for server state
 - **Styling**: Tailwind CSS with shadcn/ui component library (New York style)
 - **Animations**: Framer Motion for page transitions and scroll animations
 - **Form Handling**: React Hook Form with Zod validation
 - **Fonts**: Inter (body) and Jost (display headings)
+- **Favicon**: Custom Saathi House moon logo (client/public/favicon.png)
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express
 - **Language**: TypeScript (ES modules)
 - **API Pattern**: RESTful endpoints defined in shared routes file
+- **Compression**: gzip via compression middleware
 - **Build Tool**: esbuild for server bundling, Vite for client
+
+### Performance Optimisations
+- Route-level code splitting via React.lazy (all pages lazy-loaded)
+- Lightweight metadata endpoints (/api/modules/meta, /api/facilitator-modules/meta) for dashboard listings
+- Full module content only fetched when viewing individual modules
+- gzip compression on all server responses
 
 ### Data Layer
 - **ORM**: Drizzle ORM

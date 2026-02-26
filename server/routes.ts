@@ -221,6 +221,14 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/modules/meta", async (req, res) => {
+    try {
+      res.json(moduleContent.map(m => ({ weekNumber: m.weekNumber, title: m.title, tagline: m.tagline })));
+    } catch (err) {
+      throw err;
+    }
+  });
+
   app.get("/api/modules", async (req, res) => {
     try {
       res.json(moduleContent);
@@ -325,6 +333,14 @@ export async function registerRoutes(
     try {
       const facilitators = await storage.getFacilitators();
       res.json(facilitators.map(u => ({ ...u, password: "" })));
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.get("/api/facilitator-modules/meta", async (req, res) => {
+    try {
+      res.json(facilitatorModuleContent.map(m => ({ weekNumber: m.weekNumber, title: m.title, month: m.month })));
     } catch (err) {
       throw err;
     }
