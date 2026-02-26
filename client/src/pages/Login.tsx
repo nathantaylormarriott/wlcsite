@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
+import { SEO } from "@/components/SEO";
 import { ArrowRight, Lock, User, Loader2, Users, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -123,6 +124,11 @@ export default function Login() {
 
   return (
     <div className="min-h-screen pt-20 flex items-center justify-center relative overflow-hidden">
+      <SEO
+        title="Portal Login"
+        description="Log in to the Women Leading Change portal. Access your participant dashboard, facilitator resources, and programme materials."
+        path="/login"
+      />
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center z-0"

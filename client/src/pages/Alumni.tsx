@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SEO } from "@/components/SEO";
 import { X, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -93,6 +94,11 @@ export default function Alumni() {
 
   return (
     <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
+      <SEO
+        title="Alumni Stories"
+        description="Hear from women who have completed the Women Leading Change programme. Real stories of transformation, confidence building, and community leadership impact."
+        path="/alumni"
+      />
       <motion.section
         initial="hidden"
         animate="visible"

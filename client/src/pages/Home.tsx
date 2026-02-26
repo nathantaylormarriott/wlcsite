@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SEO } from "@/components/SEO";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import safeSpaceBg from "@assets/safe_space_commitments_background_1766276060781.webp";
 import safeSpaceMobileBg from "@assets/FLORA-Image_Upscaling_Request-23b09a85_1766282891646.webp";
@@ -51,6 +52,11 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <SEO
+        title="Free Women's Leadership Programme"
+        description="Women Leading Change is a free 25-week leadership development programme for women, run by Saathi House (Registered Charity No. 1114219). Build confidence, develop leadership skills, and create lasting impact in your community."
+        path="/"
+      />
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-50 pt-20">
         <div 

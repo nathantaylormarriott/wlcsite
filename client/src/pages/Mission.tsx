@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { SEO } from "@/components/SEO";
 import { Zap, Users, Mic, Heart, Scale, Sparkles, MapPin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -128,6 +129,11 @@ export default function Mission() {
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 pt-20">
+      <SEO
+        title="Mission & Vision"
+        description="Discover the mission and vision behind Women Leading Change. We empower women through leadership development, community engagement, and advocacy training to create lasting social impact."
+        path="/mission"
+      />
       {/* Hero Section with Gradient */}
       <section className="relative py-12 sm:py-16 md:py-20 lg:py-28 overflow-hidden bg-gradient-to-br from-primary/5 via-secondary/15 to-accent/10">
         <div className="absolute inset-0 z-0 opacity-10">

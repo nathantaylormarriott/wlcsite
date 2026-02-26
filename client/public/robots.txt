@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /participant
+Disallow: /facilitator
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://womenleadingchange.co.uk/sitemap.xml

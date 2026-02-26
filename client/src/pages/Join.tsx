@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { SEO } from "@/components/SEO";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Check, GraduationCap, BookOpen, Users, Award, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown, ArrowRight } from "lucide-react";
@@ -97,6 +98,11 @@ export default function Join() {
 
   return (
     <div className="flex flex-col min-h-screen pt-20">
+      <SEO
+        title="How to Join"
+        description="Join the Women Leading Change programme. A free 25-week leadership course for women covering confidence building, public speaking, conflict resolution, advocacy, and community action. Apply now."
+        path="/join"
+      />
       {/* Hero Section with Gradient */}
       <section className="relative py-10 sm:py-16 md:py-24 overflow-hidden bg-gradient-to-br from-slate-50 via-secondary/20 to-accent/10">
         <div className="absolute inset-0 z-0 opacity-10">
