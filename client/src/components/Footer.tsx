@@ -135,7 +135,7 @@ export function Footer() {
                 <img 
                   src={taylorMarriottLogo} 
                   alt="Taylor-Marriott" 
-                  className="h-10 w-auto object-contain object-left -mt-[4px]"
+                  className="h-14 w-auto object-contain object-left mt-1"
                 />
               </a>
             </div>
