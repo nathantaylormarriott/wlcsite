@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SiFacebook, SiInstagram, SiLinkedin, SiTiktok, SiYoutube, SiThreads } from "react-icons/si";
 import { FaXTwitter } from "react-icons/fa6";
 import comicReliefLogo from "@assets/Comic_Relief_logo_1766275867536.webp";
-import auroraMediaLogo from "@assets/AURORA_MEDIA_footer_1766285279467.png";
+import taylorMarriottLogo from "@assets/HEAVIER_TEXT_LOGO_1772982147979.png";
 
 export function Footer() {
   const socialLinks = [
@@ -131,11 +131,13 @@ export function Footer() {
             {/* Web Design By */}
             <div className="mt-6 md:mt-8">
               <p className="text-slate-400 text-sm">Web Design by:</p>
-              <img 
-                src={auroraMediaLogo} 
-                alt="Aurora Media" 
-                className="h-10 w-auto object-contain object-left -mt-[4px]"
-              />
+              <a href="https://www.taylor-marriott.com" target="_blank" rel="noopener noreferrer">
+                <img 
+                  src={taylorMarriottLogo} 
+                  alt="Taylor-Marriott" 
+                  className="h-10 w-auto object-contain object-left -mt-[4px]"
+                />
+              </a>
             </div>
           </div>
         </div>
