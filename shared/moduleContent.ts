@@ -557,35 +557,36 @@ export const moduleContent: ModuleContent[] = [
   },
   {
     weekNumber: 16,
-    title: "Ethical Dilemmas – Making Difficult Leadership Decisions for Your Project & Community",
-    tagline: "Ethical Dilemmas",
-    intention: "This week teaches you how to navigate grey areas, tough choices, and conflicting values — all very real parts of leading a community project. Strong leaders know how to make decisions that are fair, thoughtful, and aligned with their values. This session helps you understand how your values shape your project and your leadership style.",
+    title: "Inclusive Leadership: Creating Space for Every Voice",
+    tagline: "Inclusive Leadership",
+    intention: "This week focuses on understanding what it means to lead inclusively, ensuring that all voices are heard, respected, and valued within your community and your project. Inclusive leadership is about awareness, empathy, and intentional action. Strong leaders don't just lead, they create space for others to lead too. This session will help you reflect on your own leadership, recognise barriers to inclusion, and apply inclusive practices to your community work.",
     whatILearned: [
-      "What an ethical dilemma is",
-      "How decisions can involve conflicting values",
-      "Why leadership requires reflection, not perfection",
-      "How to balance fairness, compassion, safety, and honesty",
-      "How to make decisions with limited information",
-      "Different perspectives in ethical situations",
-      "How ethical dilemmas relate to your community issue"
+      "What inclusive leadership means",
+      "Real-life examples of inclusive leadership",
+      "Barriers that prevent inclusion",
+      "The importance of awareness and empathy in leadership",
+      "How to create safe and inclusive environments",
+      "Practical ways to include others in decision-making",
+      "How inclusion applies to your community project"
     ],
     leadershipGrowthQuestions: [
-      { id: "values_guide", question: "What values guide my leadership? (Circle or write your top 3)", type: "checkbox", options: ["Respect", "Compassion", "Honesty", "Fairness", "Courage", "Responsibility", "Community", "Inclusion", "Integrity", "Justice", "Kindness", "Boundaries"] },
-      { id: "why_values", question: "Why did you choose these values?", type: "textarea" },
-      { id: "dilemmas_stood_out", question: "What ethical dilemmas stood out to me today?", type: "textarea" },
-      { id: "make_decisions", question: "How do I usually make decisions during difficult situations?", type: "checkbox", options: ["I listen first", "I avoid conflict", "I go with my instincts", "I ask others for advice", "I think about long-term impact", "I focus on fairness", "I focus on protecting others", "I freeze or feel unsure", "I act quickly"] },
-      { id: "learned_about_self", question: "What did I learn about myself during today's dilemmas?", type: "textarea" }
+      { id: "inclusive_meaning", question: "What does inclusive leadership mean to me?", type: "textarea" },
+      { id: "experience_what_happened", question: "When have I experienced inclusion or exclusion? What happened?", type: "textarea" },
+      { id: "experience_feel", question: "How did it make you feel?", type: "textarea" },
+      { id: "experience_different", question: "What could have been done differently?", type: "textarea" },
+      { id: "inclusive_behaviours", question: "What behaviours make a leader inclusive? (Write at least 3)", type: "textarea" },
+      { id: "learned_about_self", question: "What did I learn about myself today?", type: "textarea" }
     ],
     advocacyProjectQuestions: [
-      { id: "ethical_dilemmas", question: "What ethical dilemmas could appear in MY issue?", type: "textarea" },
-      { id: "values_guide_dilemmas", question: "Which of my values will guide me through these dilemmas? (Choose 1-3)", type: "textarea" },
-      { id: "ethical_challenge_others", question: "Could any part of my project create an ethical challenge for others?", type: "textarea" },
-      { id: "dilemma_response", question: "Choose one dilemma and write how you would respond:", type: "textarea" },
-      { id: "ethical_boundary", question: "What is ONE ethical boundary I commit to in my project?", type: "textarea" },
-      { id: "confidence_check", question: "Confidence Check-In for My Project:", type: "scale", min: 0, max: 10 },
+      { id: "who_excluded", question: "Who might be excluded from my project? (Think about groups or individuals who may not feel included)", type: "textarea" },
+      { id: "why_excluded", question: "Why might they be excluded? (e.g. language barriers, confidence levels, cultural differences, accessibility, fear or lack of trust)", type: "textarea" },
+      { id: "include_actions", question: "What can I do to include them? (Write 2-3 actions)", type: "textarea" },
+      { id: "safe_environment", question: "How will I create a safe and inclusive environment? (Think about how you communicate, listen, and manage group dynamics)", type: "textarea" },
+      { id: "inclusion_commitment", question: "Choose ONE inclusion action you will commit to in your project (e.g. make space for quieter voices, check understanding, adapt communication style, actively listen):", type: "textarea" },
+      { id: "confidence_check", question: "Confidence Check-In for Inclusive Leadership:", type: "scale", min: 0, max: 10 },
       { id: "why_confidence", question: "Why?", type: "textarea" }
     ],
-    journalPrompt: "What kind of leader am I becoming — and how do my values shape that?"
+    journalPrompt: "What kind of inclusive leader am I becoming, and how will I ensure others feel seen, heard, and valued?"
   },
   {
     weekNumber: 17,
