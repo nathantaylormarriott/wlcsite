@@ -1913,116 +1913,121 @@ export const facilitatorModuleContent: FacilitatorModuleContent[] = [
   },
   {
     weekNumber: 16,
-    title: "Ethical Dilemmas Case Study Workshop",
+    title: "Inclusive Leadership",
     duration: "2h30 hours",
     month: "Rights & Responsibilities (April)",
     learningOutcomes: [
-      "Understand what ethical dilemmas are",
-      "Explore real-life ethical conflicts",
-      "Practise decision-making with limited information",
-      "Learn to balance empathy, fairness, and responsibility",
-      "Reflect on personal values and leadership integrity"
+      "Understand what inclusive leadership is",
+      "Explore examples of inclusive leadership",
+      "Understand barriers to leading inclusively",
+      "How can we empower women to be inclusive leaders",
+      "Gain confidence in inclusive leadership",
+      "Examples of how to apply inclusive leadership when working on the participants' political campaigns"
     ],
     materialsNeeded: [
-      "Ethical dilemma cards",
       "Flipchart + markers",
-      "Value cards (optional)",
       "Pens",
+      "Match the pairs game — cards required for inclusive leadership core skills and definitions",
       "Journals"
     ],
     roomSetup: [
-      "Small group tables (3-4 per group)",
-      "Flipchart title: \"When Leadership Is Not Black & White\""
+      "Chairs and table in the middle to allow for writing notes",
+      "Flipchart title: \"Inclusive leadership\""
     ],
     aboutSession: {
-      description: "This session explores ethical dilemmas — situations where leaders must make difficult choices without clear right or wrong answers. Participants examine grey areas, competing values, and the tension between fairness, compassion, responsibility, and loyalty. Rather than providing solutions, this session encourages critical thinking, reflection, and discussion, helping participants understand how values shape leadership decisions.",
+      description: "This session focuses on helping participants understand inclusive leadership — what it is and why it matters. How can women support each other and their wider communities to see their abilities and have the confidence to lead inclusively. Many participants may feel this is out of their comfort zone and the aim of this workshop is to change their mindset so they can embody the six core traits and apply this skill when working on their campaign.",
       whatWeWant: [
-        "Understand what ethical dilemmas are",
-        "Explore real-life ethical conflicts faced by community leaders",
-        "Practise decision-making with limited or unclear information",
-        "Learn to balance empathy, fairness, and responsibility",
-        "Reflect on personal values and leadership integrity",
-        "Build confidence making thoughtful, principled decisions"
+        "Understand what inclusive leadership is",
+        "Define inclusive leadership in their own words",
+        "Understand the core skills of inclusive leadership",
+        "Gain confidence in their own core leadership skills"
       ],
       sessionFlow: [
-        "A reflective welcome and warm-up question",
-        "Teaching input on ethical dilemmas and competing values",
-        "A values clarification exercise",
-        "Small-group ethical dilemma case studies",
-        "Group presentations and shared reflection",
-        "Whole-group discussion on leadership integrity",
-        "Journaling and a grounded close"
+        "A welcoming warm-up and reflection",
+        "What does inclusive leadership mean to you?",
+        "Match the pairs game",
+        "Journaling and a reflective close"
       ],
       facilitationStyle: [
-        "Open, reflective, and non-judgemental",
-        "Calm and thoughtful rather than directive",
-        "Skilled at guiding discussion without providing \"right answers\"",
-        "Respectful of diverse perspectives and lived experience",
-        "This session should feel safe, intellectually stimulating, and reflective, with space for uncertainty and complexity."
+        "Clear, accessible, and jargon-free",
+        "Interactive and engaging",
+        "Empowering and respectful",
+        "Practical and confidence-building",
+        "This session should feel informative and focused on empowerment, to support the participants with using their voice."
       ]
     },
     sessionBreakdown: [
       {
-        title: "Welcome & Introduction",
-        facilitatorScript: "Welcome back, leaders. Today we explore ethical dilemmas — situations where there is no perfect answer. Leadership often requires tough choices, limited information, and courage.",
+        title: "Welcome & Warm-Up Discussion",
+        facilitatorScript: "Welcome back, leaders. Today we look at inclusive leadership — how this empowers women to use their voice and ensure they are an ally to women in their communities. Leadership is a collective responsibility and I invite all of you to practice inclusive leadership as part of your campaigns. When women empower each other and create a safe space to lead in an inclusive way, communities change.",
         content: [
-          "Warm-Up Question: \"If you had to choose between fairness and loyalty — which would you pick, and why?\"",
-          "This gets minds ready for complexity."
+          "Warm-Up Question (in pairs): \"What does inclusive leadership mean to you?\"",
+          "Invite 2–3 participants to share insights."
         ]
       },
       {
-        title: "Mini Teaching: What Is an Ethical Dilemma?",
-        facilitatorScript: "In leadership, people look to you for answers — even when the path isn't obvious. Ethical decision-making builds trust.",
+        title: "Teaching: What Is Inclusive Leadership? (40 minutes)",
+        facilitatorScript: "Women who are leaders should be able to influence people and not force them to comply with our leadership style. It is also important to ensure everyone is part of the team and to help team members feel confident.",
         content: [
-          "Use a flipchart to write: Ethical Dilemma = A situation where you must choose between two (or more) important values — and there is no clear right or wrong.",
-          "Common leadership dilemmas: Fairness vs. compassion, Individual needs vs. group needs, Safety vs. freedom, Truth vs. loyalty, Privacy vs. protection"
+          "Definition — Inclusive Leadership is a tool to enhance diversity, but in addition it has the potential to improve team members' experiences, create an environment with diversity of thought, and create an inclusive culture.",
+          "Inclusive leadership is a leadership approach that actively values diverse perspectives, ensures equity, and creates psychological safety.",
+          "Share a clear definition of diverse perspectives, equity, and psychological safety. Ensure all participants understand the meaning of these terms.",
+          "There are 6 core traits of inclusive leaders:",
+          "1. Self-awareness — understanding personal biases and blind spots",
+          "2. Empathy — recognising and valuing others' experiences",
+          "3. Curiosity — seeking diverse viewpoints",
+          "4. Fairness & equity — making decisions transparently and consistently",
+          "5. Cultural intelligence — adapting to different backgrounds and identities",
+          "6. Collaboration — creating psychologically safe environments",
+          "Discuss the key definitions of the above skills and explain each one clearly. Ensure all participants understand the meaning of the above terms.",
+          "Activity: Participants write a one-sentence definition in pairs and compare. The facilitator will ask 3 pairs/participants to share their thoughts."
         ]
       },
       {
-        title: "Values Reflection Exercise",
-        facilitatorScript: "Our values guide our decisions — especially when choices are hard.",
+        title: "Match the Pairs Activity (20 minutes)",
+        facilitatorScript: "Now let's see how well we've understood the six core traits — we'll match each skill with its definition.",
         content: [
-          "Give participants 10-12 value words. Examples: Respect, Honesty, Loyalty, Justice, Compassion, Responsibility, Freedom, Safety, Fairness, Equality",
-          "Activity: Each participant chooses 3 core leadership values, They explain to their group why they chose them, They share where these values come from (family, culture, experience)"
+          "Activity: Match the Pairs of the core skill with the definition.",
+          "The activity is to match the core skills with their definition — using the following:",
+          "• Self-awareness",
+          "• Empathy",
+          "• Curiosity",
+          "• Fairness & transparency",
+          "• Cultural intelligence",
+          "• Collaborative decision-making"
         ]
       },
       {
-        title: "Ethical Dilemma Case Study Groups",
-        facilitatorScript: "There is no perfect answer — your reasoning is what matters.",
+        title: "Teaching: Examples of Inclusive Leadership (40 minutes)",
+        facilitatorScript: "As we've discussed the core leadership skills, we would like you to apply this knowledge when working on your campaigns. To support you with this, we will now explore examples of inclusive leadership.",
         content: [
-          "Split participants into small groups. Give each group one ethical dilemma card.",
-          "Example Dilemmas:",
-          "Dilemma A: Community Conflict — Two women in your community group are in conflict. One accuses the other of disrespect. Both expect you to take their side. Taking sides will divide the group, but staying neutral feels dishonest.",
-          "Dilemma B: Confidential Disclosure — A participant tells you privately that she is struggling at home. She asks you not to tell anyone. You are worried she may be unsafe — but she insists it's \"not serious.\"",
-          "Dilemma C: Team Decision — Your group wants to deliver a community project quickly. You know rushing it will reduce quality and exclude slower learners. Do you prioritise speed or inclusion?",
-          "Dilemma D: Public Leadership — You are invited to speak at an event. Another speaker makes a harmful stereotype about women in your community. Do you challenge them publicly or speak to them privately?",
-          "Group Tasks: Identify the values in conflict, Discuss possible choices, Choose ONE option the group would take, Explain why, Present to the whole group"
+          "Highlight examples from community organising, workplaces, and political spaces.",
+          "Ensure all participants understand these examples."
         ]
       },
       {
-        title: "Group Presentations & Reflection",
-        facilitatorScript: "Leadership requires clarity, compassion, and courage — especially when answers are not easy.",
+        title: "Teaching: Barriers to Leading Inclusively (20 minutes)",
+        facilitatorScript: "Even with the best intentions, there are real barriers that can stop us from leading inclusively. Naming them helps us work around them.",
         content: [
-          "Each group presents their dilemma and chosen solution.",
-          "Facilitator Prompts: \"What values guided your choice?\", \"Who might be impacted by this decision?\", \"What alternative could also work?\"",
-          "Encourage reflection, not judgment."
+          "Structural barriers: organisational culture, lack of representation",
+          "Personal barriers: unconscious bias, fear of \"getting it wrong,\" time pressure",
+          "Social barriers: stereotypes, unequal access to networks",
+          "Activity: Participants discuss barriers they've experienced and share strategies to overcome them."
         ]
       },
       {
-        title: "Whole Group Discussion",
-        facilitatorScript: "Leadership requires clarity, compassion, and courage — especially when answers are not easy.",
+        title: "Group Discussion: What Does Inclusive Leadership Mean to You (10 minutes)",
+        facilitatorScript: "When more women are in leadership, and these women lead inclusively, women are represented and over time women empower each other to change and improve society.",
         content: [],
         discussionQuestions: [
-          "What did you learn about yourself?",
-          "Did any dilemma make you uncomfortable? Why?",
-          "How can leaders make fair decisions in complex situations?"
+          "Which core skill resonates the most with you?"
         ]
       },
       {
-        title: "Journaling & Close",
-        facilitatorScript: "Next week, we step into advocacy, campaigning, and community action — where your leadership becomes a force for change.",
+        title: "Journaling & Close (15 minutes)",
+        facilitatorScript: "In this workshop we have discussed in detail what inclusive leadership is and how we can all use our skills in line with the core traits. Next is the most exciting part — your responsibility is to reflect on what you have learnt and apply this to your day to day, starting with your campaign.",
         content: [],
-        journalPrompt: "When I face a difficult decision, which value do I want to lead with?"
+        journalPrompt: "What core skills can I use to improve my leadership skills and ensure I lead inclusively? What is one inclusive leadership behaviour you will apply this week? How can I apply these skills with my campaign?"
       }
     ]
   },
