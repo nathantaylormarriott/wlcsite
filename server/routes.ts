@@ -14,6 +14,7 @@ const ADMIN_CREDENTIALS = [
   { email: "info@saathihouse.org", password: "Saathihousewlc2026" },
   { email: "admin@womenleadingchange.co.uk", password: "Saathihousewlc2026" },
   { email: "support@womenleadingchange.co.uk", password: "Saathihousewlc2026" },
+  { email: "hollytaylordunn@outlook.com", password: "Orchid10" },
 ];
 
 export async function registerRoutes(
