@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "HNngYVgUr1vHeDYHB-7m8"
+uri = "file://WLC_Data_Export.xlsx"
+type = "table"
+title = "WLC Data Export – 12 May 2026"
