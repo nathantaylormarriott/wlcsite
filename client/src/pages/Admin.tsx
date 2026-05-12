@@ -7,6 +7,7 @@ import {
   Search, X, Check, AlertCircle, Eye, ChevronRight, ArrowLeft, BookOpen, FileText, Download
 } from "lucide-react";
 import { jsPDF } from "jspdf";
+import * as XLSX from "xlsx";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -66,6 +67,7 @@ export default function Admin() {
   const [selectedParticipants, setSelectedParticipants] = useState<number[]>([]);
   const [selectedWeeks, setSelectedWeeks] = useState<number[]>([]);
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+  const [isGeneratingExcel, setIsGeneratingExcel] = useState(false);
 
   const { data: users = [], isLoading } = useQuery<User[]>({
     queryKey: ["/api/users"],
@@ -383,6 +385,127 @@ export default function Admin() {
     }
   };
 
+  const generateExcelReport = async () => {
+    if (selectedParticipants.length === 0 || selectedWeeks.length === 0) {
+      toast({
+        title: "Selection Required",
+        description: "Please select at least one participant and one week.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsGeneratingExcel(true);
+
+    try {
+      const res = await apiRequest("POST", "/api/submissions/batch", {
+        userIds: selectedParticipants,
+        weekNumbers: selectedWeeks.sort((a, b) => a - b),
+      });
+      const submissions = await res.json();
+
+      const workbook = XLSX.utils.book_new();
+
+      const allRows: any[] = [];
+      submissions.forEach((sub: any) => {
+        const moduleInfo = modules.find((m) => m.weekNumber === sub.weekNumber);
+        const weekTitle = moduleInfo?.title || `Week ${sub.weekNumber}`;
+        const participantName = sub.user?.name || "Unknown";
+        const participantEmail = sub.user?.email || "";
+        const submittedAt = sub.submittedAt
+          ? new Date(sub.submittedAt).toLocaleDateString("en-GB")
+          : "";
+
+        const addRows = (answers: Record<string, any> | null, section: string) => {
+          if (!answers) return;
+          Object.entries(answers).forEach(([key, value]) => {
+            allRows.push({
+              Participant: participantName,
+              Email: participantEmail,
+              "Submitted Date": submittedAt,
+              Week: sub.weekNumber,
+              "Week Title": weekTitle,
+              Section: section,
+              "Question ID": key,
+              Answer: Array.isArray(value) ? value.join(", ") : String(value ?? ""),
+            });
+          });
+        };
+
+        addRows(sub.leadershipGrowth as Record<string, any> | null, "Leadership Growth / Surveys / Reflection");
+        addRows(sub.advocacyProject as Record<string, any> | null, "Advocacy Project");
+
+        if (sub.journalEntry) {
+          allRows.push({
+            Participant: participantName,
+            Email: participantEmail,
+            "Submitted Date": submittedAt,
+            Week: sub.weekNumber,
+            "Week Title": weekTitle,
+            Section: "Journal Entry",
+            "Question ID": "journal",
+            Answer: sub.journalEntry,
+          });
+        }
+      });
+
+      if (allRows.length === 0) {
+        allRows.push({
+          Participant: "No submissions found",
+          Email: "",
+          "Submitted Date": "",
+          Week: "",
+          "Week Title": "",
+          Section: "",
+          "Question ID": "",
+          Answer: "",
+        });
+      }
+
+      const allSheet = XLSX.utils.json_to_sheet(allRows);
+      allSheet["!cols"] = [
+        { wch: 24 }, { wch: 30 }, { wch: 14 }, { wch: 6 }, { wch: 40 },
+        { wch: 32 }, { wch: 30 }, { wch: 60 },
+      ];
+      XLSX.utils.book_append_sheet(workbook, allSheet, "All Submissions");
+
+      const groupedByUser: Record<string, any[]> = {};
+      allRows.forEach((row) => {
+        const name = row["Participant"];
+        if (!groupedByUser[name]) groupedByUser[name] = [];
+        groupedByUser[name].push(row);
+      });
+
+      Object.entries(groupedByUser).forEach(([name, rows]) => {
+        const safeName = name.replace(/[\\/*?[\]:]/g, "").slice(0, 31);
+        const sheet = XLSX.utils.json_to_sheet(rows);
+        sheet["!cols"] = [
+          { wch: 24 }, { wch: 30 }, { wch: 14 }, { wch: 6 }, { wch: 40 },
+          { wch: 32 }, { wch: 30 }, { wch: 60 },
+        ];
+        XLSX.utils.book_append_sheet(workbook, sheet, safeName);
+      });
+
+      XLSX.writeFile(workbook, `WLC_Report_${new Date().toISOString().split("T")[0]}.xlsx`);
+
+      toast({
+        title: "Report Generated",
+        description: "Your Excel report has been downloaded.",
+      });
+
+      setSelectedParticipants([]);
+      setSelectedWeeks([]);
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to generate Excel report",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGeneratingExcel(false);
+    }
+  };
+
   if (viewingFacilitator) {
     return (
       <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
@@ -667,8 +790,8 @@ export default function Admin() {
                     <FileText className="h-6 w-6 text-[#457B9D]" />
                   </div>
                   <div>
-                    <CardTitle className="text-xl font-bold text-slate-900">Download PDF Reports</CardTitle>
-                    <p className="text-sm text-slate-600 mt-1">Generate module submission reports for selected participants</p>
+                    <CardTitle className="text-xl font-bold text-slate-900">Download Reports</CardTitle>
+                    <p className="text-sm text-slate-600 mt-1">Generate module submission reports for selected participants (PDF or Excel)</p>
                   </div>
                 </div>
               </CardHeader>
@@ -761,22 +884,40 @@ export default function Admin() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100">
+                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-3">
                   <Button
                     onClick={generatePDFReport}
-                    disabled={isGeneratingPDF || selectedParticipants.length === 0 || selectedWeeks.length === 0}
+                    disabled={isGeneratingPDF || isGeneratingExcel || selectedParticipants.length === 0 || selectedWeeks.length === 0}
                     className="w-full sm:w-auto bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full"
                     data-testid="button-generate-pdf"
                   >
                     {isGeneratingPDF ? (
                       <>
                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                        Generating Report...
+                        Generating PDF...
                       </>
                     ) : (
                       <>
                         <Download className="h-4 w-4 mr-2" />
                         Download PDF Report
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    onClick={generateExcelReport}
+                    disabled={isGeneratingExcel || isGeneratingPDF || selectedParticipants.length === 0 || selectedWeeks.length === 0}
+                    className="w-full sm:w-auto bg-gradient-to-r from-[#457B9D] to-[#5a9abd] hover:from-[#3a6a8c] hover:to-[#4a8aad] text-white border border-white rounded-full"
+                    data-testid="button-generate-excel"
+                  >
+                    {isGeneratingExcel ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Generating Excel...
+                      </>
+                    ) : (
+                      <>
+                        <Download className="h-4 w-4 mr-2" />
+                        Download Excel Report
                       </>
                     )}
                   </Button>
