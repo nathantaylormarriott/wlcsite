@@ -10,7 +10,12 @@ import {
   Target,
   User,
   Calendar,
-  Loader2
+  Loader2,
+  ClipboardList,
+  BarChart3,
+  Award,
+  CheckSquare,
+  Sparkles
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -219,6 +224,131 @@ export default function SubmissionView() {
                     <p className="font-medium text-slate-700">{q.question}</p>
                     <div className="bg-slate-50 rounded-lg p-4">
                       {renderAnswer(q.id, advocacyAnswers, q.type)}
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.preProgrammeSurvey && module.preProgrammeSurvey.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-violet-50 to-purple-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-violet-100 rounded-lg">
+                    <ClipboardList className="h-5 w-5 text-violet-600" />
+                  </div>
+                  Pre-Programme Survey
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.preProgrammeSurvey.map((q) => (
+                  <div key={q.id} className="space-y-2">
+                    <p className="font-medium text-slate-700">{q.question}</p>
+                    <div className="bg-slate-50 rounded-lg p-4">
+                      {renderAnswer(q.id, leadershipAnswers, q.type)}
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.midProgrammeReview && module.midProgrammeReview.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-amber-100 rounded-lg">
+                    <BarChart3 className="h-5 w-5 text-amber-600" />
+                  </div>
+                  Mid-Programme Review
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.midProgrammeReview.map((q) => (
+                  <div key={q.id} className="space-y-2">
+                    <p className="font-medium text-slate-700">{q.question}</p>
+                    <div className="bg-slate-50 rounded-lg p-4">
+                      {renderAnswer(q.id, leadershipAnswers, q.type)}
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.evaluationCriteria && module.evaluationCriteria.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-teal-100 rounded-lg">
+                    <CheckSquare className="h-5 w-5 text-teal-600" />
+                  </div>
+                  Evaluation Criteria
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.evaluationCriteria.map((q) => (
+                  <div key={q.id} className="space-y-2">
+                    <p className="font-medium text-slate-700">{q.question}</p>
+                    <div className="bg-slate-50 rounded-lg p-4">
+                      {renderAnswer(q.id, leadershipAnswers, q.type)}
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.postProgrammeSurvey && module.postProgrammeSurvey.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-emerald-50 to-green-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-emerald-100 rounded-lg">
+                    <Award className="h-5 w-5 text-emerald-600" />
+                  </div>
+                  Post-Programme Survey
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.postProgrammeSurvey.map((q) => (
+                  <div key={q.id} className="space-y-2">
+                    <p className="font-medium text-slate-700">{q.question}</p>
+                    <div className="bg-slate-50 rounded-lg p-4">
+                      {renderAnswer(q.id, leadershipAnswers, q.type)}
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </motion.section>
+        )}
+
+        {module.sessionReflection && module.sessionReflection.length > 0 && (
+          <motion.section variants={itemVariants} className="mb-8">
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-sky-50 to-blue-50 border-b border-slate-100">
+                <CardTitle className="flex items-center gap-3 text-slate-900">
+                  <div className="p-2 bg-sky-100 rounded-lg">
+                    <Sparkles className="h-5 w-5 text-sky-600" />
+                  </div>
+                  Session Reflection
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                {module.sessionReflection.map((q) => (
+                  <div key={q.id} className="space-y-2">
+                    <p className="font-medium text-slate-700">{q.question}</p>
+                    <div className="bg-slate-50 rounded-lg p-4">
+                      {renderAnswer(q.id, leadershipAnswers, q.type)}
                     </div>
                   </div>
                 ))}
