@@ -398,11 +398,24 @@ export default function Admin() {
     setIsGeneratingExcel(true);
 
     try {
-      const res = await apiRequest("POST", "/api/submissions/batch", {
-        userIds: selectedParticipants,
-        weekNumbers: selectedWeeks.sort((a, b) => a - b),
-      });
-      const submissions = await res.json();
+      const sortedWeeks = selectedWeeks.sort((a, b) => a - b);
+
+      const [submissionsRes, ...feedbackResults] = await Promise.all([
+        apiRequest("POST", "/api/submissions/batch", {
+          userIds: selectedParticipants,
+          weekNumbers: sortedWeeks,
+        }),
+        ...selectedParticipants.map((id) =>
+          apiRequest("GET", `/api/feedback/${id}`).then((r) => r.json())
+        ),
+      ]);
+
+      const submissions = await submissionsRes.json();
+
+      // Flatten all feedback, filter to selected weeks only
+      const allFeedback: any[] = feedbackResults.flat().filter(
+        (f: any) => sortedWeeks.includes(f.weekNumber)
+      );
 
       const workbook = XLSX.utils.book_new();
 
@@ -485,6 +498,41 @@ export default function Admin() {
         ];
         XLSX.utils.book_append_sheet(workbook, sheet, safeName);
       });
+
+      // Facilitator Feedback sheet
+      const feedbackRows = allFeedback
+        .sort((a, b) => {
+          const nameA = participants.find((p) => p.id === a.participantId)?.name || "";
+          const nameB = participants.find((p) => p.id === b.participantId)?.name || "";
+          return nameA.localeCompare(nameB) || a.weekNumber - b.weekNumber;
+        })
+        .map((f: any) => {
+          const moduleInfo = modules.find((m) => m.weekNumber === f.weekNumber);
+          const participant = participants.find((p) => p.id === f.participantId);
+          return {
+            Participant: participant?.name || "Unknown",
+            "Participant Email": participant?.email || "",
+            Week: f.weekNumber,
+            "Week Title": moduleInfo?.title || `Week ${f.weekNumber}`,
+            Facilitator: f.facilitator?.name || "Unknown",
+            "Facilitator Email": f.facilitator?.email || "",
+            Feedback: f.feedback || "",
+            "Submitted Date": f.submittedAt
+              ? new Date(f.submittedAt).toLocaleDateString("en-GB")
+              : "",
+          };
+        });
+
+      const feedbackSheet = XLSX.utils.json_to_sheet(
+        feedbackRows.length > 0
+          ? feedbackRows
+          : [{ Note: "No facilitator feedback found for the selected participants and weeks." }]
+      );
+      feedbackSheet["!cols"] = [
+        { wch: 24 }, { wch: 30 }, { wch: 6 }, { wch: 40 },
+        { wch: 22 }, { wch: 30 }, { wch: 70 }, { wch: 14 },
+      ];
+      XLSX.utils.book_append_sheet(workbook, feedbackSheet, "Facilitator Feedback");
 
       XLSX.writeFile(workbook, `WLC_Report_${new Date().toISOString().split("T")[0]}.xlsx`);
 
