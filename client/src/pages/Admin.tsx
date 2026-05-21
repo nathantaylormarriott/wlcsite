@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import type { User, ModuleSubmission, FacilitatorModuleCompletion } from "@shared/schema";
+import type { User, ModuleSubmission, FacilitatorModuleCompletion, FacilitatorFeedbackForm } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -68,6 +68,9 @@ export default function Admin() {
   const [selectedWeeks, setSelectedWeeks] = useState<number[]>([]);
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [isGeneratingExcel, setIsGeneratingExcel] = useState(false);
+  const [expandedFormId, setExpandedFormId] = useState<number | null>(null);
+  const [isExportingFormsPDF, setIsExportingFormsPDF] = useState(false);
+  const [isExportingFormsExcel, setIsExportingFormsExcel] = useState(false);
 
   const { data: users = [], isLoading } = useQuery<User[]>({
     queryKey: ["/api/users"],
@@ -89,6 +92,10 @@ export default function Admin() {
   const { data: facilitatorCompletions = [] } = useQuery<FacilitatorModuleCompletion[]>({
     queryKey: ["/api/facilitators", viewingFacilitator?.id, "completions"],
     enabled: !!viewingFacilitator?.id,
+  });
+
+  const { data: feedbackForms = [] } = useQuery<FacilitatorFeedbackForm[]>({
+    queryKey: ["/api/facilitator-feedback-forms"],
   });
 
   const createUserMutation = useMutation({
@@ -554,6 +561,163 @@ export default function Admin() {
     }
   };
 
+  const exportFormsPDF = () => {
+    if (feedbackForms.length === 0) {
+      toast({ title: "No submissions", description: "There are no facilitator feedback forms to export.", variant: "destructive" });
+      return;
+    }
+    setIsExportingFormsPDF(true);
+    try {
+      const doc = new jsPDF();
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 20;
+      const cw = pageWidth - margin * 2;
+      let y = margin;
+
+      const addLine = (text: string, size = 10, style: "normal" | "bold" = "normal", color: [number,number,number] = [0,0,0]) => {
+        if (y > pageHeight - 20) { doc.addPage(); y = margin; }
+        doc.setFontSize(size);
+        doc.setFont("helvetica", style);
+        doc.setTextColor(...color);
+        const lines = doc.splitTextToSize(text, cw);
+        doc.text(lines, margin, y);
+        y += lines.length * (size * 0.45) + 2;
+      };
+
+      doc.setFontSize(18);
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(69, 123, 157);
+      doc.text("Women Leading Change", pageWidth / 2, y, { align: "center" });
+      y += 8;
+      doc.setFontSize(13);
+      doc.setTextColor(0, 0, 0);
+      doc.text("Facilitator Feedback – January–June 2026 Cohort", pageWidth / 2, y, { align: "center" });
+      y += 6;
+      doc.setFontSize(9);
+      doc.setTextColor(100, 100, 100);
+      doc.text(`Generated: ${new Date().toLocaleDateString("en-GB")}  |  Total submissions: ${feedbackForms.length}`, pageWidth / 2, y, { align: "center" });
+      y += 12;
+
+      feedbackForms.forEach((form, idx) => {
+        if (idx > 0) { doc.addPage(); y = margin; }
+        const fd = form.formData as any;
+
+        doc.setFillColor(69, 123, 157);
+        doc.rect(margin, y, cw, 9, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "bold");
+        doc.text(`${form.facilitatorName}  —  ${form.sessionTopic}`, margin + 3, y + 6.5);
+        doc.setTextColor(0, 0, 0);
+        y += 13;
+
+        const row = (label: string, value: string) => {
+          if (!value) return;
+          if (y > pageHeight - 20) { doc.addPage(); y = margin; }
+          doc.setFontSize(9);
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(70, 70, 70);
+          doc.text(label + ":", margin, y);
+          doc.setFont("helvetica", "normal");
+          doc.setTextColor(0, 0, 0);
+          const lines = doc.splitTextToSize(value, cw - 45);
+          doc.text(lines, margin + 45, y);
+          y += Math.max(lines.length * 4.5, 5) + 1.5;
+        };
+
+        addLine("SESSION DETAILS", 9, "bold", [69, 123, 157]);
+        row("Date", new Date(form.sessionDate).toLocaleDateString("en-GB"));
+        row("Location", form.location);
+        row("Duration", form.sessionDuration);
+        row("Participants", form.numberOfParticipants);
+        y += 3;
+        addLine("DELIVERY REFLECTION", 9, "bold", [69, 123, 157]);
+        row("Objectives achieved", fd.objectivesAchieved);
+        if (fd.objectivesComments) row("Comments", fd.objectivesComments);
+        row("Engagement", fd.participantEngagement);
+        if (fd.engagementContribution) row("What contributed", fd.engagementContribution);
+        if (fd.groupDynamicsComments) row("Group dynamics", fd.groupDynamicsComments);
+        row("Content relevance", fd.contentRelevance);
+        row("Time management", fd.timeManagement);
+        y += 3;
+        addLine("IMPACT & OUTCOMES", 9, "bold", [69, 123, 157]);
+        if (fd.learningOutcomes) row("Learning outcomes", fd.learningOutcomes);
+        if (fd.strongestLearningMoments) row("Strongest moments", fd.strongestLearningMoments);
+        if (fd.areasForImprovement?.length) row("Areas for improvement", fd.areasForImprovement.join(", "));
+        y += 3;
+        addLine("PROGRAMME INSIGHT", 9, "bold", [69, 123, 157]);
+        row("Participant progression", fd.participantProgression);
+        if (fd.progressionElaboration) row("Elaboration", fd.progressionElaboration);
+        if (fd.recommendations) row("Recommendations", fd.recommendations);
+        row("Deliver again?", fd.wouldDeliverAgain);
+        y += 3;
+        addLine("FINAL REFLECTION", 9, "bold", [69, 123, 157]);
+        if (fd.oneWordDescription) row("One word", fd.oneWordDescription);
+        if (fd.additionalComments) row("Additional comments", fd.additionalComments);
+        if (fd.overallRating) row("Overall rating", `${fd.overallRating}/10`);
+        row("Submitted", form.submittedAt ? new Date(form.submittedAt).toLocaleDateString("en-GB") : "");
+      });
+
+      doc.save(`facilitator-feedback-forms-${new Date().toISOString().slice(0,10)}.pdf`);
+      toast({ title: "PDF Exported", description: `${feedbackForms.length} form(s) exported.` });
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message || "Failed to export PDF", variant: "destructive" });
+    } finally {
+      setIsExportingFormsPDF(false);
+    }
+  };
+
+  const exportFormsExcel = () => {
+    if (feedbackForms.length === 0) {
+      toast({ title: "No submissions", description: "There are no facilitator feedback forms to export.", variant: "destructive" });
+      return;
+    }
+    setIsExportingFormsExcel(true);
+    try {
+      const rows = feedbackForms.map((form) => {
+        const fd = form.formData as any;
+        return {
+          "Facilitator Name": form.facilitatorName,
+          "Session Topic": form.sessionTopic,
+          "Session Date": form.sessionDate,
+          "Location": form.location,
+          "Duration": form.sessionDuration,
+          "No. of Participants": form.numberOfParticipants,
+          "Objectives Achieved": fd.objectivesAchieved || "",
+          "Objectives Comments": fd.objectivesComments || "",
+          "Participant Engagement": fd.participantEngagement || "",
+          "Engagement Contribution": fd.engagementContribution || "",
+          "Group Dynamics": fd.groupDynamicsComments || "",
+          "Content Relevance": fd.contentRelevance || "",
+          "Time Management": fd.timeManagement || "",
+          "Learning Outcomes": fd.learningOutcomes || "",
+          "Strongest Learning Moments": fd.strongestLearningMoments || "",
+          "Areas for Improvement": Array.isArray(fd.areasForImprovement) ? fd.areasForImprovement.join(", ") : "",
+          "Participant Progression": fd.participantProgression || "",
+          "Progression Elaboration": fd.progressionElaboration || "",
+          "Recommendations": fd.recommendations || "",
+          "Would Deliver Again": fd.wouldDeliverAgain || "",
+          "One Word Description": fd.oneWordDescription || "",
+          "Additional Comments": fd.additionalComments || "",
+          "Overall Rating": fd.overallRating != null ? fd.overallRating : "",
+          "Submitted": form.submittedAt ? new Date(form.submittedAt).toLocaleDateString("en-GB") : "",
+        };
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws["!cols"] = Object.keys(rows[0] || {}).map(() => ({ wch: 28 }));
+      XLSX.utils.book_append_sheet(wb, ws, "Facilitator Feedback Forms");
+      XLSX.writeFile(wb, `facilitator-feedback-forms-${new Date().toISOString().slice(0,10)}.xlsx`);
+      toast({ title: "Excel Exported", description: `${feedbackForms.length} form(s) exported.` });
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message || "Failed to export Excel", variant: "destructive" });
+    } finally {
+      setIsExportingFormsExcel(false);
+    }
+  };
+
   if (viewingFacilitator) {
     return (
       <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
@@ -970,6 +1134,144 @@ export default function Admin() {
                     )}
                   </Button>
                 </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="mt-8">
+            <Card className="border-0 shadow-xl bg-white rounded-2xl overflow-hidden">
+              <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-[#457B9D]/10 via-[#A8DADC]/20 to-[#E6A697]/10 p-4 sm:p-6">
+                <div className="flex flex-wrap items-start gap-3">
+                  <div className="p-3 bg-white/70 backdrop-blur-sm rounded-xl">
+                    <FileText className="h-6 w-6 text-[#457B9D]" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <CardTitle className="text-xl font-bold text-slate-900">Facilitator Feedback Forms</CardTitle>
+                    <p className="text-sm text-slate-600 mt-1">
+                      Quality assurance submissions from facilitators — {feedbackForms.length} form{feedbackForms.length !== 1 ? "s" : ""} submitted
+                    </p>
+                  </div>
+                  <div className="flex gap-2 flex-wrap">
+                    <Button
+                      onClick={exportFormsPDF}
+                      disabled={isExportingFormsPDF || feedbackForms.length === 0}
+                      size="sm"
+                      className="bg-gradient-to-r from-[#457B9D] to-[#3a6a89] hover:from-[#3a6a89] hover:to-[#2f5870] text-white rounded-full"
+                      data-testid="button-export-forms-pdf"
+                    >
+                      {isExportingFormsPDF ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Download className="h-4 w-4 mr-1.5" />}
+                      Export PDF
+                    </Button>
+                    <Button
+                      onClick={exportFormsExcel}
+                      disabled={isExportingFormsExcel || feedbackForms.length === 0}
+                      size="sm"
+                      variant="outline"
+                      className="border-[#457B9D]/30 text-[#457B9D] hover:bg-[#457B9D]/5 rounded-full"
+                      data-testid="button-export-forms-excel"
+                    >
+                      {isExportingFormsExcel ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Download className="h-4 w-4 mr-1.5" />}
+                      Export Excel
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-0">
+                {feedbackForms.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-12 text-slate-400">
+                    <FileText className="h-10 w-10 mb-3 text-slate-200" />
+                    <p className="font-medium text-slate-500">No feedback forms submitted yet</p>
+                    <p className="text-sm mt-1">Forms submitted at <span className="font-mono text-xs">/facilitator-feedback</span> will appear here</p>
+                  </div>
+                ) : (
+                  <div className="divide-y divide-slate-100">
+                    {feedbackForms.map((form) => {
+                      const fd = form.formData as any;
+                      const isExpanded = expandedFormId === form.id;
+                      return (
+                        <div key={form.id} data-testid={`form-row-${form.id}`}>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedFormId(isExpanded ? null : form.id)}
+                            className="w-full text-left p-4 sm:px-6 hover:bg-slate-50/60 transition-colors flex items-center justify-between gap-4"
+                            data-testid={`button-expand-form-${form.id}`}
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#457B9D]/10 text-[#457B9D] font-bold flex-shrink-0">
+                                {form.facilitatorName.charAt(0).toUpperCase()}
+                              </div>
+                              <div className="min-w-0">
+                                <p className="font-semibold text-slate-900 truncate">{form.facilitatorName}</p>
+                                <p className="text-sm text-slate-500 truncate">{form.sessionTopic}</p>
+                                <p className="text-xs text-slate-400">
+                                  {form.sessionDate ? new Date(form.sessionDate).toLocaleDateString("en-GB") : ""} · {form.location} · {form.numberOfParticipants} participants
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3 flex-shrink-0">
+                              {fd.overallRating && (
+                                <span className="text-xs font-semibold bg-[#457B9D]/10 text-[#457B9D] px-2.5 py-1 rounded-full">
+                                  {fd.overallRating}/10
+                                </span>
+                              )}
+                              <ChevronRight className={`h-5 w-5 text-slate-300 transition-transform ${isExpanded ? "rotate-90" : ""}`} />
+                            </div>
+                          </button>
+
+                          {isExpanded && (
+                            <div className="px-4 sm:px-6 pb-5 bg-slate-50/40">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                                {[
+                                  ["Duration", form.sessionDuration],
+                                  ["Objectives achieved", fd.objectivesAchieved],
+                                  ["Engagement", fd.participantEngagement],
+                                  ["Content relevance", fd.contentRelevance],
+                                  ["Time management", fd.timeManagement],
+                                  ["Participant progression", fd.participantProgression],
+                                  ["Would deliver again?", fd.wouldDeliverAgain],
+                                  ...(fd.oneWordDescription ? [["One word", fd.oneWordDescription]] : []),
+                                ].map(([label, value]) => value ? (
+                                  <div key={label} className="bg-white rounded-lg p-3 border border-slate-100">
+                                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">{label}</p>
+                                    <p className="text-sm font-medium text-slate-800">{value}</p>
+                                  </div>
+                                ) : null)}
+                              </div>
+                              {[
+                                ["Objectives Comments", fd.objectivesComments],
+                                ["What contributed to engagement", fd.engagementContribution],
+                                ["Group Dynamics", fd.groupDynamicsComments],
+                                ["Learning Outcomes", fd.learningOutcomes],
+                                ["Strongest Learning Moments", fd.strongestLearningMoments],
+                                ["Progression Elaboration", fd.progressionElaboration],
+                                ["Recommendations", fd.recommendations],
+                                ["Additional Comments", fd.additionalComments],
+                              ].filter(([, v]) => v).map(([label, value]) => (
+                                <div key={label} className="bg-white rounded-lg p-3 border border-slate-100 mb-2">
+                                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">{label}</p>
+                                  <p className="text-sm text-slate-700 whitespace-pre-wrap">{value}</p>
+                                </div>
+                              ))}
+                              {fd.areasForImprovement?.length > 0 && (
+                                <div className="bg-white rounded-lg p-3 border border-slate-100 mb-2">
+                                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Areas for Improvement</p>
+                                  <div className="flex flex-wrap gap-1.5">
+                                    {fd.areasForImprovement.map((area: string) => (
+                                      <span key={area} className="px-2.5 py-1 rounded-full bg-[#E6A697]/20 text-[#c4756a] text-xs font-medium">{area}</span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                              <p className="text-xs text-slate-400 mt-2">
+                                Submitted: {form.submittedAt ? new Date(form.submittedAt).toLocaleString("en-GB") : ""}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </motion.div>

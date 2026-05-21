@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { users, moduleSubmissions, facilitatorModuleCompletions, participantFeedback, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion, type ParticipantFeedback, type InsertParticipantFeedback } from "@shared/schema";
+import { users, moduleSubmissions, facilitatorModuleCompletions, participantFeedback, facilitatorFeedbackForms, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion, type ParticipantFeedback, type InsertParticipantFeedback, type FacilitatorFeedbackForm, type InsertFacilitatorFeedbackForm } from "@shared/schema";
 import { eq, ne, and, inArray, desc } from "drizzle-orm";
 
 export interface IStorage {
@@ -25,6 +25,9 @@ export interface IStorage {
   
   getParticipantFeedback(participantId: number): Promise<(ParticipantFeedback & { facilitator: User })[]>;
   createParticipantFeedback(feedback: InsertParticipantFeedback): Promise<ParticipantFeedback>;
+
+  getAllFacilitatorFeedbackForms(): Promise<FacilitatorFeedbackForm[]>;
+  createFacilitatorFeedbackForm(form: InsertFacilitatorFeedbackForm): Promise<FacilitatorFeedbackForm>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -181,6 +184,18 @@ export class DatabaseStorage implements IStorage {
 
   async createParticipantFeedback(feedback: InsertParticipantFeedback): Promise<ParticipantFeedback> {
     const [result] = await db.insert(participantFeedback).values(feedback).returning();
+    return result;
+  }
+
+  async getAllFacilitatorFeedbackForms(): Promise<FacilitatorFeedbackForm[]> {
+    return await db
+      .select()
+      .from(facilitatorFeedbackForms)
+      .orderBy(desc(facilitatorFeedbackForms.submittedAt));
+  }
+
+  async createFacilitatorFeedbackForm(form: InsertFacilitatorFeedbackForm): Promise<FacilitatorFeedbackForm> {
+    const [result] = await db.insert(facilitatorFeedbackForms).values(form).returning();
     return result;
   }
 }

@@ -19,6 +19,7 @@ const ParticipantModule = lazy(() => import("@/pages/ParticipantModule"));
 const FacilitatorDashboard = lazy(() => import("@/pages/FacilitatorDashboard"));
 const FacilitatorModule = lazy(() => import("@/pages/FacilitatorModule"));
 const SubmissionView = lazy(() => import("@/pages/SubmissionView"));
+const FacilitatorFeedbackForm = lazy(() => import("@/pages/FacilitatorFeedbackForm"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function ScrollToTop() {
@@ -72,6 +73,7 @@ function Router() {
           <Route path="/facilitator/module/:weekNumber" component={FacilitatorModule} />
           <Route path="/facilitator/submission/:userId/:weekNumber" component={SubmissionView} />
           <Route path="/admin/submission/:userId/:weekNumber" component={SubmissionView} />
+          <Route path="/facilitator-feedback" component={() => <PageWrapper><FacilitatorFeedbackForm /></PageWrapper>} />
           <Route component={NotFound} />
         </Switch>
       </AnimatePresence>

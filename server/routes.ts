@@ -2,7 +2,7 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api, adminLoginSchema, userLoginSchema, resetPasswordSchema } from "@shared/routes";
-import { insertModuleSubmissionSchema, insertFacilitatorModuleCompletionSchema, insertParticipantFeedbackSchema } from "@shared/schema";
+import { insertModuleSubmissionSchema, insertFacilitatorModuleCompletionSchema, insertParticipantFeedbackSchema, insertFacilitatorFeedbackFormSchema } from "@shared/schema";
 import { moduleContent, getModuleContent } from "@shared/moduleContent";
 import { facilitatorModuleContent, getFacilitatorModuleContent } from "@shared/facilitatorModuleContent";
 import { z } from "zod";
@@ -422,6 +422,28 @@ export async function registerRoutes(
       const input = insertParticipantFeedbackSchema.parse(req.body);
       const feedback = await storage.createParticipantFeedback(input);
       res.status(201).json(feedback);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
+  app.get("/api/facilitator-feedback-forms", async (req, res) => {
+    try {
+      const forms = await storage.getAllFacilitatorFeedbackForms();
+      res.json(forms);
+    } catch (err) {
+      throw err;
+    }
+  });
+
+  app.post("/api/facilitator-feedback-forms", async (req, res) => {
+    try {
+      const input = insertFacilitatorFeedbackFormSchema.parse(req.body);
+      const form = await storage.createFacilitatorFeedbackForm(input);
+      res.status(201).json(form);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });

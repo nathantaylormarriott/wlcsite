@@ -112,6 +112,26 @@ export interface ActivityItem {
   instructions: string[];
 }
 
+export const facilitatorFeedbackForms = pgTable("facilitator_feedback_forms", {
+  id: serial("id").primaryKey(),
+  facilitatorName: text("facilitator_name").notNull(),
+  sessionTopic: text("session_topic").notNull(),
+  sessionDate: text("session_date").notNull(),
+  location: text("location").notNull(),
+  sessionDuration: text("session_duration").notNull(),
+  numberOfParticipants: text("number_of_participants").notNull(),
+  formData: jsonb("form_data").notNull(),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+});
+
+export const insertFacilitatorFeedbackFormSchema = createInsertSchema(facilitatorFeedbackForms).omit({
+  id: true,
+  submittedAt: true,
+});
+
+export type FacilitatorFeedbackForm = typeof facilitatorFeedbackForms.$inferSelect;
+export type InsertFacilitatorFeedbackForm = z.infer<typeof insertFacilitatorFeedbackFormSchema>;
+
 export const participantFeedback = pgTable("participant_feedback", {
   id: serial("id").primaryKey(),
   participantId: integer("participant_id").notNull().references(() => users.id, { onDelete: "cascade" }),
