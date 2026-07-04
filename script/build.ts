@@ -32,11 +32,18 @@ const allowlist = [
   "zod-validation-error",
 ];
 
+const isNetlify = process.env.NETLIFY_BUILD === "true" || process.env.NETLIFY === "true";
+
 async function buildAll() {
   await rm("dist", { recursive: true, force: true });
 
   console.log("building client...");
   await viteBuild();
+
+  if (isNetlify) {
+    console.log("Netlify build: skipping server bundle (functions handled by Netlify)");
+    return;
+  }
 
   console.log("building server...");
   const pkg = JSON.parse(await readFile("package.json", "utf-8"));
