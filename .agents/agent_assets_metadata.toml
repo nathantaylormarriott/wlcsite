@@ -12,3 +12,9 @@ id = "OnsP6jMtbFDi6jNofN0f-"
 uri = "file://database-export.sql.gz"
 type = "unspecified"
 title = "database-export.sql.gz"
+
+[[outputs]]
+id = "sSn59wjqoTlU4YPXZNn8Z"
+uri = "file://supabase-import.sql.gz"
+type = "unspecified"
+title = "supabase-import.sql.gz — paste this into Supabase SQL Editor"
