@@ -10,12 +10,17 @@
 [functions]
   node_bundler = "esbuild"
 
+# API requests: redirect to the serverless function.
+# The :splat captures everything after /api/ and forwards it as event.path.
+# The handler in netlify/functions/api.ts restores the /api prefix before
+# passing to Express so all registered routes continue to match.
 [[redirects]]
   from = "/api/*"
-  to = "/.netlify/functions/api"
+  to = "/.netlify/functions/api/:splat"
   status = 200
   force = true
 
+# SPA fallback: all other routes serve the React app.
 [[redirects]]
   from = "/*"
   to = "/index.html"
