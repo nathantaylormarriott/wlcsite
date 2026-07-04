@@ -6,3 +6,9 @@ id = "HNngYVgUr1vHeDYHB-7m8"
 uri = "file://WLC_Data_Export.xlsx"
 type = "table"
 title = "WLC Data Export – 12 May 2026"
+
+[[outputs]]
+id = "OnsP6jMtbFDi6jNofN0f-"
+uri = "file://database-export.sql.gz"
+type = "unspecified"
+title = "database-export.sql.gz"
