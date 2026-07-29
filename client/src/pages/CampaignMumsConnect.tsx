@@ -4,7 +4,6 @@ import {
   Users,
   GraduationCap,
   Heart,
-  Building2,
   Coffee,
   HeartHandshake,
   Mail,
@@ -97,12 +96,6 @@ const keyHighlights = [
     icon: Heart,
     label: "Over 1 year",
     detail: "one mother shared it was the first time in over a year she had done something for herself",
-    gradient: "from-[#E87722] to-[#d06b1a]",
-  },
-  {
-    icon: Building2,
-    label: "Growing",
-    detail: "developing partnerships with Family Hubs, community organisations, and local partners across Birmingham",
     gradient: "from-[#E87722] to-[#d06b1a]",
   },
 ];

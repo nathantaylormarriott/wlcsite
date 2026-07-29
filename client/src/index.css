@@ -49,8 +49,7 @@
 
 @layer utilities {
   .glass-nav {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
+    background: #ffffff;
     border-bottom: 1px solid rgba(69, 123, 157, 0.1);
   }
   
