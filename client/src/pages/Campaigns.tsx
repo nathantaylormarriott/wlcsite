@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { Link } from "wouter";
-import { ArrowRight, Users, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Users } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import heroPattern from "@assets/heroimage_1766254383074.webp";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -12,8 +15,8 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
 };
 
 const campaigns = [
@@ -25,11 +28,9 @@ const campaigns = [
       "Helping parents navigate the SEN system — from EHCPs to school support plans — so every child gets the start they deserve.",
     tags: ["Education", "SEND", "Advocacy"],
     icon: BookOpen,
-    accentColor: "#E87722",
-    textColor: "#000000",
-    bgColor: "#fff7f0",
-    borderColor: "#E87722",
+    lead: "Nazia Shabir",
     active: true,
+    gradient: "from-[#E07C50] to-[#D4694A]",
   },
   {
     slug: null,
@@ -39,11 +40,9 @@ const campaigns = [
       "Our participants are developing powerful advocacy campaigns across a range of community issues. Watch this space.",
     tags: [],
     icon: Users,
-    accentColor: "#9CA3AF",
-    textColor: "#6B7280",
-    bgColor: "#F9FAFB",
-    borderColor: "#E5E7EB",
+    lead: null,
     active: false,
+    gradient: "from-slate-300 to-slate-400",
   },
 ];
 
@@ -56,12 +55,17 @@ export default function Campaigns() {
         path="/campaigns"
       />
 
-      {/* Hero */}
-      <section className="relative py-16 sm:py-24 overflow-hidden bg-white border-b border-slate-100">
+      {/* Hero — matches Home/Mission pattern */}
+      <section className="relative py-16 sm:py-24 overflow-hidden bg-slate-50">
+        <div
+          className="absolute inset-0 bg-cover bg-center z-0 opacity-[0.18]"
+          style={{ backgroundImage: `url(${heroPattern})` }}
+        />
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-0 right-1/4 w-72 h-72 rounded-full blur-3xl opacity-20" style={{ background: "#E87722" }} />
-          <div className="absolute bottom-0 left-1/3 w-60 h-60 rounded-full blur-3xl opacity-10" style={{ background: "#000" }} />
+          <div className="absolute top-0 right-1/4 w-72 h-72 bg-secondary rounded-full blur-3xl opacity-25" />
+          <div className="absolute bottom-0 left-1/3 w-60 h-60 bg-primary rounded-full blur-3xl opacity-15" />
         </div>
+
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -69,29 +73,49 @@ export default function Campaigns() {
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <span
-              className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full"
-              style={{ color: "#E87722", background: "#fff3e8", border: "1px solid #E87722" }}
+              className="inline-block py-2 px-5 rounded-full bg-accent text-white text-xs sm:text-sm font-bold mb-4 sm:mb-6 tracking-wider"
+              style={{ textShadow: "0 1px 4px rgba(0,0,0,0.15)" }}
             >
-              Participant Campaigns
+              PARTICIPANT CAMPAIGNS
             </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-slate-900 mb-6 tracking-tight">
+            <h1
+              className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-slate-900 mb-6 leading-tight"
+              style={{ textShadow: "0 2px 8px rgba(255,255,255,0.6)" }}
+            >
               Change Starts Here
             </h1>
-            <p className="text-lg sm:text-xl text-slate-600 font-light max-w-2xl mx-auto leading-relaxed">
-              Every participant in our programme designs and delivers a real advocacy campaign. These are their stories — built from lived experience, shaped by knowledge, and aimed at lasting impact.
+            <p
+              className="text-lg sm:text-xl text-slate-700 max-w-2xl mx-auto font-medium leading-relaxed"
+              style={{ textShadow: "0 1px 6px rgba(255,255,255,0.5)" }}
+            >
+              Every participant designs and delivers a real advocacy campaign. These are their stories — built from lived experience, shaped by knowledge, and aimed at lasting impact.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Campaign Cards */}
-      <section className="py-16 sm:py-20">
+      <section className="py-16 sm:py-20 bg-white border-y border-slate-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="text-center mb-10 sm:mb-14"
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-slate-900 mb-3">
+              Active Campaigns
+            </h2>
+            <div className="w-16 h-1 bg-accent rounded mx-auto" />
+          </motion.div>
+
           <motion.div
             variants={containerVariants}
             initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
           >
             {campaigns.map((campaign, i) => (
               <motion.div key={i} variants={itemVariants} className="h-full">
@@ -107,52 +131,69 @@ export default function Campaigns() {
           </motion.div>
         </div>
       </section>
+
+      {/* CTA — matches Mission page bottom CTA style */}
+      <section className="py-16 sm:py-20 bg-slate-50">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+          >
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
+              Want to run your own campaign?
+            </h2>
+            <p className="text-slate-600 mb-8 text-base sm:text-lg">
+              Participants in our programme design and lead real advocacy projects with support from our team and facilitators.
+            </p>
+            <Link href="/join">
+              <Button
+                size="lg"
+                className="rounded-full px-8 h-12 sm:h-14 text-base bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20"
+              >
+                Join the Programme
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 }
 
-function CampaignCard({ campaign }: { campaign: typeof campaigns[number] }) {
+function CampaignCard({ campaign }: { campaign: (typeof campaigns)[number] }) {
   const Icon = campaign.icon;
   return (
-    <div
-      className={`h-full rounded-2xl border-2 p-8 flex flex-col transition-all duration-300 ${
+    <Card
+      className={`h-full p-6 sm:p-8 rounded-2xl border border-slate-100 bg-white relative overflow-hidden flex flex-col transition-all duration-300 ${
         campaign.active
-          ? "hover:shadow-xl hover:-translate-y-1 cursor-pointer"
-          : "opacity-70"
+          ? "shadow-sm hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          : "shadow-sm opacity-60"
       }`}
-      style={{
-        background: campaign.bgColor,
-        borderColor: campaign.borderColor,
-      }}
     >
-      <div className="flex items-start justify-between mb-6">
+      {/* Decorative corner — matches site cards */}
+      <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
+
+      <div className="flex items-start justify-between mb-5">
         <div
-          className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: campaign.accentColor }}
+          className={`w-12 sm:w-14 h-12 sm:h-14 bg-gradient-to-br ${campaign.gradient} rounded-xl flex items-center justify-center shadow-lg flex-shrink-0`}
         >
-          <Icon className="h-7 w-7 text-white" />
+          <Icon className="h-6 w-6 text-white" />
         </div>
         {campaign.active && (
-          <span
-            className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
-            style={{ background: campaign.accentColor, color: "#fff" }}
-          >
+          <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 text-primary">
             Active
           </span>
         )}
       </div>
 
       <div className="flex-grow">
-        <p
-          className="text-xs font-bold uppercase tracking-widest mb-2"
-          style={{ color: campaign.accentColor }}
-        >
+        <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2">
           {campaign.subtitle}
         </p>
-        <h2
-          className="text-2xl sm:text-3xl font-bold mb-4"
-          style={{ color: campaign.textColor }}
-        >
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-3">
           {campaign.title}
         </h2>
         <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
@@ -161,12 +202,11 @@ function CampaignCard({ campaign }: { campaign: typeof campaigns[number] }) {
       </div>
 
       {campaign.tags.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-6">
+        <div className="flex flex-wrap gap-2 mt-5">
           {campaign.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs font-semibold px-3 py-1 rounded-full border"
-              style={{ borderColor: campaign.accentColor, color: campaign.accentColor, background: "#fff" }}
+              className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary/20 text-primary"
             >
               {tag}
             </span>
@@ -174,11 +214,18 @@ function CampaignCard({ campaign }: { campaign: typeof campaigns[number] }) {
         </div>
       )}
 
+      {campaign.lead && (
+        <p className="mt-3 text-xs text-slate-400 font-medium">
+          Campaign lead: {campaign.lead}
+        </p>
+      )}
+
       {campaign.active && (
-        <div className="mt-6 flex items-center gap-2 font-semibold text-sm" style={{ color: campaign.accentColor }}>
-          Read campaign <ArrowRight className="h-4 w-4" />
+        <div className="mt-5 flex items-center gap-2 text-primary font-semibold text-sm group">
+          Read campaign{" "}
+          <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
         </div>
       )}
-    </div>
+    </Card>
   );
 }
