@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { Link } from "wouter";
 import { ArrowRight, BookOpen, Users } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
+import senHero from "@assets/sen-hero_1785286641594.webp";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,6 +30,8 @@ const campaigns = [
     icon: BookOpen,
     lead: "Nazia Shabir",
     active: true,
+    image: senHero,
+    imageAlt: "Diverse parents and children outside a school",
     gradient: "from-[#E07C50] to-[#D4694A]",
   },
   {
@@ -42,6 +44,8 @@ const campaigns = [
     icon: Users,
     lead: null,
     active: false,
+    image: null,
+    imageAlt: null,
     gradient: "from-slate-300 to-slate-400",
   },
 ];
@@ -165,67 +169,90 @@ export default function Campaigns() {
 
 function CampaignCard({ campaign }: { campaign: (typeof campaigns)[number] }) {
   const Icon = campaign.icon;
+
   return (
-    <Card
-      className={`h-full p-6 sm:p-8 rounded-2xl border border-slate-100 bg-white relative overflow-hidden flex flex-col transition-all duration-300 ${
+    <div
+      className={`h-full rounded-2xl border border-slate-100 bg-white overflow-hidden flex flex-col transition-all duration-300 ${
         campaign.active
-          ? "shadow-sm hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          ? "shadow-md hover:shadow-2xl hover:-translate-y-1 cursor-pointer"
           : "shadow-sm opacity-60"
       }`}
     >
-      {/* Decorative corner — matches site cards */}
-      <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
+      {/* Image panel */}
+      <div className="relative w-full h-56 sm:h-64 flex-shrink-0 overflow-hidden">
+        {campaign.image ? (
+          <>
+            <img
+              src={campaign.image}
+              alt={campaign.imageAlt ?? ""}
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            {/* Gradient overlay — bottom fade into white for seamless content merge */}
+            <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-60" />
+          </>
+        ) : (
+          <div className={`w-full h-full bg-gradient-to-br ${campaign.gradient} flex items-center justify-center`}>
+            <Icon className="h-16 w-16 text-white/30" />
+          </div>
+        )}
 
-      <div className="flex items-start justify-between mb-5">
-        <div
-          className={`w-12 sm:w-14 h-12 sm:h-14 bg-gradient-to-br ${campaign.gradient} rounded-xl flex items-center justify-center shadow-lg flex-shrink-0`}
-        >
-          <Icon className="h-6 w-6 text-white" />
-        </div>
+        {/* Active badge — top left over image */}
         {campaign.active && (
-          <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 text-primary">
+          <span className="absolute top-3 left-3 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-primary shadow-sm">
             Active
           </span>
         )}
+
+        {/* Icon badge — bottom right corner */}
+        <div
+          className={`absolute bottom-3 right-3 w-10 h-10 bg-gradient-to-br ${campaign.gradient} rounded-xl flex items-center justify-center shadow-lg`}
+        >
+          <Icon className="h-5 w-5 text-white" />
+        </div>
       </div>
 
-      <div className="flex-grow">
-        <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2">
+      {/* Content panel */}
+      <div className="flex flex-col flex-grow p-5 sm:p-6">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-accent mb-1.5">
           {campaign.subtitle}
         </p>
-        <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-3">
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-2 leading-snug">
           {campaign.title}
         </h2>
-        <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+        <p className="text-slate-500 leading-relaxed text-sm flex-grow">
           {campaign.description}
         </p>
+
+        {campaign.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mt-4">
+            {campaign.tags.map((tag) => (
+              <span
+                key={tag}
+                className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary/20 text-primary"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+          {campaign.lead ? (
+            <p className="text-xs text-slate-400 font-medium">
+              Campaign lead: <span className="text-slate-600 font-semibold">{campaign.lead}</span>
+            </p>
+          ) : (
+            <span />
+          )}
+          {campaign.active && (
+            <div className="flex items-center gap-1.5 text-primary font-semibold text-sm">
+              Read campaign
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </div>
+          )}
+        </div>
       </div>
-
-      {campaign.tags.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-5">
-          {campaign.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary/20 text-primary"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {campaign.lead && (
-        <p className="mt-3 text-xs text-slate-400 font-medium">
-          Campaign lead: {campaign.lead}
-        </p>
-      )}
-
-      {campaign.active && (
-        <div className="mt-5 flex items-center gap-2 text-primary font-semibold text-sm group">
-          Read campaign{" "}
-          <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-        </div>
-      )}
-    </Card>
+    </div>
   );
 }

@@ -156,7 +156,7 @@ export function Navbar() {
 
             {/* Campaigns — hover shows dropdown, click navigates to overview */}
             <div
-              className="relative"
+              className="relative w-fit"
               ref={dropdownRef}
               onMouseEnter={() => setCampaignsOpen(true)}
               onMouseLeave={() => setCampaignsOpen(false)}
