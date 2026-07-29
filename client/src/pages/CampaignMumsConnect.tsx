@@ -32,15 +32,13 @@ const sessionMesh =
 const gatheringMesh =
   "radial-gradient(at 20% 15%, #d98bb8 0, transparent 55%), radial-gradient(at 85% 10%, #7C5CBF 0, transparent 55%), radial-gradient(at 10% 85%, #9B7EDE 0, transparent 55%), radial-gradient(at 90% 85%, #E87722 0, transparent 55%), #f7eef8";
 
-function MeshBlock({ mesh, icon: Icon, caption }: { mesh: string; icon: any; caption: string }) {
+function MeshBlock({ mesh, caption }: { mesh: string; caption: string }) {
   return (
     <div>
       <div
-        className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-md border border-slate-100 flex items-center justify-center"
+        className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-md border border-slate-100"
         style={{ background: mesh }}
-      >
-        <Icon className="h-14 w-14 text-white/40" strokeWidth={1.5} />
-      </div>
+      />
       <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">{caption}</p>
     </div>
   );
@@ -298,7 +296,6 @@ export default function CampaignMumsConnect() {
               <motion.div {...fadeUp}>
                 <MeshBlock
                   mesh={communityMesh}
-                  icon={HeartHandshake}
                   caption="Genuine connection — the kind that reminds you you're not alone."
                 />
               </motion.div>
@@ -337,7 +334,6 @@ export default function CampaignMumsConnect() {
               <motion.div {...fadeUp}>
                 <MeshBlock
                   mesh={sessionMesh}
-                  icon={Coffee}
                   caption="Creative activities and honest conversations form the heart of every Mums Connect session."
                 />
               </motion.div>
@@ -368,7 +364,6 @@ export default function CampaignMumsConnect() {
               <motion.div {...fadeUp}>
                 <MeshBlock
                   mesh={gatheringMesh}
-                  icon={Heart}
                   caption="Every session is a reminder that maternal wellbeing matters — and that no one should have to navigate it alone."
                 />
               </motion.div>
@@ -382,7 +377,7 @@ export default function CampaignMumsConnect() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {impactPoints.map((point, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <div className="w-8 h-8 bg-gradient-to-br from-primary to-[#365F7A] rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
+                        <div className="w-8 h-8 bg-gradient-to-br from-[#9B7EDE] to-[#7C5CBF] rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
                           <CheckCircle2 className="h-4 w-4 text-white" />
                         </div>
                         <p className="text-sm text-slate-600 leading-snug pt-1">{point}</p>

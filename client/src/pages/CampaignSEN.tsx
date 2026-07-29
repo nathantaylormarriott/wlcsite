@@ -365,7 +365,7 @@ export default function CampaignSEN() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {impactPoints.map((point, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <div className="w-8 h-8 bg-gradient-to-br from-primary to-[#365F7A] rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
+                        <div className="w-8 h-8 bg-gradient-to-br from-[#E85A7E] to-[#D64D6F] rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
                           <CheckCircle2 className="h-4 w-4 text-white" />
                         </div>
                         <p className="text-sm text-slate-600 leading-snug pt-1">{point}</p>
