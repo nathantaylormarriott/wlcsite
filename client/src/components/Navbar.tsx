@@ -38,7 +38,7 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
       transition={{ duration: 0.15, ease: "easeOut" }}
       className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
     >
-      <div className="p-2 space-y-2">
+      <div className="flex flex-col gap-2 p-2">
         {campaignItems.map((item, i) => {
           const inner = (
             <div
