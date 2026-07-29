@@ -72,7 +72,7 @@ const keyHighlights = [
     icon: UserX,
     label: "1.3 million",
     detail: "children receive SEN support without an EHCP (14.2% of all pupils)",
-    gradient: "from-[#F5A85A] to-[#EE9240]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: FileCheck,
@@ -84,7 +84,7 @@ const keyHighlights = [
     icon: PieChart,
     label: "3 in 4",
     detail: "SEN children are supported without an EHCP — many parents don't know this",
-    gradient: "from-[#F5A85A] to-[#EE9240]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
 ];
 
@@ -222,7 +222,7 @@ export default function CampaignSEN() {
                   <div className="space-y-3">
                     {campaignCovers.map((_, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <span className={`w-7 h-7 rounded-full bg-gradient-to-br ${i % 2 === 0 ? "from-[#E85A7E] to-[#D64D6F]" : "from-[#d98bb8] to-[#e7a3b8]"} text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm`}>
+                        <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#E85A7E] to-[#D64D6F] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-xs text-slate-700 leading-snug font-medium pt-1">{campaignCovers[i]}</span>

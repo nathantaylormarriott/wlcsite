@@ -25,7 +25,7 @@ const campaignItems = [
   },
 ];
 
-function CampaignsDropdown({ onClose, pos }: { onClose?: () => void; pos: { left: number; top: number } | null }) {
+function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
   const allCampaigns = {
     href: "/campaigns",
     label: "All Campaigns",
@@ -41,14 +41,7 @@ function CampaignsDropdown({ onClose, pos }: { onClose?: () => void; pos: { left
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.15, ease: "easeOut" }}
-      style={{
-        position: "fixed",
-        top: (pos?.top ?? 80) + 8,
-        left: pos?.left ?? "50%",
-        transform: "translateX(-50%)",
-        zIndex: 9999,
-      }}
-      className="w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden"
+      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
     >
       <div className="p-2 space-y-1">
         {campaignItems.map((item, i) => {
@@ -109,8 +102,6 @@ export function Navbar() {
   const [campaignsOpen, setCampaignsOpen] = useState(false);
   const [mobileCampaignsOpen, setMobileCampaignsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  // Viewport-space position measured from the wrapper div on mouseenter (before dropdown renders)
-  const [dropdownPos, setDropdownPos] = useState<{ left: number; top: number } | null>(null);
 
   const links = [
     { href: "/", label: "About" },
@@ -131,14 +122,6 @@ export function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const handleMouseEnter = () => {
-    if (dropdownRef.current) {
-      const r = dropdownRef.current.getBoundingClientRect();
-      setDropdownPos({ left: r.left + r.width / 2, top: r.bottom });
-    }
-    setCampaignsOpen(true);
-  };
 
   return (
     <nav className="fixed top-0 w-full z-50 glass-nav transition-all duration-300" aria-label="Main navigation">
@@ -173,9 +156,9 @@ export function Navbar() {
 
             {/* Campaigns — hover shows dropdown, click navigates to overview */}
             <div
-              className="relative"
+              className="relative inline-flex"
               ref={dropdownRef}
-              onMouseEnter={handleMouseEnter}
+              onMouseEnter={() => setCampaignsOpen(true)}
               onMouseLeave={() => setCampaignsOpen(false)}
             >
               <Link
@@ -197,7 +180,7 @@ export function Navbar() {
               </Link>
               <AnimatePresence>
                 {campaignsOpen && (
-                  <CampaignsDropdown onClose={() => setCampaignsOpen(false)} pos={dropdownPos} />
+                  <CampaignsDropdown onClose={() => setCampaignsOpen(false)} />
                 )}
               </AnimatePresence>
             </div>
