@@ -9,6 +9,7 @@ import { UserStar } from "@/components/icons/UserStar";
 import logoImage from "@assets/LOGO_BLACK_TEXT_1766267875588.webp";
 
 const ORANGE = "#E87722";
+const DROPDOWN_WIDTH = 320; // must match the panel's w-80
 
 const campaignItems = [
   {
@@ -58,10 +59,10 @@ function CampaignsDropdown({
       style={{
         position: "fixed",
         top: anchorRect.top,
-        left: anchorRect.left + anchorRect.width / 2,
-        transform: "translateX(-50%)",
+        left: anchorRect.left,
+        width: DROPDOWN_WIDTH,
       }}
-      className="w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
+      className="bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
     >
       <div className="flex flex-col gap-2 p-2">
         {campaignItems.map((item, i) => {
@@ -126,7 +127,16 @@ export function Navbar() {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     if (dropdownRef.current) {
       const rect = dropdownRef.current.getBoundingClientRect();
-      setAnchorRect({ top: rect.bottom + 8, left: rect.left, width: rect.width });
+      // Center the panel under the trigger, computed as a plain pixel value
+      // (not a CSS transform) because Framer Motion's animate={{ y }} owns
+      // the element's `transform` property and silently overrides any
+      // transform we set via inline style — that was the root cause of the
+      // dropdown drifting toward "Portal Login" instead of "Campaigns".
+      const idealLeft = rect.left + rect.width / 2 - DROPDOWN_WIDTH / 2;
+      const margin = 12;
+      const maxLeft = window.innerWidth - DROPDOWN_WIDTH - margin;
+      const left = Math.min(Math.max(idealLeft, margin), Math.max(maxLeft, margin));
+      setAnchorRect({ top: rect.bottom + 8, left, width: rect.width });
     }
     setCampaignsOpen(true);
   };
