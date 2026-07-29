@@ -296,7 +296,7 @@ export default function CampaignMumsConnect() {
                 className="relative py-8 px-6 sm:px-8 rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
-                <div className="absolute -top-3 left-6 text-7xl font-serif text-accent/20 leading-none select-none">"</div>
+                <div className="absolute top-3 left-5 text-7xl font-serif text-accent/20 leading-none select-none">"</div>
                 <p className="text-lg sm:text-xl italic text-slate-700 leading-relaxed font-light relative z-10 mt-2">
                   It was the first time she had left the house to do something for herself in over a year after having twins — emphasising just how important it is to create safe spaces for maternal wellbeing.
                 </p>

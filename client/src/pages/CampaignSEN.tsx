@@ -42,13 +42,13 @@ const heroStats = [
     icon: BarChart2,
     figure: "75%",
     label: "supported without an EHCP",
-    gradient: "from-[#E87722] to-[#d06b1a]",
+    gradient: "from-[#E85A7E] to-[#D64D6F]",
   },
   {
     icon: GraduationCap,
     figure: "3",
     label: "support types in workshops",
-    gradient: "from-[#E87722] to-[#d06b1a]",
+    gradient: "from-[#F5A85A] to-[#EE9240]",
   },
 ];
 
@@ -66,25 +66,25 @@ const keyHighlights = [
     icon: Users,
     label: "1.7 million",
     detail: "pupils in England with identified Special Educational Needs",
-    gradient: "from-[#d98bb8] to-[#e7a3b8]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: UserX,
     label: "1.3 million",
     detail: "children receive SEN support without an EHCP (14.2% of all pupils)",
-    gradient: "from-[#d98bb8] to-[#e7a3b8]",
+    gradient: "from-[#F5A85A] to-[#EE9240]",
   },
   {
     icon: FileCheck,
     label: "483,000",
     detail: "children hold an EHCP — just 1 in 4 of those with SEN",
-    gradient: "from-[#d98bb8] to-[#e7a3b8]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: PieChart,
     label: "3 in 4",
     detail: "SEN children are supported without an EHCP — many parents don't know this",
-    gradient: "from-[#d98bb8] to-[#e7a3b8]",
+    gradient: "from-[#F5A85A] to-[#EE9240]",
   },
 ];
 
@@ -222,7 +222,7 @@ export default function CampaignSEN() {
                   <div className="space-y-3">
                     {campaignCovers.map((_, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#E87722] to-[#d06b1a] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm">
+                        <span className={`w-7 h-7 rounded-full bg-gradient-to-br ${i % 2 === 0 ? "from-[#E85A7E] to-[#D64D6F]" : "from-[#d98bb8] to-[#e7a3b8]"} text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm`}>
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-xs text-slate-700 leading-snug font-medium pt-1">{campaignCovers[i]}</span>
@@ -292,7 +292,7 @@ export default function CampaignSEN() {
                 className="relative py-8 px-6 sm:px-8 rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
-                <div className="absolute -top-3 left-6 text-7xl font-serif text-accent/20 leading-none select-none">"</div>
+                <div className="absolute top-3 left-5 text-7xl font-serif text-accent/20 leading-none select-none">"</div>
                 <p className="text-lg sm:text-xl italic text-slate-700 leading-relaxed font-light relative z-10 mt-2">
                   Many children start education without the right support in place, and lots of families don't know what they can ask for or where to go for help.
                 </p>
