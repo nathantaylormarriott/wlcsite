@@ -25,7 +25,7 @@ const campaignItems = [
   },
 ];
 
-function CampaignsDropdown({ onClose, centerLeft }: { onClose?: () => void; centerLeft: number | null }) {
+function CampaignsDropdown({ onClose, pos }: { onClose?: () => void; pos: { left: number; top: number } | null }) {
   const allCampaigns = {
     href: "/campaigns",
     label: "All Campaigns",
@@ -41,8 +41,14 @@ function CampaignsDropdown({ onClose, centerLeft }: { onClose?: () => void; cent
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.15, ease: "easeOut" }}
-      className="absolute top-full -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
-      style={{ left: centerLeft ?? "50%" }}
+      style={{
+        position: "fixed",
+        top: (pos?.top ?? 80) + 8,
+        left: pos?.left ?? "50%",
+        transform: "translateX(-50%)",
+        zIndex: 9999,
+      }}
+      className="w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden"
     >
       <div className="p-2 space-y-1">
         {campaignItems.map((item, i) => {
@@ -104,7 +110,8 @@ export function Navbar() {
   const [mobileCampaignsOpen, setMobileCampaignsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLAnchorElement>(null);
-  const [dropdownLeft, setDropdownLeft] = useState<number | null>(null);
+  // Viewport-space position of the trigger centre — measured on mouseenter before dropdown renders
+  const [dropdownPos, setDropdownPos] = useState<{ left: number; top: number } | null>(null);
 
   const links = [
     { href: "/", label: "About" },
@@ -126,14 +133,13 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Measure trigger centre relative to the wrapper so the dropdown is pixel-perfect
-  useEffect(() => {
-    if (campaignsOpen && triggerRef.current && dropdownRef.current) {
-      const triggerRect = triggerRef.current.getBoundingClientRect();
-      const parentRect = dropdownRef.current.getBoundingClientRect();
-      setDropdownLeft(triggerRect.left - parentRect.left + triggerRect.width / 2);
+  const handleMouseEnter = () => {
+    if (triggerRef.current) {
+      const r = triggerRef.current.getBoundingClientRect();
+      setDropdownPos({ left: r.left + r.width / 2, top: r.bottom });
     }
-  }, [campaignsOpen]);
+    setCampaignsOpen(true);
+  };
 
   return (
     <nav className="fixed top-0 w-full z-50 glass-nav transition-all duration-300" aria-label="Main navigation">
@@ -168,9 +174,9 @@ export function Navbar() {
 
             {/* Campaigns — hover shows dropdown, click navigates to overview */}
             <div
-              className="relative w-fit"
+              className="relative"
               ref={dropdownRef}
-              onMouseEnter={() => setCampaignsOpen(true)}
+              onMouseEnter={handleMouseEnter}
               onMouseLeave={() => setCampaignsOpen(false)}
             >
               <Link
@@ -193,7 +199,7 @@ export function Navbar() {
               </Link>
               <AnimatePresence>
                 {campaignsOpen && (
-                  <CampaignsDropdown onClose={() => setCampaignsOpen(false)} centerLeft={dropdownLeft} />
+                  <CampaignsDropdown onClose={() => setCampaignsOpen(false)} pos={dropdownPos} />
                 )}
               </AnimatePresence>
             </div>
