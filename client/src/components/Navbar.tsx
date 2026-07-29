@@ -22,7 +22,7 @@ const campaignItems = [
   {
     href: "/campaigns/mums-connect",
     label: "Mums Connect",
-    description: "A Safe Space. Run by Mothers, for Mothers.",
+    description: "Run by Mothers, for Mothers.",
     icon: UserStar,
     active: true,
   },
