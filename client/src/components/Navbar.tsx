@@ -25,7 +25,7 @@ const campaignItems = [
   },
 ];
 
-function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
+function CampaignsDropdown({ onClose, centerLeft }: { onClose?: () => void; centerLeft: number | null }) {
   const allCampaigns = {
     href: "/campaigns",
     label: "All Campaigns",
@@ -41,7 +41,8 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.15, ease: "easeOut" }}
-      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
+      className="absolute top-full -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
+      style={{ left: centerLeft ?? "50%" }}
     >
       <div className="p-2 space-y-1">
         {campaignItems.map((item, i) => {
@@ -102,6 +103,8 @@ export function Navbar() {
   const [campaignsOpen, setCampaignsOpen] = useState(false);
   const [mobileCampaignsOpen, setMobileCampaignsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLAnchorElement>(null);
+  const [dropdownLeft, setDropdownLeft] = useState<number | null>(null);
 
   const links = [
     { href: "/", label: "About" },
@@ -122,6 +125,15 @@ export function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // Measure trigger centre relative to the wrapper so the dropdown is pixel-perfect
+  useEffect(() => {
+    if (campaignsOpen && triggerRef.current && dropdownRef.current) {
+      const triggerRect = triggerRef.current.getBoundingClientRect();
+      const parentRect = dropdownRef.current.getBoundingClientRect();
+      setDropdownLeft(triggerRect.left - parentRect.left + triggerRect.width / 2);
+    }
+  }, [campaignsOpen]);
 
   return (
     <nav className="fixed top-0 w-full z-50 glass-nav transition-all duration-300" aria-label="Main navigation">
@@ -162,6 +174,7 @@ export function Navbar() {
               onMouseLeave={() => setCampaignsOpen(false)}
             >
               <Link
+                ref={triggerRef}
                 href="/campaigns"
                 className={cn(
                   "flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary relative py-2",
@@ -178,9 +191,9 @@ export function Navbar() {
                   )}
                 />
               </Link>
-                      <AnimatePresence>
+              <AnimatePresence>
                 {campaignsOpen && (
-                  <CampaignsDropdown onClose={() => setCampaignsOpen(false)} />
+                  <CampaignsDropdown onClose={() => setCampaignsOpen(false)} centerLeft={dropdownLeft} />
                 )}
               </AnimatePresence>
             </div>
