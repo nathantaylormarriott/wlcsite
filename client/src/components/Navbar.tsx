@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ArrowRight, ChevronDown, BookOpen, Users, LayoutGrid } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown, LayoutGrid } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -13,14 +13,12 @@ const campaignItems = [
     href: "/campaigns/sen-support",
     label: "SEN Support for Parents",
     description: "Know Your Rights. Empower Your Child.",
-    icon: BookOpen,
     active: true,
   },
   {
     href: "/campaigns/mums-connect",
     label: "Mums Connect",
     description: "A Safe Space. Run by Mothers, for Mothers.",
-    icon: Users,
     active: true,
   },
 ];
@@ -30,9 +28,6 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
     href: "/campaigns",
     label: "All Campaigns",
     description: "Browse every active campaign.",
-    icon: LayoutGrid,
-    active: true,
-    color: "#457B9D",
   };
 
   return (
@@ -45,26 +40,17 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
     >
       <div className="p-2 space-y-1">
         {campaignItems.map((item, i) => {
-          const Icon = item.icon;
           const inner = (
             <div
               className={cn(
-                "flex items-start gap-3 px-4 py-3 rounded-xl transition-all duration-150",
+                "px-4 py-3 rounded-xl transition-all duration-150 bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8]",
                 item.active
-                  ? "hover:bg-orange-50 cursor-pointer"
+                  ? "hover:from-[#c97ba8] hover:to-[#d793a8] cursor-pointer"
                   : "opacity-50 cursor-default"
               )}
             >
-              <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                style={{ background: item.active ? ORANGE : "#D1D5DB" }}
-              >
-                <Icon className="h-4 w-4 text-white" />
-              </div>
-              <div>
-                <div className="text-sm font-semibold text-slate-900 leading-snug">{item.label}</div>
-                <div className="text-xs text-slate-500 mt-0.5">{item.description}</div>
-              </div>
+              <div className="text-sm font-light text-white leading-snug">{item.label}</div>
+              <div className="text-xs text-white/80 font-light mt-0.5">{item.description}</div>
             </div>
           );
           return item.active && item.href ? (
@@ -74,19 +60,19 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
           );
         })}
 
-        {/* All Campaigns — bottom, same design */}
+        {/* All Campaigns — bottom, keeps its icon */}
         <div className="border-t border-slate-100 pt-1">
           <Link href={allCampaigns.href} onClick={onClose}>
-            <div className="flex items-start gap-3 px-4 py-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-all duration-150">
-              <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                style={{ background: allCampaigns.color }}
-              >
+            <div
+              className="flex items-start gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-150"
+              style={{ background: "#457B9D" }}
+            >
+              <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 bg-white/15">
                 <LayoutGrid className="h-4 w-4 text-white" />
               </div>
               <div>
-                <div className="text-sm font-semibold text-slate-900 leading-snug">{allCampaigns.label}</div>
-                <div className="text-xs text-slate-500 mt-0.5">{allCampaigns.description}</div>
+                <div className="text-sm font-light text-white leading-snug">{allCampaigns.label}</div>
+                <div className="text-xs text-white/80 font-light mt-0.5">{allCampaigns.description}</div>
               </div>
             </div>
           </Link>
