@@ -4,7 +4,7 @@ import {
   Users,
   BarChart2,
   GraduationCap,
-  UserMinus,
+  UserX,
   FileCheck,
   PieChart,
   Mail,
@@ -69,7 +69,7 @@ const keyHighlights = [
     gradient: "from-[#E07C50] to-[#D4694A]",
   },
   {
-    icon: UserMinus,
+    icon: UserX,
     label: "1.3 million",
     detail: "children receive SEN support without an EHCP (14.2% of all pupils)",
     gradient: "from-[#0F7B8A] to-[#0A5A66]",
@@ -220,12 +220,17 @@ export default function CampaignSEN() {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-accent/20 to-transparent rounded-bl-full" />
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">This Campaign Covers</p>
                   <div className="space-y-3">
-                    {campaignCovers.map((label, i) => (
+                    {[
+                      "from-[#457B9D] to-[#365F7A]",
+                      "from-[#0F7B8A] to-[#0A5A66]",
+                      "from-[#E6A697] to-[#d48f83]",
+                      "from-[#E07C50] to-[#D4694A]",
+                    ].map((gradient, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums">
+                        <span className={`w-7 h-7 rounded-full bg-gradient-to-br ${gradient} text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm`}>
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-xs text-slate-700 leading-snug font-medium">{label}</span>
+                        <span className="text-xs text-slate-700 leading-snug font-medium pt-1">{campaignCovers[i]}</span>
                       </div>
                     ))}
                   </div>
