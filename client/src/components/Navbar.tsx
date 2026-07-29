@@ -38,7 +38,7 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
       transition={{ duration: 0.15, ease: "easeOut" }}
       className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
     >
-      <div className="p-2 space-y-1">
+      <div className="p-2 space-y-2">
         {campaignItems.map((item, i) => {
           const inner = (
             <div
@@ -61,22 +61,20 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
         })}
 
         {/* All Campaigns — bottom, keeps its icon */}
-        <div className="border-t border-slate-100 pt-1">
-          <Link href={allCampaigns.href} onClick={onClose}>
-            <div
-              className="flex items-start gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-150"
-              style={{ background: "#457B9D" }}
-            >
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 bg-white/15">
-                <LayoutGrid className="h-4 w-4 text-white" />
-              </div>
-              <div>
-                <div className="text-sm font-medium text-white leading-snug">{allCampaigns.label}</div>
-                <div className="text-xs text-white/80 font-light mt-0.5">{allCampaigns.description}</div>
-              </div>
+        <Link href={allCampaigns.href} onClick={onClose}>
+          <div
+            className="flex items-start gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-150"
+            style={{ background: "#457B9D" }}
+          >
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 bg-white/15">
+              <LayoutGrid className="h-4 w-4 text-white" />
             </div>
-          </Link>
-        </div>
+            <div>
+              <div className="text-sm font-medium text-white leading-snug">{allCampaigns.label}</div>
+              <div className="text-xs text-white/80 font-light mt-0.5">{allCampaigns.description}</div>
+            </div>
+          </div>
+        </Link>
       </div>
     </motion.div>
   );

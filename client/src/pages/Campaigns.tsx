@@ -5,7 +5,10 @@ import { ArrowRight, BookOpen, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import senHero from "@assets/sen-hero_1785286641594.webp";
-import mumsHero from "@assets/stock_images/diverse_women_leader_bd7d2b40.jpg";
+
+// Placeholder mesh gradient used in place of photography for Mums Connect (for now)
+const mumsConnectMesh =
+  "radial-gradient(at 15% 20%, #9B7EDE 0, transparent 55%), radial-gradient(at 85% 15%, #E87722 0, transparent 55%), radial-gradient(at 20% 85%, #d98bb8 0, transparent 55%), radial-gradient(at 85% 85%, #7C5CBF 0, transparent 55%), #f3ecfb";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -45,8 +48,9 @@ const campaigns = [
     icon: Users,
     lead: null,
     active: true,
-    image: mumsHero,
-    imageAlt: "Mothers laughing and connecting in a warm community setting",
+    image: null,
+    imageAlt: null,
+    mesh: mumsConnectMesh,
     gradient: "from-[#E6A697] to-[#d48f83]",
   },
   {
@@ -206,6 +210,8 @@ function CampaignCard({ campaign }: { campaign: (typeof campaigns)[number] }) {
             {/* Gradient overlay — bottom fade into white for seamless content merge */}
             <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-60" />
           </>
+        ) : campaign.mesh ? (
+          <div className="w-full h-full" style={{ background: campaign.mesh }} />
         ) : (
           <div className={`w-full h-full bg-gradient-to-br ${campaign.gradient} flex items-center justify-center`}>
             <Icon className="h-16 w-16 text-white/30" />
