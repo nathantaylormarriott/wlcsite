@@ -204,12 +204,6 @@ function CampaignCard({ campaign }: { campaign: (typeof campaigns)[number] }) {
           </span>
         )}
 
-        {/* Icon badge — bottom right corner */}
-        <div
-          className={`absolute bottom-3 right-3 w-10 h-10 bg-gradient-to-br ${campaign.gradient} rounded-xl flex items-center justify-center shadow-lg`}
-        >
-          <Icon className="h-5 w-5 text-white" />
-        </div>
       </div>
 
       {/* Content panel */}
