@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ArrowRight, ChevronDown, BookOpen, Users } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown, BookOpen, Users, LayoutGrid } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -25,50 +25,64 @@ const campaignItems = [
 ];
 
 function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
+  const allCampaigns = {
+    href: "/campaigns",
+    label: "All Campaigns",
+    description: "Browse every active campaign.",
+    icon: LayoutGrid,
+    active: true,
+    color: "#457B9D",
+  };
+
   return (
     <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-      <div className="p-2">
-        <Link
-          href="/campaigns"
-          onClick={onClose}
-          className="block px-4 py-2 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-600 transition-colors"
-        >
-          All Campaigns →
-        </Link>
-        <div className="border-t border-slate-100 mt-1 pt-1 space-y-1">
-          {campaignItems.map((item, i) => {
-            const Icon = item.icon;
-            const inner = (
+      <div className="p-2 space-y-1">
+        {campaignItems.map((item, i) => {
+          const Icon = item.icon;
+          const inner = (
+            <div
+              className={cn(
+                "flex items-start gap-3 px-4 py-3 rounded-xl transition-all duration-150",
+                item.active
+                  ? "hover:bg-orange-50 cursor-pointer"
+                  : "opacity-50 cursor-default"
+              )}
+            >
               <div
-                className={cn(
-                  "flex items-start gap-3 px-4 py-3 rounded-xl transition-all duration-150",
-                  item.active
-                    ? "hover:bg-orange-50 cursor-pointer"
-                    : "opacity-50 cursor-default"
-                )}
+                className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                style={{ background: item.active ? ORANGE : "#D1D5DB" }}
               >
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ background: item.active ? ORANGE : "#D1D5DB" }}
-                >
-                  <Icon className="h-4 w-4 text-white" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900 leading-snug">
-                    {item.label}
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">{item.description}</div>
-                </div>
+                <Icon className="h-4 w-4 text-white" />
               </div>
-            );
-            return item.active && item.href ? (
-              <Link key={i} href={item.href} onClick={onClose}>
-                {inner}
-              </Link>
-            ) : (
-              <div key={i}>{inner}</div>
-            );
-          })}
+              <div>
+                <div className="text-sm font-semibold text-slate-900 leading-snug">{item.label}</div>
+                <div className="text-xs text-slate-500 mt-0.5">{item.description}</div>
+              </div>
+            </div>
+          );
+          return item.active && item.href ? (
+            <Link key={i} href={item.href} onClick={onClose}>{inner}</Link>
+          ) : (
+            <div key={i}>{inner}</div>
+          );
+        })}
+
+        {/* All Campaigns — bottom, same design */}
+        <div className="border-t border-slate-100 pt-1">
+          <Link href={allCampaigns.href} onClick={onClose}>
+            <div className="flex items-start gap-3 px-4 py-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-all duration-150">
+              <div
+                className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                style={{ background: allCampaigns.color }}
+              >
+                <LayoutGrid className="h-4 w-4 text-white" />
+              </div>
+              <div>
+                <div className="text-sm font-semibold text-slate-900 leading-snug">{allCampaigns.label}</div>
+                <div className="text-xs text-slate-500 mt-0.5">{allCampaigns.description}</div>
+              </div>
+            </div>
+          </Link>
         </div>
       </div>
     </div>
@@ -133,17 +147,21 @@ export function Navbar() {
               </Link>
             ))}
 
-            {/* Campaigns dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setCampaignsOpen((v) => !v)}
+            {/* Campaigns — hover shows dropdown, click navigates to overview */}
+            <div
+              className="relative"
+              ref={dropdownRef}
+              onMouseEnter={() => setCampaignsOpen(true)}
+              onMouseLeave={() => setCampaignsOpen(false)}
+            >
+              <Link
+                href="/campaigns"
                 className={cn(
                   "flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary relative py-2",
                   isCampaignsActive
-                    ? "text-primary after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:rounded-full"
+                    ? "text-primary after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-accent after:rounded-full"
                     : "text-muted-foreground"
                 )}
-                style={isCampaignsActive ? { "--tw-after-bg": ORANGE } as React.CSSProperties : {}}
               >
                 Campaigns
                 <ChevronDown
@@ -152,7 +170,7 @@ export function Navbar() {
                     campaignsOpen ? "rotate-180" : ""
                   )}
                 />
-              </button>
+              </Link>
               {campaignsOpen && (
                 <CampaignsDropdown onClose={() => setCampaignsOpen(false)} />
               )}
