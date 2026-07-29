@@ -49,7 +49,7 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
                   : "opacity-50 cursor-default"
               )}
             >
-              <div className="text-sm font-light text-white leading-snug">{item.label}</div>
+              <div className="text-sm font-medium text-white leading-snug">{item.label}</div>
               <div className="text-xs text-white/80 font-light mt-0.5">{item.description}</div>
             </div>
           );
@@ -71,7 +71,7 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
                 <LayoutGrid className="h-4 w-4 text-white" />
               </div>
               <div>
-                <div className="text-sm font-light text-white leading-snug">{allCampaigns.label}</div>
+                <div className="text-sm font-medium text-white leading-snug">{allCampaigns.label}</div>
                 <div className="text-xs text-white/80 font-light mt-0.5">{allCampaigns.description}</div>
               </div>
             </div>
