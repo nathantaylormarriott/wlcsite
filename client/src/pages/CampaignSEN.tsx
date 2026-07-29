@@ -36,19 +36,19 @@ const heroStats = [
     icon: Users,
     figure: "1.7M",
     label: "pupils with SEN in England",
-    gradient: "from-[#E07C50] to-[#D4694A]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: BarChart2,
     figure: "75%",
     label: "supported without an EHCP",
-    gradient: "from-[#0F7B8A] to-[#0A5A66]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: GraduationCap,
     figure: "3",
     label: "support types in workshops",
-    gradient: "from-[#457B9D] to-[#365F7A]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
 ];
 
@@ -66,25 +66,25 @@ const keyHighlights = [
     icon: Users,
     label: "1.7 million",
     detail: "pupils in England with identified Special Educational Needs",
-    gradient: "from-[#457B9D] to-[#365F7A]",
+    gradient: "from-[#d98bb8] to-[#e7a3b8]",
   },
   {
     icon: UserX,
     label: "1.3 million",
     detail: "children receive SEN support without an EHCP (14.2% of all pupils)",
-    gradient: "from-[#0F7B8A] to-[#0A5A66]",
+    gradient: "from-[#d98bb8] to-[#e7a3b8]",
   },
   {
     icon: FileCheck,
     label: "483,000",
     detail: "children hold an EHCP — just 1 in 4 of those with SEN",
-    gradient: "from-[#E6A697] to-[#d48f83]",
+    gradient: "from-[#d98bb8] to-[#e7a3b8]",
   },
   {
     icon: PieChart,
     label: "3 in 4",
     detail: "SEN children are supported without an EHCP — many parents don't know this",
-    gradient: "from-[#E07C50] to-[#D4694A]",
+    gradient: "from-[#d98bb8] to-[#e7a3b8]",
   },
 ];
 
@@ -220,14 +220,9 @@ export default function CampaignSEN() {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-accent/20 to-transparent rounded-bl-full" />
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">This Campaign Covers</p>
                   <div className="space-y-3">
-                    {[
-                      "from-[#457B9D] to-[#365F7A]",
-                      "from-[#0F7B8A] to-[#0A5A66]",
-                      "from-[#E6A697] to-[#d48f83]",
-                      "from-[#E07C50] to-[#D4694A]",
-                    ].map((gradient, i) => (
+                    {campaignCovers.map((_, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <span className={`w-7 h-7 rounded-full bg-gradient-to-br ${gradient} text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm`}>
+                        <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#E87722] to-[#d06b1a] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-xs text-slate-700 leading-snug font-medium pt-1">{campaignCovers[i]}</span>

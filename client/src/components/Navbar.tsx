@@ -109,8 +109,7 @@ export function Navbar() {
   const [campaignsOpen, setCampaignsOpen] = useState(false);
   const [mobileCampaignsOpen, setMobileCampaignsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLAnchorElement>(null);
-  // Viewport-space position of the trigger centre — measured on mouseenter before dropdown renders
+  // Viewport-space position measured from the wrapper div on mouseenter (before dropdown renders)
   const [dropdownPos, setDropdownPos] = useState<{ left: number; top: number } | null>(null);
 
   const links = [
@@ -134,8 +133,8 @@ export function Navbar() {
   }, []);
 
   const handleMouseEnter = () => {
-    if (triggerRef.current) {
-      const r = triggerRef.current.getBoundingClientRect();
+    if (dropdownRef.current) {
+      const r = dropdownRef.current.getBoundingClientRect();
       setDropdownPos({ left: r.left + r.width / 2, top: r.bottom });
     }
     setCampaignsOpen(true);
@@ -180,7 +179,6 @@ export function Navbar() {
               onMouseLeave={() => setCampaignsOpen(false)}
             >
               <Link
-                ref={triggerRef}
                 href="/campaigns"
                 className={cn(
                   "flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary relative py-2",
