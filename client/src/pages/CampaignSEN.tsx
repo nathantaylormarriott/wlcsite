@@ -14,6 +14,7 @@ import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import heroImg from "@assets/sen_hero_generated.jpg";
 import familyImg from "@assets/sen_family_1785282738522.webp";
 import childrenImg from "@assets/sen_children_1785282738521.webp";
 import workshopImg from "@assets/sen_workshop_1785282738521.webp";
@@ -27,7 +28,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 15 },
+  hidden: { opacity: 0, y: 5 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
 };
 
@@ -71,17 +72,23 @@ const goals = [
   "Empower parents to advocate for their children from the start of their education journey.",
 ];
 
+const heroStats = [
+  { figure: "1.7M", label: "pupils with SEN in England" },
+  { figure: "75%", label: "supported without an EHCP" },
+  { figure: "3", label: "support types covered in workshops" },
+];
+
 export default function CampaignSEN() {
   const [copied, setCopied] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
-    target: heroRef,
+    target: imageRef,
     offset: ["start start", "end start"],
   });
 
-  // Image moves up slower than scroll — classic parallax
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  // Illustration drifts up slightly as hero scrolls away
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
 
   const shareUrl =
     typeof window !== "undefined"
@@ -110,82 +117,210 @@ export default function CampaignSEN() {
         path="/campaigns/sen-support"
       />
 
-      {/* ── Parallax Hero ── */}
+      {/* ── Hero: split layout — text left, illustration parallax right ── */}
       <section
-        ref={heroRef}
-        className="relative h-[70vh] min-h-[480px] overflow-hidden"
+        ref={imageRef}
+        className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-secondary/15 to-accent/10 border-b border-slate-100"
       >
-        {/* Parallax image layer */}
-        <motion.div
-          style={{ y: imageY }}
-          className="absolute inset-0 w-full h-[130%] -top-[15%]"
-        >
-          <img
-            src={familyImg}
-            alt="Family navigating SEN support"
-            className="w-full h-full object-cover"
-            fetchpriority="high"
-          />
-          {/* Gradient overlay — light at bottom, dark at top-left for text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20" />
-        </motion.div>
+        {/* Soft background blobs */}
+        <div className="absolute inset-0 pointer-events-none z-0">
+          <div className="absolute -top-20 -left-20 w-80 h-80 bg-secondary/20 rounded-full blur-3xl" />
+          <div className="absolute -bottom-20 right-1/3 w-60 h-60 bg-accent/15 rounded-full blur-3xl" />
+        </div>
 
-        {/* Text content — pinned to bottom of hero */}
-        <div className="absolute inset-0 flex flex-col justify-end z-10">
-          <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-[580px] items-center">
+
+            {/* Left — text + stats */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              transition={{ duration: 0.55, ease: "easeOut" }}
+              className="py-16 sm:py-20 pr-0 lg:pr-12"
             >
               {/* Breadcrumb */}
-              <div className="flex items-center gap-2 text-sm text-white/60 mb-4">
-                <Link href="/campaigns" className="hover:text-white transition-colors">
+              <div className="flex items-center gap-2 text-sm text-slate-500 mb-5">
+                <Link href="/campaigns" className="hover:text-primary transition-colors">
                   Campaigns
                 </Link>
                 <span>/</span>
-                <span className="text-white/80">SEN Support for Parents</span>
+                <span className="text-slate-700 font-medium">SEN Support for Parents</span>
               </div>
 
-              <span className="inline-block py-1.5 px-4 rounded-full bg-accent text-white text-xs font-bold mb-4 tracking-wider">
+              <span
+                className="inline-block py-1.5 px-4 rounded-full bg-accent text-white text-xs font-bold mb-5 tracking-wider"
+                style={{ textShadow: "0 1px 4px rgba(0,0,0,0.15)" }}
+              >
                 PARTICIPANT CAMPAIGN · NAZIA SHABIR
               </span>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-white mb-3 leading-tight drop-shadow-md">
-                SEN Support for Parents
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-slate-900 mb-4 leading-tight">
+                SEN Support<br />for Parents
               </h1>
-              <p className="text-lg sm:text-xl text-white/80 font-medium max-w-xl leading-relaxed">
+              <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed mb-10 max-w-md">
                 Know Your Rights. Empower Your Child.
               </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* ── Stats bar ── */}
-      <section className="bg-white border-b border-slate-100 py-8">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-3 divide-x divide-slate-100">
-            {[
-              { figure: "1.7M", label: "pupils with SEN in England" },
-              { figure: "75%", label: "supported without an EHCP" },
-              { figure: "3", label: "types of support in workshops" },
-            ].map((s, i) => (
-              <div key={i} className="text-center px-4">
-                <div className="text-2xl sm:text-3xl font-black text-primary">{s.figure}</div>
-                <div className="text-xs sm:text-sm text-slate-500 mt-1 leading-tight">{s.label}</div>
+              {/* Stats embedded in hero */}
+              <div className="grid grid-cols-3 gap-3">
+                {heroStats.map((s, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, ease: "easeOut", delay: 0.2 + i * 0.08 }}
+                    className="bg-white/80 backdrop-blur-sm rounded-2xl px-4 py-4 border border-white shadow-sm text-center"
+                  >
+                    <div className="text-2xl sm:text-3xl font-black text-primary leading-none">
+                      {s.figure}
+                    </div>
+                    <div className="text-xs text-slate-500 mt-1.5 leading-tight">
+                      {s.label}
+                    </div>
+                  </motion.div>
+                ))}
               </div>
-            ))}
+            </motion.div>
+
+            {/* Right — parallax illustration */}
+            <div className="relative hidden lg:block h-full min-h-[580px] overflow-hidden">
+              <motion.div
+                style={{ y: imageY }}
+                className="absolute inset-0 w-full h-[115%] -top-[7.5%]"
+              >
+                <img
+                  src={heroImg}
+                  alt="Parents and children at a SEN support workshop"
+                  className="w-full h-full object-cover object-center"
+                  fetchpriority="high"
+                />
+              </motion.div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ── Main content ── */}
+      {/* ── Main content: sticky left sidebar + scrolling right column ── */}
       <section className="py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
 
-            {/* ── Long-form column (2/3) ── */}
+            {/* ── LEFT sticky sidebar ── */}
+            <div className="order-last lg:order-first">
+              <div className="lg:sticky lg:top-24 space-y-5">
+
+                {/* Contact */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <Card className="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full" />
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2.5 bg-gradient-to-br from-[#E85A7E] to-[#D64D6F] rounded-xl text-white shadow-sm">
+                        <Mail className="h-4 w-4" />
+                      </div>
+                      <h3 className="font-display font-bold text-slate-900 text-base">Contact</h3>
+                    </div>
+                    <p className="text-slate-500 text-sm mb-3">Campaign lead</p>
+                    <p className="font-semibold text-slate-900 mb-2 text-sm">Nazia Shabir</p>
+                    <a
+                      href="mailto:Nazy_25@hotmail.co.uk"
+                      className="flex items-center gap-2 text-sm text-primary hover:text-primary/70 transition-colors font-medium break-all"
+                    >
+                      <Mail className="h-3.5 w-3.5 flex-shrink-0" />
+                      Nazy_25@hotmail.co.uk
+                    </a>
+                  </Card>
+                </motion.div>
+
+                {/* Share */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.05 }}
+                >
+                  <Button
+                    onClick={handleShare}
+                    className="w-full rounded-xl py-5 font-semibold bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20"
+                  >
+                    <Share2 className="h-4 w-4 mr-2" />
+                    {copied ? "Link copied!" : "Share this campaign"}
+                  </Button>
+                </motion.div>
+
+                {/* Key highlights */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                >
+                  <Card className="p-6 rounded-2xl border border-slate-100 bg-white shadow-sm relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
+                    <h3 className="font-display font-bold text-slate-900 mb-5 text-base">Key Highlights</h3>
+                    <div className="space-y-4">
+                      {keyHighlights.map((h, i) => {
+                        const Icon = h.icon;
+                        return (
+                          <div key={i} className="flex items-start gap-3">
+                            <div className={`w-9 h-9 bg-gradient-to-br ${h.gradient} rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                              <Icon className="h-3.5 w-3.5 text-white" />
+                            </div>
+                            <div>
+                              <div className="font-bold text-slate-900 text-sm leading-snug">{h.label}</div>
+                              <div className="text-xs text-slate-500 mt-0.5 leading-snug">{h.detail}</div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </Card>
+                </motion.div>
+
+                {/* Impact */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.12 }}
+                >
+                  <Card className="p-6 rounded-2xl border border-slate-100 bg-white shadow-sm">
+                    <h3 className="font-display font-bold text-slate-900 mb-4 text-base">Impact</h3>
+                    <ul className="space-y-3">
+                      {impactPoints.map((point, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
+                          <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                </motion.div>
+
+                {/* Back */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
+                >
+                  <Link
+                    href="/campaigns"
+                    className="flex items-center gap-2 text-sm text-slate-400 hover:text-primary transition-colors"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+                    All campaigns
+                  </Link>
+                </motion.div>
+              </div>
+            </div>
+
+            {/* ── RIGHT: main scrolling content (2/3) ── */}
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -210,18 +345,18 @@ export default function CampaignSEN() {
                 </p>
               </motion.div>
 
-              {/* Image — children (full, uncropped) */}
+              {/* Family image — in main column, full width, uncropped */}
               <motion.div variants={itemVariants}>
                 <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
                   <img
-                    src={childrenImg}
-                    alt="SEN children can struggle in school — they need the right support"
+                    src={familyImg}
+                    alt="Family navigating SEN support questions"
                     className="w-full h-auto block"
                     loading="lazy"
                   />
                 </div>
                 <p className="text-xs text-slate-400 mt-2 text-center">
-                  With understanding, patience and the right support, SEN children can thrive.
+                  Many families feel lost navigating the SEN system — this campaign is here to help.
                 </p>
               </motion.div>
 
@@ -256,22 +391,22 @@ export default function CampaignSEN() {
                 </ul>
               </motion.div>
 
-              {/* Image — workshop (full, uncropped) */}
+              {/* Children image — full width, uncropped */}
               <motion.div variants={itemVariants}>
                 <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
                   <img
-                    src={workshopImg}
-                    alt="SEN workshop helping parents ask the right questions"
+                    src={childrenImg}
+                    alt="SEN children can struggle in school — they need the right support"
                     className="w-full h-auto block"
                     loading="lazy"
                   />
                 </div>
                 <p className="text-xs text-slate-400 mt-2 text-center">
-                  Workshops address the most common parent questions about SEN support.
+                  With understanding, patience and the right support, SEN children can thrive.
                 </p>
               </motion.div>
 
-              {/* Evidence */}
+              {/* Why this matters */}
               <motion.div variants={itemVariants}>
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-3">
                   Why This Matters
@@ -290,119 +425,23 @@ export default function CampaignSEN() {
                   Source: Department for Education — Special Educational Needs in England 2024/25
                 </p>
               </motion.div>
+
+              {/* Workshop image — full width, uncropped */}
+              <motion.div variants={itemVariants}>
+                <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
+                  <img
+                    src={workshopImg}
+                    alt="SEN workshop helping parents ask the right questions"
+                    className="w-full h-auto block"
+                    loading="lazy"
+                  />
+                </div>
+                <p className="text-xs text-slate-400 mt-2 text-center">
+                  Workshops address the most common parent questions about SEN support.
+                </p>
+              </motion.div>
             </motion.div>
 
-            {/* ── Sidebar (1/3) ── */}
-            <div className="space-y-5">
-
-              {/* Key highlights */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <Card className="p-6 rounded-2xl border border-slate-100 bg-white shadow-sm relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
-                  <h3 className="font-display font-bold text-slate-900 mb-5 text-lg">Key Highlights</h3>
-                  <div className="space-y-5">
-                    {keyHighlights.map((h, i) => {
-                      const Icon = h.icon;
-                      return (
-                        <div key={i} className="flex items-start gap-3">
-                          <div className={`w-10 h-10 bg-gradient-to-br ${h.gradient} rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                            <Icon className="h-4 w-4 text-white" />
-                          </div>
-                          <div>
-                            <div className="font-bold text-slate-900 text-sm leading-snug">{h.label}</div>
-                            <div className="text-xs text-slate-500 mt-0.5 leading-snug">{h.detail}</div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </Card>
-              </motion.div>
-
-              {/* Impact */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.05 }}
-              >
-                <Card className="p-6 rounded-2xl border border-slate-100 bg-white shadow-sm">
-                  <h3 className="font-display font-bold text-slate-900 mb-4 text-lg">Impact</h3>
-                  <ul className="space-y-3">
-                    {impactPoints.map((point, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                        <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </motion.div>
-
-              {/* Contact — light card */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <Card className="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full" />
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2.5 bg-gradient-to-br from-[#E85A7E] to-[#D64D6F] rounded-xl text-white shadow-sm">
-                      <Mail className="h-4 w-4" />
-                    </div>
-                    <h3 className="font-display font-bold text-slate-900 text-lg">Contact</h3>
-                  </div>
-                  <p className="text-slate-500 text-sm mb-3">Get in touch with the campaign lead.</p>
-                  <p className="font-semibold text-slate-900 mb-2">Nazia Shabir</p>
-                  <a
-                    href="mailto:Nazy_25@hotmail.co.uk"
-                    className="flex items-center gap-2 text-sm text-primary hover:text-primary/70 transition-colors font-medium"
-                  >
-                    <Mail className="h-3.5 w-3.5 flex-shrink-0" />
-                    Nazy_25@hotmail.co.uk
-                  </a>
-                </Card>
-              </motion.div>
-
-              {/* Share */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.12 }}
-              >
-                <Button
-                  onClick={handleShare}
-                  className="w-full rounded-xl py-5 font-semibold bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20"
-                >
-                  <Share2 className="h-4 w-4 mr-2" />
-                  {copied ? "Link copied!" : "Share this campaign"}
-                </Button>
-              </motion.div>
-
-              {/* Back */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.15 }}
-              >
-                <Link
-                  href="/campaigns"
-                  className="flex items-center gap-2 text-sm text-slate-400 hover:text-primary transition-colors"
-                >
-                  <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-                  All campaigns
-                </Link>
-              </motion.div>
-            </div>
           </div>
         </div>
       </section>
@@ -411,7 +450,7 @@ export default function CampaignSEN() {
       <section className="py-16 sm:py-20 bg-white border-t border-slate-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 5 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
