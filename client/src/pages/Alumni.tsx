@@ -155,9 +155,9 @@ export default function Alumni() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTestimonial}
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
                   transition={{ duration: 0.4 }}
                 >
                   <Card className="p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-white border border-slate-100 shadow-xl relative overflow-hidden">
