@@ -22,6 +22,7 @@ const SubmissionView = lazy(() => import("@/pages/SubmissionView"));
 const FacilitatorFeedbackForm = lazy(() => import("@/pages/FacilitatorFeedbackForm"));
 const Campaigns = lazy(() => import("@/pages/Campaigns"));
 const CampaignSEN = lazy(() => import("@/pages/CampaignSEN"));
+const CampaignMumsConnect = lazy(() => import("@/pages/CampaignMumsConnect"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function ScrollToTop() {
@@ -70,6 +71,7 @@ function Router() {
           <Route path="/alumni" component={() => <PageWrapper><Alumni /></PageWrapper>} />
           <Route path="/campaigns" component={() => <PageWrapper><Campaigns /></PageWrapper>} />
           <Route path="/campaigns/sen-support" component={() => <PageWrapper><CampaignSEN /></PageWrapper>} />
+          <Route path="/campaigns/mums-connect" component={() => <PageWrapper><CampaignMumsConnect /></PageWrapper>} />
           <Route path="/admin" component={() => <PageWrapper><Admin /></PageWrapper>} />
           <Route path="/participant" component={ParticipantDashboard} />
           <Route path="/participant/module/:weekNumber" component={ParticipantModule} />

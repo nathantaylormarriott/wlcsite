@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroPattern from "@assets/heroimage_1766254383074.webp";
 import senHero from "@assets/sen-hero_1785286641594.webp";
+import mumsHero from "@assets/stock_images/diverse_women_leader_bd7d2b40.jpg";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -33,6 +34,20 @@ const campaigns = [
     image: senHero,
     imageAlt: "Diverse parents and children outside a school",
     gradient: "from-[#E07C50] to-[#D4694A]",
+  },
+  {
+    slug: "mums-connect",
+    title: "Mums Connect",
+    subtitle: "A Safe Space. Run by Mothers, for Mothers.",
+    description:
+      "Improving the wellbeing of local mothers through therapeutic activities, peer-led coffee mornings, and meaningful social connection.",
+    tags: ["Wellbeing", "Community", "Maternal Health"],
+    icon: Users,
+    lead: null,
+    active: true,
+    image: mumsHero,
+    imageAlt: "Mothers laughing and connecting in a warm community setting",
+    gradient: "from-[#E6A697] to-[#d48f83]",
   },
   {
     slug: null,

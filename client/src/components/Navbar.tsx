@@ -17,11 +17,11 @@ const campaignItems = [
     active: true,
   },
   {
-    href: null,
-    label: "More campaigns coming soon",
-    description: "Watch this space.",
+    href: "/campaigns/mums-connect",
+    label: "Mums Connect",
+    description: "A Safe Space. Run by Mothers, for Mothers.",
     icon: Users,
-    active: false,
+    active: true,
   },
 ];
 
