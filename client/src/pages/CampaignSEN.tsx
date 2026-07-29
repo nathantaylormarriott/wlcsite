@@ -292,9 +292,10 @@ export default function CampaignSEN() {
                 className="relative py-8 px-6 sm:px-8 rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
-                <div className="absolute top-3 left-5 text-7xl font-serif text-accent/20 leading-none select-none">"</div>
-                <p className="text-lg sm:text-xl italic text-slate-700 leading-relaxed font-light relative z-10 mt-2">
+                <p className="text-lg sm:text-xl italic text-slate-700 leading-relaxed font-light relative z-10">
+                  <span className="text-accent font-serif not-italic mr-1">&ldquo;</span>
                   Many children start education without the right support in place, and lots of families don't know what they can ask for or where to go for help.
+                  <span className="text-accent font-serif not-italic ml-1">&rdquo;</span>
                 </p>
                 <p className="mt-4 text-sm font-semibold text-primary">— Nazia Shabir, Campaign Lead</p>
               </motion.div>

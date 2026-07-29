@@ -36,19 +36,19 @@ const heroStats = [
     icon: Users,
     figure: "9",
     label: "mothers welcomed at the first session",
-    gradient: "from-[#E6A697] to-[#d48f83]",
+    gradient: "from-[#9B7EDE] to-[#7C5CBF]",
   },
   {
     icon: GraduationCap,
     figure: "2",
     label: "participants enrolled in college courses",
-    gradient: "from-[#457B9D] to-[#365F7A]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: Heart,
     figure: "1yr+",
     label: "one mum hadn't left the house for herself",
-    gradient: "from-[#d98bb8] to-[#c97ba8]",
+    gradient: "from-[#9B7EDE] to-[#7C5CBF]",
   },
 ];
 
@@ -64,25 +64,25 @@ const keyHighlights = [
     icon: Users,
     label: "9 mothers",
     detail: "welcomed at the very first Mums Connect session at Midlands College of Commerce",
-    gradient: "from-[#457B9D] to-[#365F7A]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: GraduationCap,
     label: "2 enrolled",
     detail: "participants went on to enrol in college courses following conversations at the session",
-    gradient: "from-[#0F7B8A] to-[#0A5A66]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: Heart,
     label: "Over 1 year",
     detail: "one mother shared it was the first time in over a year she had done something for herself",
-    gradient: "from-[#E6A697] to-[#d48f83]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: Building2,
     label: "Growing",
     detail: "developing partnerships with Family Hubs, community organisations, and local partners across Birmingham",
-    gradient: "from-[#E07C50] to-[#D4694A]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
 ];
 
@@ -219,17 +219,12 @@ export default function CampaignMumsConnect() {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-accent/20 to-transparent rounded-bl-full" />
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">This Campaign Covers</p>
                   <div className="space-y-3">
-                    {[
-                      "from-[#457B9D] to-[#365F7A]",
-                      "from-[#0F7B8A] to-[#0A5A66]",
-                      "from-[#E6A697] to-[#d48f83]",
-                      "from-[#E07C50] to-[#D4694A]",
-                    ].map((gradient, i) => (
+                    {campaignCovers.map((cover, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <span className={`w-7 h-7 rounded-full bg-gradient-to-br ${gradient} text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm`}>
+                        <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#9B7EDE] to-[#7C5CBF] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums shadow-sm">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-xs text-slate-700 leading-snug font-medium pt-1">{campaignCovers[i]}</span>
+                        <span className="text-xs text-slate-700 leading-snug font-medium pt-1">{cover}</span>
                       </div>
                     ))}
                   </div>
@@ -296,9 +291,10 @@ export default function CampaignMumsConnect() {
                 className="relative py-8 px-6 sm:px-8 rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
-                <div className="absolute top-3 left-5 text-7xl font-serif text-accent/20 leading-none select-none">"</div>
-                <p className="text-lg sm:text-xl italic text-slate-700 leading-relaxed font-light relative z-10 mt-2">
+                <p className="text-lg sm:text-xl italic text-slate-700 leading-relaxed font-light relative z-10">
+                  <span className="text-accent font-serif not-italic mr-1">&ldquo;</span>
                   It was the first time she had left the house to do something for herself in over a year after having twins — emphasising just how important it is to create safe spaces for maternal wellbeing.
+                  <span className="text-accent font-serif not-italic ml-1">&rdquo;</span>
                 </p>
                 <p className="mt-4 text-sm font-semibold text-primary">— Shared at the first Mums Connect session</p>
               </motion.div>
@@ -393,7 +389,7 @@ export default function CampaignMumsConnect() {
                   <div className="flex flex-col sm:flex-row gap-3">
                     <Button
                       onClick={handleShare}
-                      className="rounded-full px-6 h-11 font-semibold bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25 border-0"
+                      className="rounded-full px-6 h-11 font-semibold bg-gradient-to-r from-[#9B7EDE] to-[#7C5CBF] hover:from-[#8A6BCE] hover:to-[#6B4CAE] text-white shadow-lg shadow-[#7C5CBF]/25 border-0"
                     >
                       <Share2 className="mr-2 h-4 w-4" />
                       Share This Campaign
@@ -425,7 +421,7 @@ export default function CampaignMumsConnect() {
                     <Instagram className="h-3.5 w-3.5" /> @mums.connect.bhm
                   </a>
                 </Card>
-                <Button onClick={handleShare} className="w-full rounded-full h-11 font-semibold bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25">
+                <Button onClick={handleShare} className="w-full rounded-full h-11 font-semibold bg-gradient-to-r from-[#9B7EDE] to-[#7C5CBF] hover:from-[#8A6BCE] hover:to-[#6B4CAE] text-white shadow-lg shadow-[#7C5CBF]/25">
                   <Share2 className="h-4 w-4 mr-2" />{copied ? "Link copied!" : "Share this campaign"}
                 </Button>
                 <Link href="/campaigns" className="block">
@@ -458,7 +454,7 @@ export default function CampaignMumsConnect() {
 
                 <Button
                   onClick={handleShare}
-                  className="w-full rounded-full h-11 font-semibold bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25 border-0"
+                  className="w-full rounded-full h-11 font-semibold bg-gradient-to-r from-[#9B7EDE] to-[#7C5CBF] hover:from-[#8A6BCE] hover:to-[#6B4CAE] text-white shadow-lg shadow-[#7C5CBF]/25 border-0"
                 >
                   <Share2 className="h-4 w-4 mr-2" />
                   {copied ? "Link copied!" : "Share this campaign"}
