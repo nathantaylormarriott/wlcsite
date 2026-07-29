@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Menu, X, ArrowRight, ChevronDown, BookOpen, Users, LayoutGrid } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import logoImage from "@assets/LOGO_BLACK_TEXT_1766267875588.webp";
@@ -35,7 +36,13 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
   };
 
   return (
-    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+    <motion.div
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.15, ease: "easeOut" }}
+      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50"
+    >
       <div className="p-2 space-y-1">
         {campaignItems.map((item, i) => {
           const Icon = item.icon;
@@ -85,7 +92,7 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
           </Link>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -171,9 +178,11 @@ export function Navbar() {
                   )}
                 />
               </Link>
-              {campaignsOpen && (
-                <CampaignsDropdown onClose={() => setCampaignsOpen(false)} />
-              )}
+                      <AnimatePresence>
+                {campaignsOpen && (
+                  <CampaignsDropdown onClose={() => setCampaignsOpen(false)} />
+                )}
+              </AnimatePresence>
             </div>
 
             <Link href="/login">
