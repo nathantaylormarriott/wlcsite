@@ -66,7 +66,7 @@ const keyHighlights = [
     icon: Users,
     label: "1.7 million",
     detail: "pupils in England with identified Special Educational Needs",
-    gradient: "from-[#E07C50] to-[#D4694A]",
+    gradient: "from-[#457B9D] to-[#365F7A]",
   },
   {
     icon: UserX,
@@ -78,13 +78,13 @@ const keyHighlights = [
     icon: FileCheck,
     label: "483,000",
     detail: "children hold an EHCP — just 1 in 4 of those with SEN",
-    gradient: "from-[#457B9D] to-[#365F7A]",
+    gradient: "from-[#E6A697] to-[#d48f83]",
   },
   {
     icon: PieChart,
     label: "3 in 4",
     detail: "SEN children are supported without an EHCP — many parents don't know this",
-    gradient: "from-[#E6A697] to-[#d48f83]",
+    gradient: "from-[#E07C50] to-[#D4694A]",
   },
 ];
 
