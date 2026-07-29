@@ -43,14 +43,14 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
           const inner = (
             <div
               className={cn(
-                "px-4 py-3 rounded-xl transition-all duration-150 bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8]",
+                "px-4 py-4 rounded-xl transition-all duration-150 bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8]",
                 item.active
                   ? "hover:from-[#c97ba8] hover:to-[#d793a8] cursor-pointer"
                   : "opacity-50 cursor-default"
               )}
             >
               <div className="text-sm font-medium text-white leading-snug">{item.label}</div>
-              <div className="text-xs text-white/80 font-light mt-0.5">{item.description}</div>
+              <div className="text-xs text-white/80 font-light mt-1">{item.description}</div>
             </div>
           );
           return item.active && item.href ? (
@@ -63,7 +63,7 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
         {/* All Campaigns — bottom, keeps its icon */}
         <Link href={allCampaigns.href} onClick={onClose}>
           <div
-            className="flex items-start gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-150"
+            className="flex items-start gap-3 px-4 py-4 rounded-xl cursor-pointer transition-all duration-150"
             style={{ background: "#457B9D" }}
           >
             <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 bg-white/15">
@@ -71,7 +71,7 @@ function CampaignsDropdown({ onClose }: { onClose?: () => void }) {
             </div>
             <div>
               <div className="text-sm font-medium text-white leading-snug">{allCampaigns.label}</div>
-              <div className="text-xs text-white/80 font-light mt-0.5">{allCampaigns.description}</div>
+              <div className="text-xs text-white/80 font-light mt-1">{allCampaigns.description}</div>
             </div>
           </div>
         </Link>
