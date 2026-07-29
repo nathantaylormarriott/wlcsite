@@ -5,16 +5,18 @@ interface SEOProps {
   description?: string;
   path?: string;
   type?: string;
+  image?: string;
 }
 
 const SITE_NAME = "Women Leading Change";
 const BASE_URL = "https://womenleadingchange.co.uk";
 const DEFAULT_DESCRIPTION = "Women Leading Change is a free 25-week leadership development programme for women, run by Saathi House (Registered Charity No. 1114219). Build confidence, develop leadership skills, and create lasting impact in your community.";
 
-export function SEO({ title, description, path = "/", type = "website" }: SEOProps) {
+export function SEO({ title, description, path = "/", type = "website", image }: SEOProps) {
   const fullTitle = SITE_NAME;
   const fullDescription = description || DEFAULT_DESCRIPTION;
   const fullUrl = `${BASE_URL}${path}`;
+  const fullImage = `${BASE_URL}${image || "/og-image.webp"}`;
 
   useEffect(() => {
     document.title = fullTitle;
@@ -38,12 +40,12 @@ export function SEO({ title, description, path = "/", type = "website" }: SEOPro
     setMeta("og:type", type, "property");
     setMeta("og:site_name", SITE_NAME, "property");
     setMeta("og:locale", "en_GB", "property");
-    setMeta("og:image", `${BASE_URL}/og-image.webp`, "property");
+    setMeta("og:image", fullImage, "property");
 
     setMeta("twitter:card", "summary_large_image", "name");
     setMeta("twitter:title", fullTitle, "name");
     setMeta("twitter:description", fullDescription, "name");
-    setMeta("twitter:image", `${BASE_URL}/og-image.webp`, "name");
+    setMeta("twitter:image", fullImage, "name");
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -52,7 +54,7 @@ export function SEO({ title, description, path = "/", type = "website" }: SEOPro
       document.head.appendChild(canonical);
     }
     canonical.setAttribute("href", fullUrl);
-  }, [fullTitle, fullDescription, fullUrl, type]);
+  }, [fullTitle, fullDescription, fullUrl, type, fullImage]);
 
   return null;
 }

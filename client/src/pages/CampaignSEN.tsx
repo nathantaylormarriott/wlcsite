@@ -137,6 +137,7 @@ export default function CampaignSEN() {
         title="SEN Support for Parents — Campaign"
         description="A campaign by Nazia Shabir helping parents understand SEN support, EHCPs, and how to advocate for their child from the very start of their education journey."
         path="/campaigns/sen-support"
+        image="/og-sen-support.jpg"
       />
 
       {/* ── Parallax hero ── */}

@@ -151,6 +151,7 @@ export default function CampaignMumsConnect() {
         title="Mums Connect — Campaign"
         description="A safe and welcoming space run by mothers, for mothers. Mums Connect improves the wellbeing of local mothers through therapeutic activities and meaningful social connections."
         path="/campaigns/mums-connect"
+        image="/og-mums-connect.jpg"
       />
 
       {/* ── Parallax hero ── */}
