@@ -14,7 +14,7 @@ import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import heroImg from "@assets/sen_hero_v3.jpg";
+import heroImg from "@assets/sen_hero_v4.jpg";
 import familyImg from "@assets/sen_family_1785282738522.webp";
 import childrenImg from "@assets/sen_children_1785282738521.webp";
 import workshopImg from "@assets/sen_workshop_1785282738521.webp";
@@ -182,7 +182,7 @@ export default function CampaignSEN() {
       <section className="py-16 sm:py-20">
         {/* max-w-7xl + same horizontal padding as navbar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_2.2fr_1fr] gap-8 xl:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_2.2fr_1fr] gap-8 xl:gap-12">
 
             {/* ══ LEFT sticky: Highlights + Impact + Back ══ */}
             <aside className="hidden lg:block">
