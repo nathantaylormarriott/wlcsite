@@ -1,41 +1,36 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import {
-  BookOpen,
   Users,
-  TrendingUp,
-  AlertCircle,
+  BarChart2,
+  GraduationCap,
+  UserMinus,
+  FileCheck,
+  PieChart,
   Mail,
   Share2,
   CheckCircle2,
   ArrowLeft,
   ArrowRight,
-  GraduationCap,
-  Heart,
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import heroImg from "@assets/sen_hero_v4.jpg";
+import heroImg from "@assets/sen-hero_1785286641594.webp";
 import familyImg from "@assets/sen_family_1785282738522.webp";
 import childrenImg from "@assets/sen_children_1785282738521.webp";
 import workshopImg from "@assets/sen_workshop_1785282738521.webp";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.09, delayChildren: 0.05 },
-  },
+// Each section animates in independently when it enters the viewport
+const fadeUp = {
+  initial: { opacity: 0, y: 5 },
+  whileInView: { opacity: 1, y: 0 } as const,
+  viewport: { once: true, margin: "-30px" } as const,
+  transition: { duration: 0.4, ease: "easeOut" },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 5 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
-};
-
-// Hero stats — same icon + gradient treatment as keyHighlights
+// Hero stat cards — icon chosen to represent the data type
 const heroStats = [
   {
     icon: Users,
@@ -44,47 +39,49 @@ const heroStats = [
     gradient: "from-[#E07C50] to-[#D4694A]",
   },
   {
-    icon: TrendingUp,
+    icon: BarChart2,
     figure: "75%",
     label: "supported without an EHCP",
     gradient: "from-[#0F7B8A] to-[#0A5A66]",
   },
   {
-    icon: BookOpen,
+    icon: GraduationCap,
     figure: "3",
     label: "support types in workshops",
     gradient: "from-[#457B9D] to-[#365F7A]",
   },
 ];
 
+// "This campaign covers" — numbered, no icons
 const campaignCovers = [
-  { icon: GraduationCap, label: "EHCPs & Education, Health and Care Plans", gradient: "from-[#457B9D] to-[#365F7A]" },
-  { icon: BookOpen, label: "SSPPs (School Support Planning)", gradient: "from-[#0F7B8A] to-[#0A5A66]" },
-  { icon: Heart, label: "School-based pastoral support", gradient: "from-[#E6A697] to-[#d48f83]" },
-  { icon: Users, label: "Local organisations & services", gradient: "from-[#E07C50] to-[#D4694A]" },
+  "EHCPs & Education, Health and Care Plans",
+  "SSPPs (School Support Planning)",
+  "School-based pastoral support",
+  "Local organisations & services",
 ];
 
+// Key highlights — icons match what each stat represents
 const keyHighlights = [
   {
-    icon: TrendingUp,
+    icon: Users,
     label: "1.7 million",
     detail: "pupils in England with identified Special Educational Needs",
     gradient: "from-[#E07C50] to-[#D4694A]",
   },
   {
-    icon: Users,
+    icon: UserMinus,
     label: "1.3 million",
     detail: "children receive SEN support without an EHCP (14.2% of all pupils)",
     gradient: "from-[#0F7B8A] to-[#0A5A66]",
   },
   {
-    icon: BookOpen,
+    icon: FileCheck,
     label: "483,000",
     detail: "children hold an EHCP — just 1 in 4 of those with SEN",
     gradient: "from-[#457B9D] to-[#365F7A]",
   },
   {
-    icon: AlertCircle,
+    icon: PieChart,
     label: "3 in 4",
     detail: "SEN children are supported without an EHCP — many parents don't know this",
     gradient: "from-[#E6A697] to-[#d48f83]",
@@ -92,10 +89,10 @@ const keyHighlights = [
 ];
 
 const impactPoints = [
-  { icon: CheckCircle2, text: "Parents leave workshops understanding the full range of SEN support options" },
-  { icon: CheckCircle2, text: "Families can confidently ask for EHCPs, SSPPs, and school-based support" },
-  { icon: CheckCircle2, text: "Parents are connected to local organisations and pastoral services" },
-  { icon: CheckCircle2, text: "Children start school with the right support already in place" },
+  "Parents leave workshops understanding the full range of SEN support options",
+  "Families can confidently ask for EHCPs, SSPPs, and school-based support",
+  "Parents are connected to local organisations and pastoral services",
+  "Children start school with the right support already in place",
 ];
 
 const goals = [
@@ -157,7 +154,10 @@ export default function CampaignSEN() {
             alt="Diverse parents and children outside a school"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/5" />
+          <div
+            className="absolute inset-0"
+            style={{ background: "radial-gradient(ellipse 70% 65% at 50% 50%, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 55%, rgba(0,0,0,0) 100%)" }}
+          />
         </motion.div>
 
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center">
@@ -171,7 +171,6 @@ export default function CampaignSEN() {
               <span className="inline-block py-1.5 px-4 rounded-full bg-accent text-white text-xs font-bold mb-4 tracking-wider">
                 PARTICIPANT CAMPAIGN · NAZIA SHABIR
               </span>
-
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-white mb-3 leading-tight drop-shadow-sm">
                 SEN Support for Parents
               </h1>
@@ -179,7 +178,7 @@ export default function CampaignSEN() {
                 Know Your Rights. Empower Your Child.
               </p>
 
-              {/* Stats — same icon+gradient design as key highlights */}
+              {/* Stats — icon + figure + label, same treatment as sidebar cards */}
               <div className="flex flex-wrap justify-center gap-3">
                 {heroStats.map((s, i) => {
                   const Icon = s.icon;
@@ -216,22 +215,19 @@ export default function CampaignSEN() {
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-5">
 
-                {/* This campaign covers — same card treatment */}
+                {/* This campaign covers — numbered, no icons */}
                 <Card className="p-5 rounded-2xl border border-slate-100 bg-white shadow-sm relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-accent/20 to-transparent rounded-bl-full" />
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">This Campaign Covers</p>
                   <div className="space-y-3">
-                    {campaignCovers.map((item, i) => {
-                      const Icon = item.icon;
-                      return (
-                        <div key={i} className="flex items-center gap-3">
-                          <div className={`w-8 h-8 bg-gradient-to-br ${item.gradient} rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                            <Icon className="h-3.5 w-3.5 text-white" />
-                          </div>
-                          <span className="text-xs text-slate-700 leading-snug font-medium">{item.label}</span>
-                        </div>
-                      );
-                    })}
+                    {campaignCovers.map((label, i) => (
+                      <div key={i} className="flex items-start gap-3">
+                        <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] font-black flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-xs text-slate-700 leading-snug font-medium">{label}</span>
+                      </div>
+                    ))}
                   </div>
                 </Card>
 
@@ -260,16 +256,11 @@ export default function CampaignSEN() {
               </div>
             </aside>
 
-            {/* ══ CENTRE: main content ══ */}
-            <motion.main
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-              className="space-y-10 min-w-0"
-            >
+            {/* ══ CENTRE: main scrolling content ══ */}
+            <main className="space-y-10 min-w-0">
+
               {/* About */}
-              <motion.div variants={itemVariants}>
+              <motion.div {...fadeUp}>
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-3">
                   About This Campaign
                 </h2>
@@ -286,14 +277,9 @@ export default function CampaignSEN() {
               </motion.div>
 
               {/* Family image */}
-              <motion.div variants={itemVariants}>
+              <motion.div {...fadeUp}>
                 <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
-                  <img
-                    src={familyImg}
-                    alt="Family navigating SEN support questions"
-                    className="w-full h-auto block"
-                    loading="lazy"
-                  />
+                  <img src={familyImg} alt="Family navigating SEN support questions" className="w-full h-auto block" loading="lazy" />
                 </div>
                 <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">
                   Many families feel lost navigating the SEN system — this campaign is here to help.
@@ -302,7 +288,7 @@ export default function CampaignSEN() {
 
               {/* Quote */}
               <motion.div
-                variants={itemVariants}
+                {...fadeUp}
                 className="relative py-8 px-6 sm:px-8 rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
@@ -310,13 +296,11 @@ export default function CampaignSEN() {
                 <p className="text-lg sm:text-xl italic text-slate-700 leading-relaxed font-light relative z-10 mt-2">
                   Many children start education without the right support in place, and lots of families don't know what they can ask for or where to go for help.
                 </p>
-                <p className="mt-4 text-sm font-semibold text-primary">
-                  — Nazia Shabir, Campaign Lead
-                </p>
+                <p className="mt-4 text-sm font-semibold text-primary">— Nazia Shabir, Campaign Lead</p>
               </motion.div>
 
               {/* Goals */}
-              <motion.div variants={itemVariants}>
+              <motion.div {...fadeUp}>
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-3">
                   Campaign Goals
                 </h2>
@@ -332,14 +316,9 @@ export default function CampaignSEN() {
               </motion.div>
 
               {/* Children image */}
-              <motion.div variants={itemVariants}>
+              <motion.div {...fadeUp}>
                 <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
-                  <img
-                    src={childrenImg}
-                    alt="Children with SEN benefit enormously from early, targeted support"
-                    className="w-full h-auto block"
-                    loading="lazy"
-                  />
+                  <img src={childrenImg} alt="Children with SEN benefit enormously from early, targeted support" className="w-full h-auto block" loading="lazy" />
                 </div>
                 <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">
                   With the right support from the start, SEN children can truly thrive.
@@ -347,7 +326,7 @@ export default function CampaignSEN() {
               </motion.div>
 
               {/* Why this matters */}
-              <motion.div variants={itemVariants}>
+              <motion.div {...fadeUp}>
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-3">
                   Why This Matters
                 </h2>
@@ -367,43 +346,66 @@ export default function CampaignSEN() {
               </motion.div>
 
               {/* Workshop image */}
-              <motion.div variants={itemVariants}>
+              <motion.div {...fadeUp}>
                 <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
-                  <img
-                    src={workshopImg}
-                    alt="Parents attending a SEN support workshop, learning about their options"
-                    className="w-full h-auto block"
-                    loading="lazy"
-                  />
+                  <img src={workshopImg} alt="Parents attending a SEN support workshop, learning about their options" className="w-full h-auto block" loading="lazy" />
                 </div>
                 <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">
                   Workshops walk parents through their options, from EHCPs to school-based pastoral support.
                 </p>
               </motion.div>
 
-              {/* Impact card — at the bottom of the main column */}
-              <motion.div variants={itemVariants}>
+              {/* Impact card */}
+              <motion.div {...fadeUp}>
                 <Card className="p-6 sm:p-8 rounded-2xl border border-slate-100 bg-white shadow-sm relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-secondary/15 to-transparent rounded-bl-full" />
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">Impact</p>
-                  <h3 className="text-xl font-display font-bold text-slate-900 mb-5">
-                    What this campaign achieves
-                  </h3>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Impact</p>
+                  <h3 className="text-xl font-display font-bold text-slate-900 mb-5">What this campaign achieves</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {impactPoints.map((point, i) => (
                       <div key={i} className="flex items-start gap-3">
                         <div className="w-8 h-8 bg-gradient-to-br from-primary to-[#365F7A] rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
                           <CheckCircle2 className="h-4 w-4 text-white" />
                         </div>
-                        <p className="text-sm text-slate-600 leading-snug pt-1">{point.text}</p>
+                        <p className="text-sm text-slate-600 leading-snug pt-1">{point}</p>
                       </div>
                     ))}
                   </div>
                 </Card>
               </motion.div>
 
+              {/* CTA — final item in the main column */}
+              <motion.div {...fadeUp}>
+                <Card className="p-6 sm:p-8 rounded-2xl border border-slate-100 bg-white shadow-sm relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-accent/15 to-transparent rounded-bl-full" />
+                  <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-2">
+                    Know a parent who needs this?
+                  </h3>
+                  <p className="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                    Share this campaign with families navigating the SEN system. Every parent deserves to know what support their child is entitled to.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button
+                      onClick={handleShare}
+                      className="rounded-full px-6 h-11 font-semibold bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25 border-0"
+                    >
+                      <Share2 className="mr-2 h-4 w-4" />
+                      Share This Campaign
+                    </Button>
+                    <Link href="/join">
+                      <Button
+                        className="rounded-full px-6 h-11 font-semibold bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20"
+                      >
+                        Join the Programme
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </Link>
+                  </div>
+                </Card>
+              </motion.div>
+
               {/* Mobile sidebars */}
-              <div className="lg:hidden space-y-5 pt-4 border-t border-slate-100">
+              <div className="lg:hidden space-y-4 pt-4 border-t border-slate-100">
                 <Card className="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full" />
                   <div className="flex items-center gap-3 mb-4">
@@ -417,30 +419,21 @@ export default function CampaignSEN() {
                     <Mail className="h-3.5 w-3.5" /> Nazy_25@hotmail.co.uk
                   </a>
                 </Card>
-                <Button
-                  onClick={handleShare}
-                  className="w-full rounded-full h-11 font-semibold bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25"
-                >
-                  <Share2 className="h-4 w-4 mr-2" />
-                  {copied ? "Link copied!" : "Share this campaign"}
+                <Button onClick={handleShare} className="w-full rounded-full h-11 font-semibold bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25">
+                  <Share2 className="h-4 w-4 mr-2" />{copied ? "Link copied!" : "Share this campaign"}
                 </Button>
                 <Link href="/campaigns" className="block">
-                  <Button
-                    variant="outline"
-                    className="w-full rounded-full h-11 font-semibold bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border-white shadow-lg shadow-[#d98bb8]/20"
-                  >
-                    <ArrowLeft className="h-4 w-4 mr-2" />
-                    All Campaigns
+                  <Button className="w-full rounded-full h-11 font-semibold bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20">
+                    <ArrowLeft className="h-4 w-4 mr-2" />All Campaigns
                   </Button>
                 </Link>
               </div>
-            </motion.main>
+            </main>
 
             {/* ══ RIGHT sticky: Contact + Buttons ══ */}
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-4">
 
-                {/* Contact card */}
                 <Card className="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full" />
                   <div className="flex items-center gap-3 mb-4">
@@ -451,16 +444,12 @@ export default function CampaignSEN() {
                   </div>
                   <p className="text-slate-500 text-sm mb-1">Campaign lead</p>
                   <p className="font-semibold text-slate-900 mb-3 text-sm">Nazia Shabir</p>
-                  <a
-                    href="mailto:Nazy_25@hotmail.co.uk"
-                    className="flex items-center gap-2 text-sm text-primary hover:text-primary/70 transition-colors font-medium break-all"
-                  >
-                    <Mail className="h-3.5 w-3.5 flex-shrink-0" />
-                    Nazy_25@hotmail.co.uk
+                  <a href="mailto:Nazy_25@hotmail.co.uk" className="flex items-center gap-2 text-sm text-primary hover:text-primary/70 transition-colors font-medium break-all">
+                    <Mail className="h-3.5 w-3.5 flex-shrink-0" />Nazy_25@hotmail.co.uk
                   </a>
                 </Card>
 
-                {/* Share — orange, rounded-full like Portal Login */}
+                {/* Share — orange, rounded-full */}
                 <Button
                   onClick={handleShare}
                   className="w-full rounded-full h-11 font-semibold bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25 border-0"
@@ -469,13 +458,10 @@ export default function CampaignSEN() {
                   {copied ? "Link copied!" : "Share this campaign"}
                 </Button>
 
-                {/* All campaigns — pink gradient, rounded-full */}
+                {/* All campaigns — pink, rounded-full */}
                 <Link href="/campaigns" className="block">
-                  <Button
-                    className="w-full rounded-full h-11 font-semibold bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20"
-                  >
-                    <ArrowLeft className="h-4 w-4 mr-2" />
-                    All Campaigns
+                  <Button className="w-full rounded-full h-11 font-semibold bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20">
+                    <ArrowLeft className="h-4 w-4 mr-2" />All Campaigns
                   </Button>
                 </Link>
 
@@ -483,44 +469,6 @@ export default function CampaignSEN() {
             </aside>
 
           </div>
-        </div>
-      </section>
-
-      {/* ── Bottom CTA ── */}
-      <section className="py-16 sm:py-20 bg-white border-t border-slate-100">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 5 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-          >
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
-              Know a parent who needs this?
-            </h2>
-            <p className="text-slate-600 mb-8 text-base sm:text-lg">
-              Share this campaign with families navigating the SEN system. Every parent deserves to know what support their child is entitled to.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                onClick={handleShare}
-                size="lg"
-                className="rounded-full px-8 h-12 sm:h-14 text-base bg-[#E87722] hover:bg-[#d06b1a] text-white shadow-lg shadow-[#E87722]/25 border-0"
-              >
-                <Share2 className="mr-2 h-4 w-4" />
-                Share This Campaign
-              </Button>
-              <Link href="/join">
-                <Button
-                  size="lg"
-                  className="rounded-full px-8 h-12 sm:h-14 text-base bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-lg shadow-[#d98bb8]/20"
-                >
-                  Join the Programme
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
         </div>
       </section>
     </div>
