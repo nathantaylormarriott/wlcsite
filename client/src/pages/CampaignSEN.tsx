@@ -36,19 +36,19 @@ const heroStats = [
     icon: Users,
     figure: "1.7M",
     label: "pupils with SEN in England",
-    gradient: "from-[#E07C50] to-[#D4694A]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
   {
     icon: BarChart2,
     figure: "75%",
     label: "supported without an EHCP",
-    gradient: "from-[#0F7B8A] to-[#0A5A66]",
+    gradient: "from-[#E85A7E] to-[#D64D6F]",
   },
   {
     icon: GraduationCap,
     figure: "3",
     label: "support types in workshops",
-    gradient: "from-[#457B9D] to-[#365F7A]",
+    gradient: "from-[#E87722] to-[#d06b1a]",
   },
 ];
 
