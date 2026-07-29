@@ -18,10 +18,33 @@ import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import heroImg from "@assets/stock_images/diverse_women_leader_219f444c.jpg";
-import communityImg from "@assets/stock_images/diverse_women_leader_bd7d2b40.jpg";
-import sessionImg from "@assets/stock_images/diverse_women_leader_2547681e.jpg";
-import gatheringImg from "@assets/stock_images/diverse_women_leader_dbb7506e.jpg";
+
+// Placeholder mesh gradients (purple/orange/pink) used in place of photography for now
+const heroMesh =
+  "radial-gradient(at 10% 20%, #9B7EDE 0, transparent 50%), radial-gradient(at 85% 10%, #E87722 0, transparent 50%), radial-gradient(at 15% 80%, #d98bb8 0, transparent 50%), radial-gradient(at 90% 75%, #7C5CBF 0, transparent 50%), radial-gradient(at 50% 50%, #f0a050 0, transparent 60%), #6F4FA8";
+
+const communityMesh =
+  "radial-gradient(at 15% 20%, #9B7EDE 0, transparent 55%), radial-gradient(at 85% 15%, #E87722 0, transparent 55%), radial-gradient(at 20% 85%, #d98bb8 0, transparent 55%), radial-gradient(at 85% 85%, #7C5CBF 0, transparent 55%), #f3ecfb";
+
+const sessionMesh =
+  "radial-gradient(at 10% 10%, #E87722 0, transparent 55%), radial-gradient(at 90% 20%, #9B7EDE 0, transparent 55%), radial-gradient(at 15% 90%, #7C5CBF 0, transparent 55%), radial-gradient(at 90% 90%, #f0a050 0, transparent 55%), #fdf3ea";
+
+const gatheringMesh =
+  "radial-gradient(at 20% 15%, #d98bb8 0, transparent 55%), radial-gradient(at 85% 10%, #7C5CBF 0, transparent 55%), radial-gradient(at 10% 85%, #9B7EDE 0, transparent 55%), radial-gradient(at 90% 85%, #E87722 0, transparent 55%), #f7eef8";
+
+function MeshBlock({ mesh, icon: Icon, caption }: { mesh: string; icon: any; caption: string }) {
+  return (
+    <div>
+      <div
+        className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-md border border-slate-100 flex items-center justify-center"
+        style={{ background: mesh }}
+      >
+        <Icon className="h-14 w-14 text-white/40" strokeWidth={1.5} />
+      </div>
+      <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">{caption}</p>
+    </div>
+  );
+}
 
 // Each section animates in independently when it enters the viewport
 const fadeUp = {
@@ -149,14 +172,10 @@ export default function CampaignMumsConnect() {
           style={{ y: imageY }}
           className="absolute inset-0 w-full h-[130%] -top-[15%]"
         >
-          <img
-            src={heroImg}
-            alt="Nine mothers standing together, holding hands"
-            className="w-full h-full object-cover object-center"
-          />
+          <div className="w-full h-full" style={{ background: heroMesh }} />
           <div
             className="absolute inset-0"
-            style={{ background: "radial-gradient(ellipse 70% 65% at 50% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.20) 55%, rgba(0,0,0,0) 100%)" }}
+            style={{ background: "radial-gradient(ellipse 70% 65% at 50% 50%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 100%)" }}
           />
         </motion.div>
 
@@ -275,14 +294,13 @@ export default function CampaignMumsConnect() {
                 </p>
               </motion.div>
 
-              {/* Community image */}
+              {/* Community placeholder */}
               <motion.div {...fadeUp}>
-                <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
-                  <img src={communityImg} alt="Mothers laughing and connecting together" className="w-full h-auto block" loading="lazy" />
-                </div>
-                <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">
-                  Genuine connection — the kind that reminds you you're not alone.
-                </p>
+                <MeshBlock
+                  mesh={communityMesh}
+                  icon={HeartHandshake}
+                  caption="Genuine connection — the kind that reminds you you're not alone."
+                />
               </motion.div>
 
               {/* Quote */}
@@ -315,14 +333,13 @@ export default function CampaignMumsConnect() {
                 </ul>
               </motion.div>
 
-              {/* Session image */}
+              {/* Session placeholder */}
               <motion.div {...fadeUp}>
-                <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
-                  <img src={sessionImg} alt="Mothers participating in a creative wellbeing session" className="w-full h-auto block" loading="lazy" />
-                </div>
-                <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">
-                  Creative activities and honest conversations form the heart of every Mums Connect session.
-                </p>
+                <MeshBlock
+                  mesh={sessionMesh}
+                  icon={Coffee}
+                  caption="Creative activities and honest conversations form the heart of every Mums Connect session."
+                />
               </motion.div>
 
               {/* Why This Matters */}
@@ -347,14 +364,13 @@ export default function CampaignMumsConnect() {
                 </p>
               </motion.div>
 
-              {/* Gathering image */}
+              {/* Gathering placeholder */}
               <motion.div {...fadeUp}>
-                <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
-                  <img src={gatheringImg} alt="Mothers engaged in a Mums Connect community session" className="w-full h-auto block" loading="lazy" />
-                </div>
-                <p className="text-sm text-slate-500 font-medium mt-2.5 text-center">
-                  Every session is a reminder that maternal wellbeing matters — and that no one should have to navigate it alone.
-                </p>
+                <MeshBlock
+                  mesh={gatheringMesh}
+                  icon={Heart}
+                  caption="Every session is a reminder that maternal wellbeing matters — and that no one should have to navigate it alone."
+                />
               </motion.div>
 
               {/* Impact card */}
