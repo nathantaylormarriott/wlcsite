@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
-import { X, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ExternalLink, Users } from "lucide-react";
+import { siteConfig } from "@shared/siteConfig";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -34,40 +36,37 @@ const galleryImages = [
   { id: 6, src: galleryImg6, alt: "Graduation celebration" },
 ];
 
-const testimonials = [
+const programmeTeam = [
+  { name: "Tiffany Joseph", role: "Programme Manager" },
+  { name: "Rita Semedo", role: "Programme Lead" },
+  { name: "Talina Sultana", role: "Programme Officer" },
+];
+
+const monthlyUpdates = [
   {
-    id: 1,
-    name: "Fatima Ahmed",
-    cohort: "Cohort 2024",
-    quote: "The Women Leading Change programme transformed my perspective on leadership. I found my voice and the confidence to advocate for my community.",
-    role: "Community Organiser"
+    month: "Month 1",
+    title: "Confidence-Building and Public Speaking",
+    body: "Participants worked with Emb Hashmi (award-winning journalist and TEDx speaker) on storytelling for impact, and Fateha Begum (drama coach) on confidence and presence in public speaking.",
   },
   {
-    id: 2,
-    name: "Sarah Johnson",
-    cohort: "Cohort 2023",
-    quote: "Through this programme, I discovered that leadership isn't about having all the answers - it's about empowering others to find their own.",
-    role: "Local Councillor Candidate"
+    month: "Month 2",
+    title: "Leadership styles and Leading in Action panel",
+    body: "Participants explored leadership styles, emotional intelligence, and conflict resolution. The month closed with a Leading in Action panel featuring six leaders from Birmingham.",
   },
   {
-    id: 3,
-    name: "Priya Patel",
-    cohort: "Cohort 2024",
-    quote: "The connections I made here have become my support network. We continue to uplift each other long after the programme ended.",
-    role: "Youth Worker"
+    month: "Month 3",
+    title: "Political Literacy and Local Democracy",
+    body: "A visit to Birmingham Council House, meetings with local councillors, and a mock council session helped participants practise debate and public speaking.",
   },
   {
-    id: 4,
-    name: "Amina Hassan",
-    cohort: "Cohort 2023",
-    quote: "I went from being afraid to speak in public to leading community meetings. This programme gave me the tools to make real change.",
-    role: "Advocacy Lead"
+    month: "Month 4",
+    title: "Understanding Our Rights, Inspiring Change",
+    body: "Sessions on the Equality Act, safeguarding, and inclusive leadership, plus a visit to the Houses of Parliament and a Q&A with Ayoub Khan MP.",
   },
 ];
 
 export default function Alumni() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
   const openLightbox = (index: number) => setSelectedImage(index);
   const closeLightbox = () => setSelectedImage(null);
@@ -84,19 +83,11 @@ export default function Alumni() {
     }
   };
 
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
   return (
     <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
       <SEO
-        title="Alumni Stories"
-        description="Hear from women who have completed the Women Leading Change programme. Real stories of transformation, confidence building, and community leadership impact."
+        title="2026 Cohort Alumni"
+        description="Highlights from the Women Leading Change 2026 cohort: programme team, monthly updates, and evaluation. 2026 participants keep portal access to their work."
         path="/alumni"
       />
       <motion.section
@@ -108,14 +99,76 @@ export default function Alumni() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div variants={itemVariants} className="text-center mb-12 sm:mb-16">
             <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-xs sm:text-sm font-bold mb-4 tracking-wider">
-              ALUMNI NETWORK
+              2026 COHORT
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 mb-4">
-              Our Community of Leaders
+              Women Leading Change 2026
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-              Celebrating the journeys and achievements of Women Leading Change alumni
+            <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto">
+              The 2026 cohort was a 25-week leadership and empowerment programme supporting women to build confidence,
+              strengthen their voices, and lead change in their communities. The programme launched on 8 January 2026 at
+              Birmingham Repertory Theatre. Participants from the 2026 cohort keep their logins and access to past work
+              in the participant portal.
             </p>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-6 mb-16">
+            <Card className="p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+              <h2 className="text-xl font-display font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <Users className="h-5 w-5 text-primary" />
+                Programme team
+              </h2>
+              <ul className="space-y-3">
+                {programmeTeam.map((person) => (
+                  <li key={person.name} className="flex justify-between gap-4 text-sm sm:text-base">
+                    <span className="font-semibold text-slate-900">{person.name}</span>
+                    <span className="text-slate-500">{person.role}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-slate-600 mt-6">
+                Launch guest speaker: Salma Yaqoob, former MP, shared reflections on leadership, resilience, and driving change.
+              </p>
+            </Card>
+            <Card className="p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm bg-gradient-to-br from-[#457B9D]/5 to-white">
+              <h2 className="text-xl font-display font-bold text-slate-900 mb-3">Evaluation and mission</h2>
+              <p className="text-slate-600 text-sm sm:text-base mb-4">
+                Women Leading Change is proudly funded by Comic Relief. Read more about our values on the mission page.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link href="/mission">
+                  <Button variant="outline" className="rounded-full w-full sm:w-auto">
+                    Our mission
+                  </Button>
+                </Link>
+                <a
+                  href={siteConfig.alumni2026.evaluationReportUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex"
+                >
+                  <Button className="rounded-full w-full sm:w-auto bg-[#457B9D] hover:bg-[#3a6a89] text-white">
+                    WLC 2026 evaluation report
+                    <ExternalLink className="ml-2 h-4 w-4" />
+                  </Button>
+                </a>
+              </div>
+            </Card>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="mb-16">
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-6 sm:mb-8 text-center">
+              Monthly programme updates
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {monthlyUpdates.map((item) => (
+                <Card key={item.month} className="p-5 sm:p-6 rounded-2xl border border-slate-100 shadow-sm h-full">
+                  <p className="text-xs font-bold text-primary uppercase tracking-wide mb-1">{item.month}</p>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">{item.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.body}</p>
+                </Card>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div variants={itemVariants}>
@@ -146,104 +199,22 @@ export default function Alumni() {
             </div>
           </motion.div>
 
-          <motion.div variants={itemVariants}>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-6 sm:mb-8 text-center">
-              Voices of Change
-            </h2>
-            
-            <div className="relative max-w-4xl mx-auto">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentTestimonial}
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -5 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <Card className="p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-white border border-slate-100 shadow-xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 sm:w-48 h-32 sm:h-48 bg-gradient-to-br from-accent/10 to-transparent rounded-bl-full"></div>
-                    <div className="absolute bottom-0 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-tr from-primary/10 to-transparent rounded-tr-full"></div>
-                    
-                    <div className="relative z-10">
-                      <div className="flex justify-center mb-6">
-                        <div className="p-3 sm:p-4 bg-gradient-to-br from-[#d98bb8] to-[#e7a3b8] rounded-full shadow-lg">
-                          <Quote className="h-6 sm:h-8 w-6 sm:w-8 text-white" />
-                        </div>
-                      </div>
-                      
-                      <blockquote className="text-lg sm:text-xl md:text-2xl text-slate-700 text-center mb-6 sm:mb-8 leading-relaxed font-medium italic">
-                        "{testimonials[currentTestimonial].quote}"
-                      </blockquote>
-                      
-                      <div className="text-center">
-                        <p className="font-display font-bold text-slate-900 text-lg sm:text-xl">
-                          {testimonials[currentTestimonial].name}
-                        </p>
-                        <p className="text-[#457B9D] font-medium text-sm sm:text-base">
-                          {testimonials[currentTestimonial].role}
-                        </p>
-                        <p className="text-slate-400 text-xs sm:text-sm mt-1">
-                          {testimonials[currentTestimonial].cohort}
-                        </p>
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="flex justify-center items-center gap-4 mt-6 sm:mt-8">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={prevTestimonial}
-                  className="rounded-full border-slate-200 hover:border-primary hover:bg-primary/5"
-                  data-testid="button-prev-testimonial"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </Button>
-                
-                <div className="flex gap-2">
-                  {testimonials.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentTestimonial(index)}
-                      className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all ${
-                        index === currentTestimonial 
-                          ? "bg-[#d98bb8] w-6 sm:w-8" 
-                          : "bg-slate-300 hover:bg-slate-400"
-                      }`}
-                      data-testid={`testimonial-dot-${index}`}
-                    />
-                  ))}
-                </div>
-                
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={nextTestimonial}
-                  className="rounded-full border-slate-200 hover:border-primary hover:bg-primary/5"
-                  data-testid="button-next-testimonial"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-
           <motion.div 
             variants={itemVariants}
             className="mt-16 sm:mt-20 text-center"
           >
             <Card className="inline-block p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-primary/5 to-secondary/10 border border-primary/10">
               <p className="text-slate-600 text-sm sm:text-base mb-4">
-                Want to join our alumni network?
+                Interested in the January 2027 cohort?
               </p>
-              <Button 
-                className="bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full px-6 sm:px-8"
-                data-testid="button-join-alumni"
-              >
-                Connect With Us
-              </Button>
+              <Link href="/register-interest">
+                <Button 
+                  className="bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full px-6 sm:px-8"
+                  data-testid="button-join-alumni"
+                >
+                  Register your interest
+                </Button>
+              </Link>
             </Card>
           </motion.div>
         </div>

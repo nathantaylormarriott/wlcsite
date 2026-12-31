@@ -30,6 +30,8 @@ const allowlist = [
   "xlsx",
   "zod",
   "zod-validation-error",
+  "@netlify/database",
+  "bcryptjs",
 ];
 
 const isNetlify = process.env.NETLIFY_BUILD === "true" || process.env.NETLIFY === "true";

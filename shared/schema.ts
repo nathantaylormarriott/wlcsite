@@ -148,3 +148,21 @@ export const insertParticipantFeedbackSchema = createInsertSchema(participantFee
 
 export type ParticipantFeedback = typeof participantFeedback.$inferSelect;
 export type InsertParticipantFeedback = z.infer<typeof insertParticipantFeedbackSchema>;
+
+export const interestRegistrations = pgTable("interest_registrations", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  postcode: text("postcode").notNull(),
+  reason: text("reason").notNull(),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+});
+
+export const insertInterestRegistrationSchema = createInsertSchema(interestRegistrations).omit({
+  id: true,
+  submittedAt: true,
+});
+
+export type InterestRegistration = typeof interestRegistrations.$inferSelect;
+export type InsertInterestRegistration = z.infer<typeof insertInterestRegistrationSchema>;
