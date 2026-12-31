@@ -24,9 +24,11 @@ This guide moves Women Leading Change from Replit to Netlify hosting with **Netl
 2. Link the repo and enable continuous deployment:
 
    ```bash
-   npx netlify link --id <SITE_ID>
-   npx netlify init   # connect GitHub → wlcsite, build from netlify.toml
+   npx netlify link --id 757a276c-4581-4c3a-ac89-aaf761477ee7
+   npx netlify init   # requires an interactive terminal: authorize GitHub and pick nathantaylormarriott/wlcsite
    ```
+
+   **Note:** `wlcsite` is already connected to another Netlify site (`dreamy-lebkuchen-cf1d49`). Netlify allows multiple sites on one repo; each push can trigger both builds unless you disconnect the old site later. `updateSite` via API with the GitHub `installation_id` returned **422** in automation; use **Project configuration → Build & deploy → Link repository** for `women-leading-change-platform` if `netlify init` cannot be run interactively.
 
 3. Build settings come from `netlify.toml` (`npm run build`, publish `dist/public`, functions `netlify/functions`).
 
@@ -67,7 +69,7 @@ Expected row counts after import:
 2. After the first Netlify deploy (so the database exists), get the **production** branch connection string:
 
    ```bash
-   npx netlify link --id <SITE_ID>
+   npx netlify link --id 757a276c-4581-4c3a-ac89-aaf761477ee7
    npx netlify database status --branch production --show-credentials
    ```
 
