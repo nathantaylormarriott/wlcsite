@@ -62,38 +62,11 @@ Expected row counts after import:
 | facilitator_feedback_forms | 0 |
 | facilitator_module_completions | 20 |
 
-### Preferred: HTTP import API (Replit agent)
+### Steps (run on a secure machine; do not save dumps in git)
 
-> **TEMPORARY** — `server/migration-import.ts` and routes under `/api/admin/migration-import` exist only on the migration branch. **Remove and revert after import**; do not merge to `main` without deleting this code.
+1. In Replit (or from a secret only Nathan can view), copy **`DATABASE_URL`** for the live Postgres instance.
 
-1. In Netlify (**Project `women-leading-change-platform` → Environment variables**), set **`IMPORT_TOKEN`** (secret, production context). Do not commit it. While unset, the endpoint returns **404**.
-
-2. Base URL: `https://women-leading-change-platform.netlify.app`
-
-3. Auth on every request: `Authorization: Bearer <IMPORT_TOKEN>`
-
-4. **Limits:** max **50 rows** per `POST`; keep total JSON body under **~4.5 MB** (Netlify function request cap).
-
-5. **GET** `/api/admin/migration-import` — row `count` and `maxId` per table.
-
-6. **POST** `/api/admin/migration-import` with body  
-   `{"table":"users|module_submissions|participant_feedback|facilitator_feedback_forms|facilitator_module_completions","rows":[{...}],"final":false}`  
-   Column names on each row must match production Postgres (`snake_case`: e.g. `user_id`, `leadership_growth`, `created_at`). JSONB fields are JSON objects/arrays; passwords copied as strings. Inserts use `ON CONFLICT (id) DO NOTHING` inside a transaction (retries are safe). Suggested order: `users` → `module_submissions` → `participant_feedback` → `facilitator_module_completions` → `facilitator_feedback_forms`.
-
-7. **POST** `{"action":"reset-sequences"}` — runs `setval` on all five tables.
-
-8. Replit agent: read `DATABASE_URL`, `SELECT` each table in batches, map columns to JSON, and `POST` to the Netlify URL. Example status check:
-
-   ```bash
-   curl -sS -H "Authorization: Bearer $IMPORT_TOKEN" \
-     "https://women-leading-change-platform.netlify.app/api/admin/migration-import"
-   ```
-
-### Alternative: `pg_dump` pipe (needs Netlify write URL)
-
-1. In Replit, copy **`DATABASE_URL`** for the live Postgres instance.
-
-2. After the first Netlify deploy (so the database exists), get credentials:
+2. After the first Netlify deploy (so the database exists), get the **production** branch connection string:
 
    ```bash
    npx netlify link --id 757a276c-4581-4c3a-ac89-aaf761477ee7
@@ -102,7 +75,7 @@ Expected row counts after import:
 
 3. **Target URL (write access):** The Netlify CLI/API only exposes **read-only** connection strings to automation. For the one-time import, copy the **production write** connection string from the Netlify UI: **Project `women-leading-change-platform` → Storage → Database → production branch → Connection string** (never commit this value).
 
-4. **Pipe (run on a host that can reach both databases):**
+4. **Simplest pipe (run on Replit or any host that can reach both databases):**
 
    ```bash
    export SOURCE_DATABASE_URL='postgresql://...from Replit Secrets / Women Leading Change MAIN...'
@@ -113,7 +86,7 @@ Expected row counts after import:
 
    **Credentials Replit's agent needs:** `SOURCE_DATABASE_URL` (Replit production Postgres, already on the Replit app). `TARGET_DATABASE_URL` (Netlify production **write** string from the dashboard step above, pasted into the Replit session as a secret, not into git).
 
-5. Reset sequences (same shell, still using write `TARGET_DATABASE_URL`, or use HTTP `{"action":"reset-sequences"}`):
+5. Reset sequences (same shell, still using write `TARGET_DATABASE_URL`):
 
    ```bash
    psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -c "

@@ -8,7 +8,7 @@ import { registerRoutes } from "../../server/routes";
 const app = express();
 
 app.use(compression());
-app.use(express.json({ limit: "5mb" }));
+app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 const httpServer = createServer(app);
