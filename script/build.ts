@@ -31,6 +31,7 @@ const allowlist = [
   "zod",
   "zod-validation-error",
   "@netlify/database",
+  "@netlify/functions",
   "bcryptjs",
 ];
 

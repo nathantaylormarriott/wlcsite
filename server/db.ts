@@ -1,35 +1,23 @@
+import { getDatabase } from "@netlify/database";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { getConnectionString } from "@netlify/database";
 import pg from "pg";
 import * as schema from "@shared/schema";
 
-const { Pool } = pg;
-
 type DrizzleDb = ReturnType<typeof drizzle<typeof schema>>;
 
-let pool: pg.Pool | undefined;
 let dbInstance: DrizzleDb | undefined;
 
-function resolveConnectionString(): string {
-  if (process.env.NETLIFY_DB_URL) {
-    return process.env.NETLIFY_DB_URL;
+function resolvePool(): pg.Pool {
+  if (process.env.NETLIFY_DB_URL || process.env.DATABASE_URL) {
+    const connectionString = process.env.NETLIFY_DB_URL ?? process.env.DATABASE_URL!;
+    return new pg.Pool({ connectionString });
   }
-  if (process.env.DATABASE_URL) {
-    return process.env.DATABASE_URL;
-  }
-  return getConnectionString();
-}
-
-function getPool(): pg.Pool {
-  if (!pool) {
-    pool = new Pool({ connectionString: resolveConnectionString() });
-  }
-  return pool;
+  return getDatabase().pool;
 }
 
 function getDb(): DrizzleDb {
   if (!dbInstance) {
-    dbInstance = drizzle(getPool(), { schema });
+    dbInstance = drizzle(resolvePool(), { schema });
   }
   return dbInstance;
 }
