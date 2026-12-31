@@ -71,19 +71,23 @@ Expected row counts after import:
    npx netlify database status --branch production --show-credentials
    ```
 
-3. Pipe data only (schema already exists from migrations):
+3. **Target URL (write access):** The Netlify CLI/API only exposes **read-only** connection strings to automation. For the one-time import, copy the **production write** connection string from the Netlify UI: **Project `women-leading-change-platform` → Storage → Database → production branch → Connection string** (never commit this value).
+
+4. **Simplest pipe (run on Replit or any host that can reach both databases):**
 
    ```bash
-   export SOURCE_DATABASE_URL='postgresql://...replit...'
-   export TARGET_DATABASE_URL='postgresql://...netlify production...'
+   export SOURCE_DATABASE_URL='postgresql://...from Replit Secrets / Women Leading Change MAIN...'
+   export TARGET_DATABASE_URL='postgresql://...write URL from Netlify Database UI...'
 
    pg_dump -Fc --data-only "$SOURCE_DATABASE_URL" | pg_restore --no-owner --no-acl --dbname="$TARGET_DATABASE_URL"
    ```
 
-4. Reset sequences so new rows do not collide with imported ids:
+   **Credentials Replit's agent needs:** `SOURCE_DATABASE_URL` (Replit production Postgres, already on the Replit app). `TARGET_DATABASE_URL` (Netlify production **write** string from the dashboard step above, pasted into the Replit session as a secret, not into git).
+
+5. Reset sequences (same shell, still using write `TARGET_DATABASE_URL`):
 
    ```bash
-   npx netlify database connect --branch production --query "
+   psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -c "
    SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE((SELECT MAX(id) FROM users), 1));
    SELECT setval(pg_get_serial_sequence('module_submissions', 'id'), COALESCE((SELECT MAX(id) FROM module_submissions), 1));
    SELECT setval(pg_get_serial_sequence('participant_feedback', 'id'), COALESCE((SELECT MAX(id) FROM participant_feedback), 1));
@@ -92,19 +96,23 @@ Expected row counts after import:
    "
    ```
 
-5. Verify counts:
+6. Verify counts (read-only CLI is enough):
 
    ```bash
-   npx netlify database connect --branch production --query "
-   SELECT 'users' AS t, COUNT(*) FROM users
-   UNION ALL SELECT 'module_submissions', COUNT(*) FROM module_submissions
-   UNION ALL SELECT 'participant_feedback', COUNT(*) FROM participant_feedback
-   UNION ALL SELECT 'facilitator_feedback_forms', COUNT(*) FROM facilitator_feedback_forms
-   UNION ALL SELECT 'facilitator_module_completions', COUNT(*) FROM facilitator_module_completions;
+   npx netlify link --id 757a276c-4581-4c3a-ac89-aaf761477ee7
+   npx netlify database status --branch production --json
+   npx netlify database connect --query "
+   SELECT 'users' AS t, COUNT(*)::int AS c FROM users
+   UNION ALL SELECT 'module_submissions', COUNT(*)::int FROM module_submissions
+   UNION ALL SELECT 'participant_feedback', COUNT(*)::int FROM participant_feedback
+   UNION ALL SELECT 'facilitator_feedback_forms', COUNT(*)::int FROM facilitator_feedback_forms
+   UNION ALL SELECT 'facilitator_module_completions', COUNT(*)::int FROM facilitator_module_completions;
    " --json
    ```
 
-6. Test participant login on the **deploy preview** URL with a known account (passwords remain valid; bcrypt hashes are supported).
+   Expected: `users` 21, `module_submissions` 300, `participant_feedback` 274, `facilitator_feedback_forms` 0, `facilitator_module_completions` 20.
+
+7. Test participant login on https://women-leading-change-platform.netlify.app with a known account (passwords remain valid; bcrypt hashes are supported).
 
 ---
 
