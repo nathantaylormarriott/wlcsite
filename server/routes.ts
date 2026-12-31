@@ -9,6 +9,7 @@ import { z } from "zod";
 import { hashPassword, verifyPassword } from "./password";
 import { siteConfig } from "@shared/siteConfig";
 import { insertInterestRegistrationSchema } from "@shared/schema";
+import { registerMigrationImportRoutes } from "./migration-import";
 
 const ADMIN_CREDENTIALS = [
   { email: "tiffany@saathihouse.org", password: "Saathihousewlc2026" },
@@ -24,6 +25,8 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  registerMigrationImportRoutes(app);
+
   app.post(api.auth.adminLogin.path, async (req, res) => {
     try {
       const input = adminLoginSchema.parse(req.body);
