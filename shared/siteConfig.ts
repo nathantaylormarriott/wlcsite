@@ -28,8 +28,7 @@ export const siteConfig = {
     },
   ] as const,
   alumni2026: {
-    evaluationReportUrl:
-      "https://www.saathihouse.org/women-leading-change",
+    evaluationReportUrl: "/documents/wlc-2026-evaluation-report.pdf",
   },
 };
 
