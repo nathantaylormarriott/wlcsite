@@ -50,6 +50,8 @@ This guide moves Women Leading Change from Replit to Netlify hosting with **Netl
 
 ## 3. One-time production data import (Replit → Netlify Database)
 
+**Completed 31 December 2026** on production site `women-leading-change-platform`, using the temporary `IMPORT_TOKEN`-gated HTTP batch import (code removed after migration). Verified counts: users 21 (max id 32), module_submissions 300 (304), participant_feedback 274 (275), facilitator_feedback_forms 0, facilitator_module_completions 20 (21); sequences reset.
+
 **Source of truth:** Replit app `Women Leading Change MAIN` (not any export file in this repo; July exports are stale).
 
 Expected row counts after import:
