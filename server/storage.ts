@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { users, moduleSubmissions, facilitatorModuleCompletions, participantFeedback, facilitatorFeedbackForms, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion, type ParticipantFeedback, type InsertParticipantFeedback, type FacilitatorFeedbackForm, type InsertFacilitatorFeedbackForm } from "@shared/schema";
+import { users, moduleSubmissions, facilitatorModuleCompletions, participantFeedback, facilitatorFeedbackForms, interestRegistrations, type InsertUser, type User, type InsertModuleSubmission, type ModuleSubmission, type FacilitatorModuleCompletion, type InsertFacilitatorModuleCompletion, type ParticipantFeedback, type InsertParticipantFeedback, type FacilitatorFeedbackForm, type InsertFacilitatorFeedbackForm, type InterestRegistration, type InsertInterestRegistration } from "@shared/schema";
 import { eq, ne, and, inArray, desc } from "drizzle-orm";
 
 export interface IStorage {
@@ -28,6 +28,9 @@ export interface IStorage {
 
   getAllFacilitatorFeedbackForms(): Promise<FacilitatorFeedbackForm[]>;
   createFacilitatorFeedbackForm(form: InsertFacilitatorFeedbackForm): Promise<FacilitatorFeedbackForm>;
+
+  createInterestRegistration(data: InsertInterestRegistration): Promise<InterestRegistration>;
+  getAllInterestRegistrations(): Promise<InterestRegistration[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -197,6 +200,18 @@ export class DatabaseStorage implements IStorage {
   async createFacilitatorFeedbackForm(form: InsertFacilitatorFeedbackForm): Promise<FacilitatorFeedbackForm> {
     const [result] = await db.insert(facilitatorFeedbackForms).values(form).returning();
     return result;
+  }
+
+  async createInterestRegistration(data: InsertInterestRegistration): Promise<InterestRegistration> {
+    const [result] = await db.insert(interestRegistrations).values(data).returning();
+    return result;
+  }
+
+  async getAllInterestRegistrations(): Promise<InterestRegistration[]> {
+    return await db
+      .select()
+      .from(interestRegistrations)
+      .orderBy(desc(interestRegistrations.submittedAt));
   }
 }
 

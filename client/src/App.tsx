@@ -13,6 +13,7 @@ const Mission = lazy(() => import("@/pages/Mission"));
 const Login = lazy(() => import("@/pages/Login"));
 const Join = lazy(() => import("@/pages/Join"));
 const Alumni = lazy(() => import("@/pages/Alumni"));
+const RegisterInterest = lazy(() => import("@/pages/RegisterInterest"));
 const Admin = lazy(() => import("@/pages/Admin"));
 const ParticipantDashboard = lazy(() => import("@/pages/ParticipantDashboard"));
 const ParticipantModule = lazy(() => import("@/pages/ParticipantModule"));
@@ -69,6 +70,7 @@ function Router() {
           <Route path="/join" component={() => <PageWrapper><Join /></PageWrapper>} />
           <Route path="/login" component={() => <PageWrapper><Login /></PageWrapper>} />
           <Route path="/alumni" component={() => <PageWrapper><Alumni /></PageWrapper>} />
+          <Route path="/register-interest" component={() => <PageWrapper><RegisterInterest /></PageWrapper>} />
           <Route path="/campaigns" component={() => <PageWrapper><Campaigns /></PageWrapper>} />
           <Route path="/campaigns/sen-support" component={() => <PageWrapper><CampaignSEN /></PageWrapper>} />
           <Route path="/campaigns/mums-connect" component={() => <PageWrapper><CampaignMumsConnect /></PageWrapper>} />

@@ -1,142 +1,149 @@
-# Migration Guide: Replit → GitHub + Netlify + Supabase
+# Migration: Replit → GitHub + Netlify + Netlify Database
 
-This guide walks through moving the Saathi House app from Replit to GitHub + Netlify + Supabase. All existing data is preserved. Follow these steps in order.
-
----
-
-## What you need before starting
-
-- GitHub account (already set up)
-- Supabase account — sign up free at https://supabase.com
-- Netlify account — sign up free at https://netlify.com
-- The `database-export.sql` file from this project (already generated — keep it safe, delete after importing)
+This guide moves Women Leading Change from Replit to Netlify hosting with **Netlify Database** (managed Postgres). **Do not** commit database dumps or spreadsheets to git.
 
 ---
 
-## Step 1: Push the code to GitHub
+## Prerequisites
 
-1. In Replit, click the **Git** icon in the left sidebar (or go to Tools → Git)
-2. Click **Connect to GitHub**
-3. Create a new repository (e.g. `saathi-house-wlc`)
-4. Push the code — make sure `database-export.sql` is **not** included (it is in `.gitignore`)
-
----
-
-## Step 2: Set up Supabase (your new database)
-
-1. Go to https://supabase.com and sign in
-2. Click **New project** — give it a name like `saathi-house-wlc`
-3. Choose a region close to your users (e.g. London/Europe)
-4. Set a strong database password and save it somewhere safe
-5. Wait for the project to be ready (takes ~2 minutes)
-
-### Import your existing data
-
-6. In Supabase, go to **SQL Editor** (left sidebar)
-7. Click **New query**
-8. Open the `database-export.sql` file from this project in a text editor
-9. Copy the entire contents and paste it into the SQL Editor
-10. Click **Run** — this creates all the tables and imports all your data
-
-### Verify the import
-
-11. Go to **Table Editor** in Supabase
-12. You should see: `users`, `module_submissions`, `facilitator_module_completions`, `facilitator_feedback_forms`, `participant_feedback`
-13. Click each table and confirm your data rows are there
-
-### Get your database connection string
-
-14. Go to **Project Settings → Database**
-15. Scroll down to **Connection string** → select **URI** tab
-16. Copy the connection string — it looks like:
-    `postgresql://postgres:[YOUR-PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres`
-17. Replace `[YOUR-PASSWORD]` with the password you set in step 4
+- GitHub repo: `nathantaylormarriott/wlcsite`
+- Netlify team: `nathantaylormarriott` (Pro)
+- Netlify CLI 26+ (`npx netlify-cli`)
+- `pg_dump` / `pg_restore` (PostgreSQL client tools) for the one-time data copy
 
 ---
 
-## Step 3: Set up Netlify
+## 1. Netlify site and Git CD
 
-1. Go to https://netlify.com and sign in
-2. Click **Add new site → Import an existing project**
-3. Choose **GitHub** and authorise Netlify to access your repositories
-4. Select your `saathi-house-wlc` repository
+1. Create a **new** site (do not reuse Stanchion Press or taylor-marriott.com):
 
-### Build settings (should auto-detect from `netlify.toml`)
-
-- Build command: `npm run build`
-- Publish directory: `dist/public`
-- Functions directory: `netlify/functions`
-
-5. Click **Deploy site** — the first deploy will fail because the database URL isn't set yet. That's fine.
-
-### Add environment variables
-
-6. Go to **Site configuration → Environment variables**
-7. Add this variable:
-
-| Key | Value |
-|-----|-------|
-| `DATABASE_URL` | Your Supabase connection string from Step 2 |
-
-8. Go to **Deploys** and click **Trigger deploy → Deploy site**
-9. Wait for the build to complete (usually 2–3 minutes)
-
----
-
-## Step 4: Test the live site
-
-Once deployed, Netlify gives you a URL like `https://your-site-name.netlify.app`.
-
-Test these things:
-- [ ] Home page loads
-- [ ] Participant login works (try an existing user)
-- [ ] Facilitator login works
-- [ ] Admin login works
-- [ ] Participant can view their modules and submissions
-- [ ] Facilitator can view participants and feedback
-- [ ] New submissions save correctly
-
----
-
-## Step 5: Clean up
-
-Once you have confirmed everything works on Netlify:
-
-1. **Delete `database-export.sql`** from your local machine — it contains sensitive data
-2. The file is already excluded from git via `.gitignore`, so it won't be committed
-3. You can keep Replit running in parallel for a while as a backup, then stop it when confident
-
----
-
-## Using Cursor for future development
-
-Once the code is on GitHub:
-
-1. Open Cursor
-2. Clone your GitHub repository: `git clone https://github.com/your-username/saathi-house-wlc`
-3. Create a `.env` file in the project root (this is gitignored):
+   ```bash
+   npx netlify sites:create --name women-leading-change-platform --account-slug nathantaylormarriott
    ```
-   DATABASE_URL=postgresql://postgres:[YOUR-PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres
+
+2. Link the repo and enable continuous deployment:
+
+   ```bash
+   npx netlify link --id 757a276c-4581-4c3a-ac89-aaf761477ee7
+   npx netlify init   # requires an interactive terminal: authorize GitHub and pick nathantaylormarriott/wlcsite
    ```
-4. Run `npm install` then `npm run dev` to start the development server locally
-5. Changes pushed to GitHub will automatically redeploy on Netlify
+
+   **Note:** `wlcsite` is already connected to another Netlify site (`dreamy-lebkuchen-cf1d49`). Netlify allows multiple sites on one repo; each push can trigger both builds unless you disconnect the old site later. `updateSite` via API with the GitHub `installation_id` returned **422** in automation; use **Project configuration → Build & deploy → Link repository** for `women-leading-change-platform` if `netlify init` cannot be run interactively.
+
+3. Build settings come from `netlify.toml` (`npm run build`, publish `dist/public`, functions `netlify/functions`).
+
+4. Installing `@netlify/database` in `package.json` triggers database provisioning on deploy. Migrations in `netlify/database/migrations/` apply automatically.
 
 ---
 
-## Troubleshooting
+## 2. Environment variables (Netlify UI or CLI)
 
-**Netlify build fails with "Cannot find module"**
-- Check that `DATABASE_URL` is set in Netlify environment variables
-- Redeploy after adding it
+| Key | Purpose |
+|-----|---------|
+| `NODE_ENV` | `production` (usually set by Netlify) |
+| `INTEREST_REGISTRATION_CLOSING_DATE` | Optional `YYYY-MM-DD`; omit to keep the form open |
+| `SESSION_SECRET` | Optional future use if server sessions are enabled |
 
-**Login doesn't work after migration**
-- Verify the data import in Supabase's Table Editor — check the `users` table has rows
-- Check Netlify's function logs: Site → Functions → api → View logs
+`NETLIFY_DB_URL` is injected automatically when Netlify Database is enabled. For local dev, use `DATABASE_URL` pointing at a dev database.
 
-**Data is missing**
-- Re-run the SQL import in Supabase's SQL Editor
-- Check for any error messages when running the SQL
+---
 
-**Local dev with Cursor isn't connecting to the database**
-- Confirm `.env` file exists in the project root with the correct `DATABASE_URL`
-- Make sure `npm run dev` is run from the project root
+## 3. One-time production data import (Replit → Netlify Database)
+
+**Completed 31 December 2026** on production site `women-leading-change-platform`, using the temporary `IMPORT_TOKEN`-gated HTTP batch import (code removed after migration). Verified counts: users 21 (max id 32), module_submissions 300 (304), participant_feedback 274 (275), facilitator_feedback_forms 0, facilitator_module_completions 20 (21); sequences reset.
+
+**Source of truth:** Replit app `Women Leading Change MAIN` (not any export file in this repo; July exports are stale).
+
+Expected row counts after import:
+
+| Table | Rows |
+|-------|------|
+| users | 21 |
+| module_submissions | 300 |
+| participant_feedback | 274 |
+| facilitator_feedback_forms | 0 |
+| facilitator_module_completions | 20 |
+
+### Steps (run on a secure machine; do not save dumps in git)
+
+1. In Replit (or from a secret only Nathan can view), copy **`DATABASE_URL`** for the live Postgres instance.
+
+2. After the first Netlify deploy (so the database exists), get the **production** branch connection string:
+
+   ```bash
+   npx netlify link --id 757a276c-4581-4c3a-ac89-aaf761477ee7
+   npx netlify database status --branch production --show-credentials
+   ```
+
+3. **Target URL (write access):** The Netlify CLI/API only exposes **read-only** connection strings to automation. For the one-time import, copy the **production write** connection string from the Netlify UI: **Project `women-leading-change-platform` → Storage → Database → production branch → Connection string** (never commit this value).
+
+4. **Simplest pipe (run on Replit or any host that can reach both databases):**
+
+   ```bash
+   export SOURCE_DATABASE_URL='postgresql://...from Replit Secrets / Women Leading Change MAIN...'
+   export TARGET_DATABASE_URL='postgresql://...write URL from Netlify Database UI...'
+
+   pg_dump -Fc --data-only "$SOURCE_DATABASE_URL" | pg_restore --no-owner --no-acl --dbname="$TARGET_DATABASE_URL"
+   ```
+
+   **Credentials Replit's agent needs:** `SOURCE_DATABASE_URL` (Replit production Postgres, already on the Replit app). `TARGET_DATABASE_URL` (Netlify production **write** string from the dashboard step above, pasted into the Replit session as a secret, not into git).
+
+5. Reset sequences (same shell, still using write `TARGET_DATABASE_URL`):
+
+   ```bash
+   psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -c "
+   SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE((SELECT MAX(id) FROM users), 1));
+   SELECT setval(pg_get_serial_sequence('module_submissions', 'id'), COALESCE((SELECT MAX(id) FROM module_submissions), 1));
+   SELECT setval(pg_get_serial_sequence('participant_feedback', 'id'), COALESCE((SELECT MAX(id) FROM participant_feedback), 1));
+   SELECT setval(pg_get_serial_sequence('facilitator_feedback_forms', 'id'), COALESCE((SELECT MAX(id) FROM facilitator_feedback_forms), 1));
+   SELECT setval(pg_get_serial_sequence('facilitator_module_completions', 'id'), COALESCE((SELECT MAX(id) FROM facilitator_module_completions), 1));
+   "
+   ```
+
+6. Verify counts (read-only CLI is enough):
+
+   ```bash
+   npx netlify link --id 757a276c-4581-4c3a-ac89-aaf761477ee7
+   npx netlify database status --branch production --json
+   npx netlify database connect --query "
+   SELECT 'users' AS t, COUNT(*)::int AS c FROM users
+   UNION ALL SELECT 'module_submissions', COUNT(*)::int FROM module_submissions
+   UNION ALL SELECT 'participant_feedback', COUNT(*)::int FROM participant_feedback
+   UNION ALL SELECT 'facilitator_feedback_forms', COUNT(*)::int FROM facilitator_feedback_forms
+   UNION ALL SELECT 'facilitator_module_completions', COUNT(*)::int FROM facilitator_module_completions;
+   " --json
+   ```
+
+   Expected: `users` 21, `module_submissions` 300, `participant_feedback` 274, `facilitator_feedback_forms` 0, `facilitator_module_completions` 20.
+
+7. Test participant login on https://women-leading-change-platform.netlify.app with a known account (passwords remain valid; bcrypt hashes are supported).
+
+---
+
+## 4. Replit branch `replit-live`
+
+When `replit-live` is pushed, merge it into `main` and reconcile campaign assets and routes so nothing on the live site is lost. Until then, compare pages against https://www.womenleadingchange.co.uk manually.
+
+---
+
+## 5. DNS cutover (later)
+
+Do **not** change GoDaddy until the Netlify preview is verified. Then add the custom domain in Netlify (Domain management) and follow Netlify DNS instructions for apex + www. See the migration report for the exact `netlify` custom-domain command output.
+
+---
+
+## 6. Local development
+
+```bash
+cp .env.example .env   # DATABASE_URL=...
+npm install
+npm run dev
+```
+
+Use `npx netlify dev` to emulate Netlify locally once linked.
+
+---
+
+## 7. Removed sensitive files
+
+Plain-text password CSVs, SQL/xlsx exports, and campaign zip exports were removed from the working tree. They may still exist in **git history**; rewriting history requires an explicit owner decision.

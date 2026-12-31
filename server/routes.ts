@@ -6,6 +6,9 @@ import { insertModuleSubmissionSchema, insertFacilitatorModuleCompletionSchema, 
 import { moduleContent, getModuleContent } from "@shared/moduleContent";
 import { facilitatorModuleContent, getFacilitatorModuleContent } from "@shared/facilitatorModuleContent";
 import { z } from "zod";
+import { hashPassword, verifyPassword } from "./password";
+import { siteConfig } from "@shared/siteConfig";
+import { insertInterestRegistrationSchema } from "@shared/schema";
 
 const ADMIN_CREDENTIALS = [
   { email: "tiffany@saathihouse.org", password: "Saathihousewlc2026" },
@@ -80,7 +83,7 @@ export async function registerRoutes(
         return res.status(401).json({ message: "Invalid email or password" });
       }
       
-      if (user.password !== input.password) {
+      if (!(await verifyPassword(user.password, input.password))) {
         return res.status(401).json({ message: "Invalid email or password" });
       }
       
@@ -101,7 +104,10 @@ export async function registerRoutes(
       if (existingUser) {
         return res.status(400).json({ message: "A user with this email already exists" });
       }
-      const user = await storage.createUser(input);
+      const user = await storage.createUser({
+        ...input,
+        password: await hashPassword(input.password),
+      });
       console.log("User created successfully:", user.id);
       res.status(201).json({ ...user, password: "" });
     } catch (err: any) {
@@ -147,7 +153,10 @@ export async function registerRoutes(
   app.post(api.users.resetPassword.path, async (req, res) => {
     try {
       const input = resetPasswordSchema.parse(req.body);
-      const user = await storage.updateUserPassword(input.userId, input.newPassword);
+      const user = await storage.updateUserPassword(
+        input.userId,
+        await hashPassword(input.newPassword),
+      );
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
@@ -448,6 +457,51 @@ export async function registerRoutes(
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });
       }
+      throw err;
+    }
+  });
+
+  function interestRegistrationClosingDate(): string | null {
+    return process.env.INTEREST_REGISTRATION_CLOSING_DATE ?? siteConfig.interestRegistrationClosingDate;
+  }
+
+  function isInterestRegistrationOpen(): boolean {
+    const closing = interestRegistrationClosingDate();
+    if (!closing) return true;
+    const end = new Date(`${closing}T23:59:59.999Z`);
+    return Number.isNaN(end.getTime()) ? true : Date.now() <= end.getTime();
+  }
+
+  app.get("/api/public/site-config", (_req, res) => {
+    res.json({
+      programme: siteConfig.programme,
+      interestFormFields: siteConfig.interestFormFields,
+      interestRegistrationOpen: isInterestRegistrationOpen(),
+      interestRegistrationClosingDate: interestRegistrationClosingDate(),
+    });
+  });
+
+  app.post("/api/interest-registrations", async (req, res) => {
+    try {
+      if (!isInterestRegistrationOpen()) {
+        return res.status(403).json({ message: "Registration of interest has closed for this cohort." });
+      }
+      const input = insertInterestRegistrationSchema.parse(req.body);
+      const row = await storage.createInterestRegistration(input);
+      res.status(201).json(row);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
+  app.get("/api/interest-registrations", async (_req, res) => {
+    try {
+      const rows = await storage.getAllInterestRegistrations();
+      res.json(rows);
+    } catch (err) {
       throw err;
     }
   });

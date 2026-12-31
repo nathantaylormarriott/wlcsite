@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import type { User, ModuleSubmission, FacilitatorModuleCompletion, FacilitatorFeedbackForm } from "@shared/schema";
+import type { User, ModuleSubmission, FacilitatorModuleCompletion, FacilitatorFeedbackForm, InterestRegistration } from "@shared/schema";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -92,6 +92,10 @@ export default function Admin() {
   const { data: facilitatorCompletions = [] } = useQuery<FacilitatorModuleCompletion[]>({
     queryKey: ["/api/facilitators", viewingFacilitator?.id, "completions"],
     enabled: !!viewingFacilitator?.id,
+  });
+
+  const { data: interestRegistrations = [] } = useQuery<InterestRegistration[]>({
+    queryKey: ["/api/interest-registrations"],
   });
 
   const { data: feedbackForms = [] } = useQuery<FacilitatorFeedbackForm[]>({
@@ -559,6 +563,26 @@ export default function Admin() {
     } finally {
       setIsGeneratingExcel(false);
     }
+  };
+
+  const exportInterestExcel = () => {
+    if (interestRegistrations.length === 0) {
+      toast({ title: "No submissions", description: "No registration of interest entries yet.", variant: "destructive" });
+      return;
+    }
+    const rows = interestRegistrations.map((row) => ({
+      Name: row.name,
+      Email: row.email,
+      Phone: row.phone,
+      Postcode: row.postcode,
+      Reason: row.reason,
+      Submitted: row.submittedAt ? new Date(row.submittedAt).toLocaleString("en-GB") : "",
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Interest registrations");
+    XLSX.writeFile(wb, `WLC_Interest_Registrations_${new Date().toISOString().split("T")[0]}.xlsx`);
+    toast({ title: "Excel exported", description: `${interestRegistrations.length} row(s) downloaded.` });
   };
 
   const exportFormsPDF = () => {
@@ -1139,6 +1163,40 @@ export default function Admin() {
           </motion.div>
 
           <motion.div variants={itemVariants} className="mt-8">
+            <Card className="border-0 shadow-xl bg-white rounded-2xl overflow-hidden mb-8">
+              <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-[#E6A697]/10 to-[#d98bb8]/10 p-4 sm:p-6">
+                <div className="flex flex-wrap items-start gap-3">
+                  <div className="p-3 bg-white/70 backdrop-blur-sm rounded-xl">
+                    <UserPlus className="h-6 w-6 text-[#d98bb8]" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <CardTitle className="text-xl font-bold text-slate-900">Registration of interest (2027 cohort)</CardTitle>
+                    <p className="text-sm text-slate-600 mt-1">
+                      Public sign-ups from /register-interest — {interestRegistrations.length} submission{interestRegistrations.length !== 1 ? "s" : ""}
+                    </p>
+                  </div>
+                  <Button onClick={exportInterestExcel} size="sm" variant="outline" className="rounded-full" data-testid="button-export-interest">
+                    <Download className="h-4 w-4 mr-1.5" />
+                    Export Excel
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="p-0 max-h-80 overflow-y-auto">
+                {interestRegistrations.length === 0 ? (
+                  <p className="p-6 text-sm text-slate-500">No submissions yet.</p>
+                ) : (
+                  <div className="divide-y divide-slate-100">
+                    {interestRegistrations.map((row) => (
+                      <div key={row.id} className="p-4 sm:px-6 text-sm">
+                        <p className="font-semibold text-slate-900">{row.name}</p>
+                        <p className="text-slate-600">{row.email} · {row.phone} · {row.postcode}</p>
+                        <p className="text-slate-500 mt-1 line-clamp-2">{row.reason}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
             <Card className="border-0 shadow-xl bg-white rounded-2xl overflow-hidden">
               <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-[#457B9D]/10 via-[#A8DADC]/20 to-[#E6A697]/10 p-4 sm:p-6">
                 <div className="flex flex-wrap items-start gap-3">

@@ -7,6 +7,7 @@ import { ArrowRight, Check, Heart, Lock, Scale, Handshake, Users, Crosshair, Sta
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
+import { siteConfig } from "@shared/siteConfig";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -93,12 +94,24 @@ export default function Home() {
             </motion.h1>
             <motion.p 
               variants={fadeInUp}
-              className="text-lg sm:text-xl md:text-2xl text-slate-700 mb-8 sm:mb-10 max-w-2xl mx-auto font-semibold leading-relaxed px-2" 
+              className="text-lg sm:text-xl md:text-2xl text-slate-700 mb-4 sm:mb-6 max-w-2xl mx-auto font-semibold leading-relaxed px-2" 
               style={{ textShadow: "0 1px 6px rgba(255,255,255,0.5)" }}
             >
               A transformative journey for women ready to step into their power, lead with purpose, and create lasting impact.
             </motion.p>
+            <motion.p
+              variants={fadeInUp}
+              className="text-sm sm:text-base text-slate-700 mb-8 sm:mb-10 max-w-xl mx-auto font-medium px-2"
+            >
+              Next cohort: {siteConfig.programme.cohortDatesLabel} · {siteConfig.programme.weeks} weeks · {siteConfig.programme.places} places · women {siteConfig.programme.eligibilityAgeText}
+            </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
+              <Link href="/register-interest">
+                <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-[#457B9D] hover:bg-[#3a6a89] text-white border border-white shadow-xl">
+                  Register your interest
+                  <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
+                </Button>
+              </Link>
               <Link href="/join">
                 <Button size="lg" className="w-full sm:w-auto rounded-full px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white shadow-xl shadow-[#d98bb8]/20">
                   Join the Movement
@@ -181,7 +194,7 @@ export default function Home() {
                   <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">Who Is It For?</h3>
                 </div>
                 <p className="text-sm sm:text-base text-slate-600 mb-3 sm:mb-4">
-                  This programme is designed for any woman aged 18+ who lives in the local area and has a passion for making a difference.
+                  This programme is designed for any woman {siteConfig.programme.eligibilityAgeText} who lives in the local area and has a passion for making a difference.
                 </p>
                 <p className="text-sm sm:text-base text-slate-600 mb-3 sm:mb-4">
                   You don't need previous experience in politics or activism. We are looking for potential, commitment, and a willingness to learn and grow with others.

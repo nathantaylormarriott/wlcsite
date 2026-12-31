@@ -237,6 +237,14 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
+            <Link href="/register-interest">
+              <Button
+                className="rounded-full px-5 shadow-md bg-[#457B9D] hover:bg-[#3a6a89] text-white border border-white/20"
+                data-testid="nav-register-interest"
+              >
+                Register your interest
+              </Button>
+            </Link>
             <Link href="/login">
               <Button
                 className={cn(
@@ -325,7 +333,12 @@ export function Navbar() {
               )}
             </div>
 
-            <div className="pt-4 mt-4 border-t border-border">
+            <div className="pt-4 mt-4 border-t border-border space-y-3">
+              <Link href="/register-interest" onClick={() => setIsOpen(false)}>
+                <Button className="w-full justify-center rounded-xl py-6 text-base bg-[#457B9D] hover:bg-[#3a6a89] text-white border border-white">
+                  Register your interest
+                </Button>
+              </Link>
               <Link href="/login" onClick={() => setIsOpen(false)}>
                 <Button className="w-full justify-center rounded-xl py-6 text-base bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white">
                   Portal Login

@@ -1,14 +1,34 @@
+import { getDatabase } from "@netlify/database";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import * as schema from "@shared/schema";
 
-const { Pool } = pg;
+type DrizzleDb = ReturnType<typeof drizzle<typeof schema>>;
 
-if (!process.env.DATABASE_URL) {
-  throw new Error(
-    "DATABASE_URL must be set. Did you forget to provision a database?",
-  );
+let dbInstance: DrizzleDb | undefined;
+
+function resolvePool(): pg.Pool {
+  if (process.env.NETLIFY_DB_URL || process.env.DATABASE_URL) {
+    const connectionString = process.env.NETLIFY_DB_URL ?? process.env.DATABASE_URL!;
+    return new pg.Pool({ connectionString });
+  }
+  return getDatabase().pool;
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-export const db = drizzle(pool, { schema });
+function getDb(): DrizzleDb {
+  if (!dbInstance) {
+    dbInstance = drizzle(resolvePool(), { schema });
+  }
+  return dbInstance;
+}
+
+export const db = new Proxy({} as DrizzleDb, {
+  get(_target, prop, receiver) {
+    const instance = getDb();
+    const value = Reflect.get(instance as object, prop, receiver);
+    if (typeof value === "function") {
+      return (value as (...args: unknown[]) => unknown).bind(instance);
+    }
+    return value;
+  },
+});

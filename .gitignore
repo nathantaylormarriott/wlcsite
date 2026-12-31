@@ -5,5 +5,15 @@ server/public
 vite.config.ts.*
 *.tar.gz
 database-export.sql
+database-export.sql.gz
+supabase-import.sql
+supabase-import.sql.gz
+WLC_Data_Export.xlsx
 .env
 .env.local
+.netlify
+.agents/
+.cursor/
+tmp/
+*.csv
+exports/

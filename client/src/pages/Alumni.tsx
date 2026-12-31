@@ -1,253 +1,297 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
-import { X, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ExternalLink, Download } from "lucide-react";
+import { alumni2026Content, WLC_2026_EVALUATION_REPORT_PATH } from "@shared/alumni2026Content";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-import galleryImg1 from "@assets/stock_images/diverse_women_leader_219f444c.jpg";
-import galleryImg2 from "@assets/stock_images/diverse_women_leader_dbb7506e.jpg";
-import galleryImg3 from "@assets/stock_images/diverse_women_leader_bdd5a90e.jpg";
-import galleryImg4 from "@assets/stock_images/diverse_women_leader_2547681e.jpg";
-import galleryImg5 from "@assets/stock_images/diverse_women_leader_c56a7f6f.jpg";
-import galleryImg6 from "@assets/stock_images/diverse_women_leader_bd7d2b40.jpg";
+const { galleryImages } = alumni2026Content;
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: { 
+  visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-  }
+    transition: { staggerChildren: 0.08, delayChildren: 0.15 },
+  },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 5 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };
-
-const galleryImages = [
-  { id: 1, src: galleryImg1, alt: "Women in leadership workshop" },
-  { id: 2, src: galleryImg2, alt: "Community empowerment session" },
-  { id: 3, src: galleryImg3, alt: "Team collaboration meeting" },
-  { id: 4, src: galleryImg4, alt: "Leadership training programme" },
-  { id: 5, src: galleryImg5, alt: "Networking event" },
-  { id: 6, src: galleryImg6, alt: "Graduation celebration" },
-];
-
-const testimonials = [
-  {
-    id: 1,
-    name: "Fatima Ahmed",
-    cohort: "Cohort 2024",
-    quote: "The Women Leading Change programme transformed my perspective on leadership. I found my voice and the confidence to advocate for my community.",
-    role: "Community Organiser"
-  },
-  {
-    id: 2,
-    name: "Sarah Johnson",
-    cohort: "Cohort 2023",
-    quote: "Through this programme, I discovered that leadership isn't about having all the answers - it's about empowering others to find their own.",
-    role: "Local Councillor Candidate"
-  },
-  {
-    id: 3,
-    name: "Priya Patel",
-    cohort: "Cohort 2024",
-    quote: "The connections I made here have become my support network. We continue to uplift each other long after the programme ended.",
-    role: "Youth Worker"
-  },
-  {
-    id: 4,
-    name: "Amina Hassan",
-    cohort: "Cohort 2023",
-    quote: "I went from being afraid to speak in public to leading community meetings. This programme gave me the tools to make real change.",
-    role: "Advocacy Lead"
-  },
-];
 
 export default function Alumni() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
   const openLightbox = (index: number) => setSelectedImage(index);
   const closeLightbox = () => setSelectedImage(null);
-  
+
   const nextImage = () => {
     if (selectedImage !== null) {
       setSelectedImage((selectedImage + 1) % galleryImages.length);
     }
   };
-  
+
   const prevImage = () => {
     if (selectedImage !== null) {
       setSelectedImage((selectedImage - 1 + galleryImages.length) % galleryImages.length);
     }
   };
 
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
   return (
     <div className="min-h-screen pt-20 bg-gradient-to-b from-slate-50 via-white to-secondary/10">
       <SEO
-        title="Alumni Stories"
-        description="Hear from women who have completed the Women Leading Change programme. Real stories of transformation, confidence building, and community leadership impact."
+        title="Women Leading Change 2026"
+        description="Women Leading Change 2026 cohort: about the programme, team, monthly updates, gallery, and evaluation report."
         path="/alumni"
       />
-      <motion.section
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-        className="py-12 sm:py-16 md:py-20"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={itemVariants} className="text-center mb-12 sm:mb-16">
-            <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-xs sm:text-sm font-bold mb-4 tracking-wider">
-              ALUMNI NETWORK
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 mb-4">
-              Our Community of Leaders
-            </h1>
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-              Celebrating the journeys and achievements of Women Leading Change alumni
+
+      <motion.div initial="hidden" animate="visible" variants={containerVariants} className="pb-20">
+        {/* Hero */}
+        <motion.section variants={itemVariants} className="relative">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+            <div className="text-center mb-8">
+              <span className="inline-block py-2 px-5 rounded-full bg-accent text-white text-xs sm:text-sm font-bold mb-4 tracking-wider">
+                WLC 2026
+              </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 mb-4">
+                Women Leading Change
+              </h1>
+              <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                {alumni2026Content.intro}
+              </p>
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-100">
+              <img
+                src={alumni2026Content.heroImage}
+                alt="Women Leading Change 2026 cohort"
+                className="w-full h-auto object-cover max-h-[480px]"
+              />
+            </div>
+          </div>
+        </motion.section>
+
+        <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#0C468F] text-center mt-14 mb-6 px-4">
+          About the Programme
+        </h2>
+
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed">
+          {alumni2026Content.about.paragraphs.map((paragraph) => (
+            <motion.p key={paragraph.slice(0, 40)} variants={itemVariants}>
+              {paragraph}
+            </motion.p>
+          ))}
+          <motion.ul variants={itemVariants} className="list-disc pl-6 space-y-2">
+            {alumni2026Content.about.focusAreas.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </motion.ul>
+          <motion.p variants={itemVariants}>{alumni2026Content.about.closing}</motion.p>
+        </section>
+
+        {/* Programme team */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+          <motion.h2
+            variants={itemVariants}
+            className="text-2xl sm:text-3xl font-display font-bold text-[#0C468F] mb-8"
+          >
+            Programme Team
+          </motion.h2>
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            <motion.div variants={itemVariants} className="space-y-6">
+              <img
+                src={alumni2026Content.programmeTeam.bannerImage}
+                alt="Women Leading Change programme team"
+                className="w-full rounded-2xl shadow-md border border-slate-100"
+              />
+              <div className="flex flex-wrap gap-4 justify-center sm:justify-start">
+                {alumni2026Content.programmeTeam.portraits.map((src, i) => (
+                  <img
+                    key={i}
+                    src={src}
+                    alt=""
+                    className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-white shadow-lg"
+                  />
+                ))}
+              </div>
+            </motion.div>
+            <motion.div variants={itemVariants} className="space-y-6">
+              {alumni2026Content.programmeTeam.members.map((person) => (
+                <div key={person.name} className="border-b border-slate-200 pb-4 last:border-0">
+                  <p className="text-lg font-semibold text-[#0C468F]">{person.name}</p>
+                  <p className="text-slate-500">{person.role}</p>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Launch guest speaker */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+          <motion.h2
+            variants={itemVariants}
+            className="text-2xl sm:text-3xl font-display font-bold text-[#EA82C6] mb-6"
+          >
+            Launch Guest Speaker
+          </motion.h2>
+          <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-8 items-center">
+            <img
+              src={alumni2026Content.launchGuestSpeaker.image}
+              alt="Launch guest speaker"
+              className="w-full rounded-2xl shadow-md border border-slate-100"
+            />
+            <div className="space-y-4">
+              <div>
+                <p className="text-xl font-semibold text-[#EA82C6]">
+                  {alumni2026Content.launchGuestSpeaker.name}
+                </p>
+                <p className="text-slate-500">{alumni2026Content.launchGuestSpeaker.role}</p>
+              </div>
+              {alumni2026Content.launchGuestSpeaker.paragraphs.map((p) => (
+                <p key={p.slice(0, 32)} className="text-slate-700 leading-relaxed">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Monthly updates */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+          <motion.h2
+            variants={itemVariants}
+            className="text-3xl sm:text-4xl font-display font-bold text-slate-800 text-center mb-10 tracking-tight"
+          >
+            Monthly Programme Updates
+          </motion.h2>
+          <div className="space-y-12">
+            {alumni2026Content.monthlyUpdates.map((item) => (
+              <motion.article
+                key={item.month}
+                variants={itemVariants}
+                className="grid md:grid-cols-2 gap-6 items-start"
+              >
+                <img
+                  src={item.image}
+                  alt={`${item.month} programme update`}
+                  className="w-full rounded-2xl shadow-md border border-slate-100 object-cover"
+                />
+                <Card className="p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm h-full">
+                  <p className="text-sm font-bold text-primary uppercase tracking-wide mb-1">{item.month}</p>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-4">{item.title}</h3>
+                  {item.paragraphs.map((p) => (
+                    <p key={p.slice(0, 40)} className="text-slate-700 leading-relaxed mb-3">
+                      {p}
+                    </p>
+                  ))}
+                  {"bullets" in item && item.bullets && (
+                    <ul className="list-disc pl-5 space-y-2 text-slate-700 mb-3">
+                      {item.bullets.map((b) => (
+                        <li key={b.slice(0, 30)}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {"closing" in item && item.closing && (
+                    <p className="text-slate-700 leading-relaxed">{item.closing}</p>
+                  )}
+                </Card>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {/* Learn more / Comic Relief / Evaluation */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 text-center">
+          <motion.h2 variants={itemVariants} className="text-2xl font-display font-bold text-slate-900 mb-4">
+            {alumni2026Content.learnMore.heading}
+          </motion.h2>
+          <motion.p variants={itemVariants} className="text-slate-700 mb-6">
+            {alumni2026Content.learnMore.body}
+          </motion.p>
+          <motion.div variants={itemVariants} className="mb-10">
+            <Link href={alumni2026Content.learnMore.missionHref}>
+              <Button variant="outline" className="rounded-full">
+                Our mission
+              </Button>
+            </Link>
+          </motion.div>
+
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-8 p-6 rounded-2xl bg-white border border-slate-100 shadow-sm"
+          >
+            <img
+              src={alumni2026Content.comicRelief.logo}
+              alt="Comic Relief"
+              className="h-20 w-auto object-contain"
+            />
+            <p className="text-slate-700 italic text-sm sm:text-base text-left max-w-xl">
+              {alumni2026Content.comicRelief.text}
             </p>
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-6 sm:mb-8 text-center">
-              Gallery
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 mb-16 sm:mb-20">
-              {galleryImages.map((image, index) => (
-                <motion.div
-                  key={image.id}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer group shadow-lg"
-                  onClick={() => openLightbox(index)}
-                  data-testid={`gallery-image-${image.id}`}
-                >
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                    <p className="text-white text-xs sm:text-sm font-medium">{image.alt}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <a
+              href={WLC_2026_EVALUATION_REPORT_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex"
+            >
+              <Button className="rounded-full bg-[#457B9D] hover:bg-[#3a6a89] text-white px-8">
+                <Download className="mr-2 h-4 w-4" />
+                {alumni2026Content.evaluationReportLabel}
+                <ExternalLink className="ml-2 h-4 w-4 opacity-80" />
+              </Button>
+            </a>
           </motion.div>
+        </section>
 
-          <motion.div variants={itemVariants}>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-6 sm:mb-8 text-center">
-              Voices of Change
-            </h2>
-            
-            <div className="relative max-w-4xl mx-auto">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentTestimonial}
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -5 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <Card className="p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-white border border-slate-100 shadow-xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 sm:w-48 h-32 sm:h-48 bg-gradient-to-br from-accent/10 to-transparent rounded-bl-full"></div>
-                    <div className="absolute bottom-0 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-tr from-primary/10 to-transparent rounded-tr-full"></div>
-                    
-                    <div className="relative z-10">
-                      <div className="flex justify-center mb-6">
-                        <div className="p-3 sm:p-4 bg-gradient-to-br from-[#d98bb8] to-[#e7a3b8] rounded-full shadow-lg">
-                          <Quote className="h-6 sm:h-8 w-6 sm:w-8 text-white" />
-                        </div>
-                      </div>
-                      
-                      <blockquote className="text-lg sm:text-xl md:text-2xl text-slate-700 text-center mb-6 sm:mb-8 leading-relaxed font-medium italic">
-                        "{testimonials[currentTestimonial].quote}"
-                      </blockquote>
-                      
-                      <div className="text-center">
-                        <p className="font-display font-bold text-slate-900 text-lg sm:text-xl">
-                          {testimonials[currentTestimonial].name}
-                        </p>
-                        <p className="text-[#457B9D] font-medium text-sm sm:text-base">
-                          {testimonials[currentTestimonial].role}
-                        </p>
-                        <p className="text-slate-400 text-xs sm:text-sm mt-1">
-                          {testimonials[currentTestimonial].cohort}
-                        </p>
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="flex justify-center items-center gap-4 mt-6 sm:mt-8">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={prevTestimonial}
-                  className="rounded-full border-slate-200 hover:border-primary hover:bg-primary/5"
-                  data-testid="button-prev-testimonial"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </Button>
-                
-                <div className="flex gap-2">
-                  {testimonials.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentTestimonial(index)}
-                      className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all ${
-                        index === currentTestimonial 
-                          ? "bg-[#d98bb8] w-6 sm:w-8" 
-                          : "bg-slate-300 hover:bg-slate-400"
-                      }`}
-                      data-testid={`testimonial-dot-${index}`}
-                    />
-                  ))}
-                </div>
-                
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={nextTestimonial}
-                  className="rounded-full border-slate-200 hover:border-primary hover:bg-primary/5"
-                  data-testid="button-next-testimonial"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div 
+        {/* Gallery */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+          <motion.h2
             variants={itemVariants}
-            className="mt-16 sm:mt-20 text-center"
+            className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-8 text-center"
           >
-            <Card className="inline-block p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-primary/5 to-secondary/10 border border-primary/10">
-              <p className="text-slate-600 text-sm sm:text-base mb-4">
-                Want to join our alumni network?
-              </p>
-              <Button 
+            Gallery
+          </motion.h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+            {galleryImages.map((image, index) => (
+              <motion.button
+                key={`${image.alt}-${index}`}
+                type="button"
+                variants={itemVariants}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group shadow-lg text-left"
+                onClick={() => openLightbox(index)}
+                data-testid={`gallery-image-${index}`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </motion.button>
+            ))}
+          </div>
+        </section>
+
+        <motion.div variants={itemVariants} className="mt-16 text-center px-4">
+          <Card className="inline-block p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-primary/5 to-secondary/10 border border-primary/10">
+            <p className="text-slate-600 text-sm sm:text-base mb-4">Interested in the January 2027 cohort?</p>
+            <Link href="/register-interest">
+              <Button
                 className="bg-gradient-to-r from-[#d98bb8] to-[#e7a3b8] hover:from-[#c97ba8] hover:to-[#d793a8] text-white border border-white rounded-full px-6 sm:px-8"
                 data-testid="button-join-alumni"
               >
-                Connect With Us
+                Register your interest
               </Button>
-            </Card>
-          </motion.div>
-        </div>
-      </motion.section>
+            </Link>
+          </Card>
+        </motion.div>
+      </motion.div>
 
       <AnimatePresence>
         {selectedImage !== null && (
@@ -267,42 +311,40 @@ export default function Alumni() {
             >
               <X className="h-6 w-6" />
             </Button>
-            
             <Button
               size="icon"
               variant="ghost"
               className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10"
-              onClick={(e) => { e.stopPropagation(); prevImage(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                prevImage();
+              }}
               data-testid="button-prev-image"
             >
               <ChevronLeft className="h-8 w-8" />
             </Button>
-            
             <motion.img
               key={selectedImage}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.3 }}
               src={galleryImages[selectedImage].src}
               alt={galleryImages[selectedImage].alt}
               className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
-            
             <Button
               size="icon"
               variant="ghost"
               className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10"
-              onClick={(e) => { e.stopPropagation(); nextImage(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                nextImage();
+              }}
               data-testid="button-next-image"
             >
               <ChevronRight className="h-8 w-8" />
             </Button>
-            
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm">
-              {selectedImage + 1} / {galleryImages.length}
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

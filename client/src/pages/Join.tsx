@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Check, GraduationCap, BookOpen, Users, Award, ClipboardList, Phone, FileCheck, Package, FileText, Video, Shield, Handshake, ChevronDown, ArrowRight } from "lucide-react";
 import quoteBackground from "@assets/qoute_background_1766279935089.webp";
 import cloudsBg from "@assets/clouds_1766286665128.webp";
+import { siteConfig } from "@shared/siteConfig";
+import { Link } from "wouter";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -60,7 +62,7 @@ export default function Join() {
   ];
 
   const eligibility = [
-    { title: "Women aged 18+", desc: "Open to all women residing in the local area." },
+    { title: `Women ${siteConfig.programme.eligibilityAgeText}`, desc: "Open to all women residing in the local area." },
     { title: "No Prior Experience Needed", desc: "We welcome beginners and seasoned leaders alike." },
     { title: "Commitment to Growth", desc: "Must be able to attend 80% of workshop sessions." },
   ];
@@ -86,6 +88,7 @@ export default function Join() {
   ];
 
   const faqs = [
+    { q: "When does the next cohort run?", a: `The January 2027 cohort runs ${siteConfig.programme.cohortDatesLabel} across ${siteConfig.programme.weeks} weeks, with ${siteConfig.programme.places} participant places.` },
     { q: "What is the time commitment required?", a: "The programme runs for 25 weeks with weekly 2-hour sessions. We ask participants to commit to attending at least 80% of sessions." },
     { q: "Is there a cost to join the programme?", a: "No, the Women Leading Change programme is completely free for participants. All materials and trips are covered." },
     { q: "Where are the workshops held?", a: "Workshops are held at Saathi House and various community venues in Birmingham. Trip locations include Birmingham Council House and the House of Commons." },
@@ -275,7 +278,7 @@ export default function Join() {
                 transition={{ duration: 0.4 }}
               >
                 <span className="inline-block py-1 sm:py-1.5 px-3 sm:px-4 rounded-full bg-white/15 text-white/90 text-[10px] sm:text-xs font-bold tracking-wide mb-4 sm:mb-6 border border-white/25 uppercase backdrop-blur-sm">
-                  {activeTab === "participants" ? "New Year Cohort Open" : "Facilitators Wanted"}
+                  {activeTab === "participants" ? "January 2027 cohort" : "Facilitators Wanted"}
                 </span>
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white mb-3 sm:mb-4">
                   Ready to start your journey?
@@ -286,14 +289,16 @@ export default function Join() {
                     : "Share your expertise and help shape the next generation of women leaders."
                   }
                 </p>
-                <Button 
-                  size="lg" 
-                  className="bg-white text-primary hover:bg-accent hover:text-white font-bold rounded-full px-8 sm:px-12 h-12 sm:h-14 shadow-xl text-base sm:text-lg transition-all group"
-                  data-testid="button-apply"
-                >
-                  {activeTab === "participants" ? "Apply Now" : "Express Interest"}
-                  <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <Link href={activeTab === "participants" ? "/register-interest" : "/join"}>
+                  <Button 
+                    size="lg" 
+                    className="bg-white text-primary hover:bg-accent hover:text-white font-bold rounded-full px-8 sm:px-12 h-12 sm:h-14 shadow-xl text-base sm:text-lg transition-all group"
+                    data-testid="button-apply"
+                  >
+                    {activeTab === "participants" ? "Register your interest" : "Express Interest"}
+                    <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               </motion.div>
             </div>
           </motion.div>
