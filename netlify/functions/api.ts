@@ -24,9 +24,10 @@ export const handler = async (event: any, context: any) => {
   // The Netlify redirect sends /api/users as /.netlify/functions/api/users,
   // so event.path arrives as /users (splat only). We restore the /api prefix
   // so Express can match its registered routes.
+  const rawPath = event.path.startsWith("/") ? event.path : "/" + event.path;
   const restoredEvent = {
     ...event,
-    path: "/api" + (event.path.startsWith("/") ? event.path : "/" + event.path),
+    path: rawPath.startsWith("/api") ? rawPath : "/api" + rawPath,
   };
 
   return serverlessHandler(restoredEvent, context);
