@@ -13,6 +13,7 @@ WLC_Data_Export.xlsx
 .env.local
 .netlify
 .agents/
+.cursor/
 tmp/
 *.csv
 exports/
